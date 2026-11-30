@@ -7,7 +7,7 @@
 适用于 **联想 ThinkBook 16p 2025（G6 ADR / 型号 `21U0`）** 的 **OpenCore 1.0.9** 黑苹果 EFI 与完整安装指南，基于 **NullMoth `1401` + `nvidia-macos-driver` v3.0** 驱动 **RTX 5060 Laptop GPU**（Metal 3 硬件加速），实测运行 **macOS 26.7.3 – 26.7.4 (Tahoe)**。
 
 > **免责声明与安全提示**
-> 1. 本仓库中的 `PlatformInfo > Generic`（序列号 / MLB / UUID / ROM）已脱敏为占位符，**使用前必须自行生成三码**（机型 `MacPro7,1`）。
+> 1. 本仓库中的 `PlatformInfo > Generic`（序列号 / MLB / UUID / ROM）已脱敏为占位符，**使用前必须自行生成三码**（机型 `MacPro7,1`）；**切勿直接使用全零 `SystemUUID`（`00000000-...`）启动，否则 macOS 26 会卡在开机阶段**。
 > 2. **AMD 平台严禁关闭 `Booter > Quirks > DisableVariableWrite = True`**（当开启 `DevirtualiseMmio` 或 `SetupVirtualMap` 时，macOS 直接写固件 NVRAM 可能导致部分 AMD 主板无法 POST）。
 
 ---
