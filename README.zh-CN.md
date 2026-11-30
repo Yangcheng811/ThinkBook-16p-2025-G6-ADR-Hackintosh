@@ -7,7 +7,7 @@
 > **分支说明（`igpu-610m-rembrandtgfx` — 双显卡共存版 `v0.2.0-alpha`）**
 > - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 的 **AMD Radeon 610M (`1002:164e`) 核显 + RTX 5060 双显卡 OpenCore 1.0.9 引导 EFI**，基于自研移植的 **`RembrandtGfx.kext`**（[源码仓库](https://github.com/Yangcheng811/raphael-610m-gfx)，源自 [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) 移植适配 **Raphael / `gfx1036`**，在 **macOS 26.7.4 (`25G422`)** 下仿冒 `0x73ff` RX 6600 启用 Metal 加速），并与 **NullMoth 3.1**（RTX 5060 Laptop GPU）深度协同共存。
 > - 如需日常稳定使用的 **独显直连（RTX 5060）** 正式版 EFI，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（[`v1.1.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.1)）。
-> - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已还原为占位符，**使用前请自行生成 `MacPro7,1` 三码**。
+> - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已还原为占位符，**使用前请自行生成 `MacPro7,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
 
 ---
 
