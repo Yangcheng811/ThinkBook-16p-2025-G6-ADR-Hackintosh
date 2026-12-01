@@ -43,8 +43,9 @@
   - `sleep.cpp` 内置 `clamshell-sleep` 阻断，消除开机 DarkWake 黑屏。
 - **NVIDIA RTX 5060 Laptop GPU（`10de:2d59`, `17aa:8036`）协同工作**：
   - 双卡同时被 Metal 正确枚举（`610M: lowPower=true`，`RTX 5060: lowPower=false, removable=true`）；支持 NVDEC 视频硬解、按应用勾选“首选外部 GPU”，或执行 `defaults write -g GPUSelectionPolicy preferRemovable && defaults write com.apple.Metal deviceNameMatch "NVIDIA"` 全局将用户态 Metal 应用默认分流到 RTX 5060。
-- **内屏 120 Hz 高刷 + MT7925 原生 Wi-Fi / iPhone 个人热点正常**：
-  - 将 `Scripts/DisplayVendorID-e77/DisplayProductID-1659` 复制到 `/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-e77/` 即可在 610M 核显下开启 `2560 × 1600 @ 120 Hz`（DSC 12 bpp）；
+- **内屏原生 240 Hz 高刷 + ProMotion（60–240 Hz VRR）+ MT7925 原生 Wi-Fi / iPhone 个人热点正常**：
+  - `RembrandtGfx.kext` 已修补苹果 `AmdDalServices`（`setupDsc` / `createStream` / `sendDscEnable`）对 `SIGNAL_TYPE_EDP (0x80)` 的 DSC 限制，并在 eDP 高像素时钟下向 PMFW 申请最高 `1200 MHz` `DISPCLK/DPPCLK`；
+  - 将 `Scripts/DisplayVendorID-e77/DisplayProductID-1659` 复制到 `/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-e77/` 即可在 610M 核显下解锁 `2560 × 1600 @ 60 / 120 / 165 / 240 Hz` 与 **ProMotion（60–240 Hz 自适应刷新率）**（`CVDisplayLink` 实测硬件 VSync `240.05 Hz`；加 `-rmbno240` 可关闭 eDP DSC 补丁）；
   - 已同步升级 `WTLWireless.kext` 至 **v0.15.5** 并合入 Tahoe `25G422` + `0x37/0x31/0x167` 修复（[PR #15](https://github.com/watchthelight-labs/WTLWireless/pull/15)），iPhone 个人热点与常规 WPA2 Wi-Fi 均可正常连接。
 
 ---

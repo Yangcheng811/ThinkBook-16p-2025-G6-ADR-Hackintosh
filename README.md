@@ -43,8 +43,9 @@
   - `clamshell-sleep` block in `sleep.cpp` eliminates DarkWake / `setOutputPowerState(1)` black screens at boot.
 - **NVIDIA RTX 5060 Laptop GPU (`10de:2d59`, `17aa:8036`) Co-Enabled**:
   - Both GPUs enumerate in Metal (`610M: lowPower=true`, `RTX 5060: lowPower=false, removable=true`); supports NVDEC video decode, per-app "Prefer External GPU", or global default Metal offloading to RTX 5060 via `defaults write -g GPUSelectionPolicy preferRemovable && defaults write com.apple.Metal deviceNameMatch "NVIDIA"`.
-- **120 Hz Internal eDP & MT7925 Native Wi-Fi / iPhone Personal Hotspot**:
-  - Copy `Scripts/DisplayVendorID-e77/DisplayProductID-1659` into `/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-e77/` to unlock `2560 × 1600 @ 120 Hz` (DSC 12 bpp) on the 610M iGPU;
+- **240 Hz Internal eDP + ProMotion (60–240 Hz VRR) via eDP DSC & MT7925 Native Wi-Fi / iPhone Personal Hotspot**:
+  - `RembrandtGfx.kext` patches Apple's `AmdDalServices` (`setupDsc`, `createStream`, `sendDscEnable`) to allow DSC (`12 bpp`) on `SIGNAL_TYPE_EDP (0x80)` and boosts PMFW `DISPCLK/DPPCLK` up to `1200 MHz`;
+  - Copy `Scripts/DisplayVendorID-e77/DisplayProductID-1659` into `/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-e77/` to unlock `2560 × 1600 @ 60 / 120 / 165 / 240 Hz` and **ProMotion (60–240 Hz Adaptive-Sync VRR)** on the 610M iGPU (verified `240.05 Hz` hardware VSync via `CVDisplayLink`; pass `-rmbno240` to disable eDP DSC);
   - Synced `WTLWireless.kext` **v0.15.5** with the Tahoe `25G422` + `0x37/0x31/0x167` fix ([PR #15](https://github.com/watchthelight-labs/WTLWireless/pull/15)) for reliable iPhone Personal Hotspot and WPA2 connections.
 
 ---
