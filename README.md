@@ -24,7 +24,7 @@
 ### Native 240 Hz + ProMotion (60–240 Hz VRR) via eDP DSC (`RembrandtGfx` `f7efed5`)
 - **eDP DSC 12 bpp Unlocked**: Patched 3 hardcoded `SIGNAL_TYPE_DISPLAY_PORT (0x20)` checks in Apple's `AmdDalServices` (`setupDsc`, `createStream`, `sendDscEnable`) to `testb $0xa0` (`DP 0x20 | eDP 0x80`), enabling native HBR2 4-lane DSC transport on the internal eDP panel (`-rmbno240` disables).
 - **PMFW Clock Boost for High-Refresh eDP**: Automatically votes `DISPCLK/DPPCLK` up to `1200 MHz` when eDP pixel clock exceeds `600 MHz` (`165 Hz` / `240 Hz`).
-- **Verified Hardware 240 Hz & ProMotion**: Combined with `Scripts/DisplayVendorID-e77/DisplayProductID-1659`, exposes `60 / 120 / 165 / 240 Hz` and **ProMotion (60–240 Hz Adaptive-Sync VRR)** in System Settings → Displays (measured `240.05 Hz` hardware VSync via `CVDisplayLink`).
+- **Verified Hardware 240 Hz & ProMotion**: Run `Scripts/install-240hz-edid.command` once (double-click or run in Terminal, then reboot) to install `DisplayVendorID-e77/DisplayProductID-1659` into `/Library/Displays/Contents/Resources/Overrides/` and unlock `60 / 120 / 165 / 240 Hz` and **ProMotion (60–240 Hz Adaptive-Sync VRR)** in System Settings → Displays (measured `240.05 Hz` hardware VSync via `CVDisplayLink`).
 
 ---
 
@@ -54,7 +54,7 @@
   - Both GPUs enumerate in Metal (`610M: lowPower=true`, `RTX 5060: lowPower=false, removable=true`); supports NVDEC video decode, per-app "Prefer External GPU", or global default Metal offloading to RTX 5060 via `defaults write -g GPUSelectionPolicy preferRemovable && defaults write com.apple.Metal deviceNameMatch "NVIDIA"`.
 - **240 Hz Internal eDP + ProMotion (60–240 Hz VRR) via eDP DSC & MT7925 Native Wi-Fi / iPhone Personal Hotspot**:
   - `RembrandtGfx.kext` patches Apple's `AmdDalServices` (`setupDsc`, `createStream`, `sendDscEnable`) to allow DSC (`12 bpp`) on `SIGNAL_TYPE_EDP (0x80)` and boosts PMFW `DISPCLK/DPPCLK` up to `1200 MHz`;
-  - Copy `Scripts/DisplayVendorID-e77/DisplayProductID-1659` into `/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-e77/` to unlock `2560 × 1600 @ 60 / 120 / 165 / 240 Hz` and **ProMotion (60–240 Hz Adaptive-Sync VRR)** on the 610M iGPU (verified `240.05 Hz` hardware VSync via `CVDisplayLink`; pass `-rmbno240` to disable eDP DSC);
+  - Double-click **`Scripts/install-240hz-edid.command`** (or manually copy `Scripts/DisplayVendorID-e77/DisplayProductID-1659` into `/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-e77/`) and reboot — this one-time post-install step unlocks `2560 × 1600 @ 60 / 120 / 165 / 240 Hz` and **ProMotion (60–240 Hz Adaptive-Sync VRR)** on the 610M iGPU (verified `240.05 Hz` hardware VSync via `CVDisplayLink`; pass `-rmbno240` to disable eDP DSC);
   - Synced `WTLWireless.kext` **v0.15.5** with the Tahoe `25G422` + `0x37/0x31/0x167` fix ([PR #15](https://github.com/watchthelight-labs/WTLWireless/pull/15)) for reliable iPhone Personal Hotspot and WPA2 connections.
 
 ---

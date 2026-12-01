@@ -24,7 +24,7 @@
 ### 内屏原生 240 Hz + ProMotion（60–240 Hz VRR）eDP DSC 解锁（`RembrandtGfx` `f7efed5`）
 - **解锁 eDP DSC 12 bpp**：修补苹果 `AmdDalServices`（`setupDsc` / `createStream` / `sendDscEnable`）中 3 处仅放行外接 DP（`0x20`）的硬编码判断，改为同时放行内置 eDP（`0x80`，`testb $0xa0`），使 AMD DC 原生 eDP DSC 链路在 HBR2 4-lane 下完整生效（可用 `-rmbno240` 关闭）。
 - **高刷 eDP 管线时钟自动提频**：当内置 eDP 像素时钟超过 `600 MHz`（165Hz / 240Hz）时，自动向 PMFW 申请最高 `1200 MHz` 的 `DISPCLK/DPPCLK`。
-- **实机验证真 240 Hz 与 ProMotion**：配合 `Scripts/DisplayVendorID-e77/DisplayProductID-1659`，系统设置 → 显示器完整显示 `60 / 120 / 165 / 240 Hz` 与 **ProMotion（60–240 Hz 自适应刷新率）**（`CVDisplayLink` 实测硬件 VSync `240.05 Hz`）。
+- **实机验证真 240 Hz 与 ProMotion**：进系统后双击运行一次 **`Scripts/install-240hz-edid.command`**（输入登录密码并重启，支持 `--uninstall` 卸载），即可安装 `DisplayVendorID-e77/DisplayProductID-1659` 并在「系统设置 → 显示器」中完整显示 `60 / 120 / 165 / 240 Hz` 与 **ProMotion（60–240 Hz 自适应刷新率）**（`CVDisplayLink` 实测硬件 VSync `240.05 Hz`）。
 
 ---
 
@@ -54,7 +54,7 @@
   - 双卡同时被 Metal 正确枚举（`610M: lowPower=true`，`RTX 5060: lowPower=false, removable=true`）；支持 NVDEC 视频硬解、按应用勾选“首选外部 GPU”，或执行 `defaults write -g GPUSelectionPolicy preferRemovable && defaults write com.apple.Metal deviceNameMatch "NVIDIA"` 全局将用户态 Metal 应用默认分流到 RTX 5060。
 - **内屏原生 240 Hz 高刷 + ProMotion（60–240 Hz VRR）+ MT7925 原生 Wi-Fi / iPhone 个人热点正常**：
   - `RembrandtGfx.kext` 已修补苹果 `AmdDalServices`（`setupDsc` / `createStream` / `sendDscEnable`）对 `SIGNAL_TYPE_EDP (0x80)` 的 DSC 限制，并在 eDP 高像素时钟下向 PMFW 申请最高 `1200 MHz` `DISPCLK/DPPCLK`；
-  - 将 `Scripts/DisplayVendorID-e77/DisplayProductID-1659` 复制到 `/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-e77/` 即可在 610M 核显下解锁 `2560 × 1600 @ 60 / 120 / 165 / 240 Hz` 与 **ProMotion（60–240 Hz 自适应刷新率）**（`CVDisplayLink` 实测硬件 VSync `240.05 Hz`；加 `-rmbno240` 可关闭 eDP DSC 补丁）；
+  - 进桌面后双击运行一次 **`Scripts/install-240hz-edid.command`**（或手动将 `Scripts/DisplayVendorID-e77/DisplayProductID-1659` 复制到 `/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-e77/`）并重启，即可在 610M 核显下永久解锁 `2560 × 1600 @ 60 / 120 / 165 / 240 Hz` 与 **ProMotion（60–240 Hz 自适应刷新率）**（`CVDisplayLink` 实测硬件 VSync `240.05 Hz`；加 `-rmbno240` 可关闭 eDP DSC 补丁）；
   - 已同步升级 `WTLWireless.kext` 至 **v0.15.5** 并合入 Tahoe `25G422` + `0x37/0x31/0x167` 修复（[PR #15](https://github.com/watchthelight-labs/WTLWireless/pull/15)），iPhone 个人热点与常规 WPA2 Wi-Fi 均可正常连接。
 
 ---
