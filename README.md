@@ -1,10 +1,10 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M iGPU (`RembrandtGfx`, `v0.2.0-alpha`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M iGPU (`RembrandtGfx`, `v0.2.2-alpha`)
 
 <p align="center">
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Coexistence `v0.2.0-alpha`)**
+> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Coexistence `v0.2.2-alpha`)**
 > - This branch provides the **experimental AMD Radeon 610M (`1002:164e`) iGPU + RTX 5060 Dual-GPU OpenCore 1.0.9 EFI** powered by our custom-ported **`RembrandtGfx.kext`** ([source repository](https://github.com/Yangcheng811/raphael-610m-gfx), ported from [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) to **Raphael / `gfx1036`**, spoofing `0x73ff` RX 6600 on **macOS 26.7.4 (`25G422`)**) alongside **NullMoth 3.1** for the NVIDIA RTX 5060 Laptop GPU.
 > - Looking for the **stable daily-driver dGPU-only (RTX 5060) EFI**? Switch to the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) branch ([`v1.1.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.1)).
 > - **SMBIOS Sanitized**: `PlatformInfo > Generic` contains placeholder values — **generate your own `MacPro7,1` SMBIOS before booting** (**do NOT boot with the all-zero `SystemUUID`, or macOS 26 Tahoe will stall during boot**).
@@ -19,7 +19,16 @@
 
 ---
 
-## What's New in `v0.2.0-alpha`
+## What's New in `v0.2.2-alpha`
+
+### Native 240 Hz + ProMotion (60–240 Hz VRR) via eDP DSC (`RembrandtGfx` `f7efed5`)
+- **eDP DSC 12 bpp Unlocked**: Patched 3 hardcoded `SIGNAL_TYPE_DISPLAY_PORT (0x20)` checks in Apple's `AmdDalServices` (`setupDsc`, `createStream`, `sendDscEnable`) to `testb $0xa0` (`DP 0x20 | eDP 0x80`), enabling native HBR2 4-lane DSC transport on the internal eDP panel (`-rmbno240` disables).
+- **PMFW Clock Boost for High-Refresh eDP**: Automatically votes `DISPCLK/DPPCLK` up to `1200 MHz` when eDP pixel clock exceeds `600 MHz` (`165 Hz` / `240 Hz`).
+- **Verified Hardware 240 Hz & ProMotion**: Combined with `Scripts/DisplayVendorID-e77/DisplayProductID-1659`, exposes `60 / 120 / 165 / 240 Hz` and **ProMotion (60–240 Hz Adaptive-Sync VRR)** in System Settings → Displays (measured `240.05 Hz` hardware VSync via `CVDisplayLink`).
+
+---
+
+## Previous Changes (`v0.2.0-alpha` – `v0.2.1-alpha`)
 
 ### 1. Raphael 610M Stability Fixes (`RembrandtGfx` `3d8fa05`)
 - **`collect_stb` Watchdog Deadlock Fixed**: Hooked `AMDRadeonX6000_AMDNavi23Hardware::collect_stb(AmdStbInfo*)` to return `false` on Raphael, eliminating the infinite STB register polling loop (`0xecc182`/`0xecc183`) that previously froze `WindowServer` for 40 s.
