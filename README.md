@@ -15,18 +15,18 @@
 ## Branches & Releases
 
 > [!NOTE]
-> **Experimental AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch Available (`v0.2.0-alpha`)**
+> **Experimental AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch Available (`v0.2.3-alpha`)**
 >
 > Looking for **AMD Radeon 610M (`RembrandtGfx.kext`)** alongside **RTX 5060 (`NullMoth 3.1`)**?
-> Switch to the dedicated **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the pre-release EFI package from the **[Releases page](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** (tag [`v0.2.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.0-alpha)). It is published as a Pre-release and does not affect the stable `main` branch.
+> Switch to the dedicated **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the pre-release EFI package from the **[Releases page](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** (tag [`v0.2.3-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.3-alpha)). It is published as a Pre-release and does not affect the stable `main` branch.
 
 | Branch | Release | Graphics Mode | Status | Recommended For |
 |---|---|---|---|---|
-| **`main`** *(default)* | [`v1.1.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.1) | RTX 5060 dGPU Direct (`NullMoth v3.0`, iGPU disabled) | Stable | Daily driving |
-| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.2.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.0-alpha) | Radeon 610M (`RembrandtGfx.kext`, spoofed `0x73ff`) + RTX 5060 (`NullMoth 3.1`) | Alpha / Dual-GPU | Testing & dual-GPU development (external USB EFI recommended) |
+| **`main`** *(default)* | [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) | RTX 5060 dGPU Direct (`NullMoth v3.0`, iGPU disabled) | Stable | Daily driving |
+| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.2.3-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.3-alpha) | Radeon 610M (`RembrandtGfx.kext`, spoofed `0x73ff`) + RTX 5060 (`NullMoth 3.1`) | Alpha / Dual-GPU | Testing & dual-GPU development (external USB EFI recommended) |
 
-- **Working on `igpu-610m-rembrandtgfx` (`v0.2.0-alpha`)**:
-  - Radeon 610M display & Metal acceleration on macOS 26.7.4 (`MacPro7,1`), DarkWake ~21 s black screen fixed (`clamshell-sleep` block), **`collect_stb` 40 s `WindowServer` Watchdog deadlock fixed**, GC 10.3.6 golden registers + `0xFFFFFFFF` MMIO guards, and sanitized OpenCore 1.0.9 EFI.
+- **Working on `igpu-610m-rembrandtgfx` (`v0.2.3-alpha`)**:
+  - Radeon 610M display & Metal acceleration on macOS 26.7.4 (`MacPro7,1`), native **240 Hz + ProMotion (60–240 Hz VRR)** via eDP DSC, DarkWake ~21 s black screen fixed (`clamshell-sleep` block), **`collect_stb` 40 s `WindowServer` Watchdog deadlock fixed**, AMD `XHC1` USB 3.0 & Bluetooth stability fix, and sanitized OpenCore 1.0.9 EFI.
   - **NullMoth 3.1 RTX 5060 Dual-GPU Coexistence**: AMD 610M marked `isLowPower = true`, RTX 5060 marked `isRemovable = true` (enabling Finder's **"Prefer External GPU"** checkbox per app), NullMoth 3.1 `nvcopy` WC BAR1 `movnti` acceleration, and automatic hotplug arming.
   - **Driver Source Code**: Published at [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx).
 - **Known Issues on `igpu-610m-rembrandtgfx`**: Under heavy desktop/browser load, the 610M's 2 GB UMA VRAM can still exhaust (`AMD ERROR! Failed to allocate`) — enable **"Prefer External GPU"** on Chrome and GPU-heavy apps to offload them to the 8 GB RTX 5060; internal display goes black at minimum brightness; full sleep/wake remains experimental.
@@ -98,6 +98,9 @@ If you are building a Hackintosh on a similar AMD Ryzen 9 8945HX (Dragon Range) 
    - Added `_OSI("Darwin")` guard to **`SSDT-ALIBFix.aml`** so non-macOS OSes forward `\_SB.ALIB` back to `\_SB.XLIB`;
    - Upgraded **`WTLWireless.kext` to v0.15.5** (including `HDR_TRANS` broadcast DHCP fix and 5.9 GHz SKU tables), added **macOS 26.7.4 (`25G422`)** native ABI, and fixed Tahoe missing `0x37`/`0x31` WCL-ready events + `getHW_ADDR (0x167)` which caused **iPhone Personal Hotspots and networks with Private Wi-Fi Address Off to fail with `0xe00002c2`** (submitted upstream in [Issue #14](https://github.com/watchthelight-labs/WTLWireless/issues/14) / [PR #15](https://github.com/watchthelight-labs/WTLWireless/pull/15)), plus restored `Scripts/WTLWireless-Recovery/` helper scripts;
    - **Dual-Boot Tip**: If you use Windows 11 Hibernate / Fast Startup, set **`Windows Boot Manager`** first in BIOS and press **`F12`** to boot `OpenCore` for macOS so Windows never receives OpenCore's global DSDT IRQ patches.
+6. **Fix AMD `XHC1` USB 3.0 Drive Disconnects & Cascading Bluetooth Dropouts (`v1.1.2`)**:
+   - Replaced `UTBDefault.kext` with a custom ThinkBook 16p G6 ADR **`UTBMap.kext`** mapping `XHC0 (15b6)`, `XHC1 (15b7)`, and `XHC2 (15b8)`, explicitly disabling the buggy internal `XHC1` port 4 (`0x1da0:5511`);
+   - Added an OpenCore `Kernel > Patch` for **`IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`** (`com.apple.iokit.IOUSBMassStorageDriver`) to disable USB 3.0 UAS Streams on AMD `XHC1` and force Bulk-Only Transport (BOT), eliminating USB 3.0 disconnects under heavy write load and preventing MT7925 Bluetooth dropouts on the shared controller.
 
 ---
 

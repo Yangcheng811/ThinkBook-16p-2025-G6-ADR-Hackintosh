@@ -15,17 +15,17 @@
 ## 分支与发布版本
 
 > [!NOTE]
-> **实验性 AMD Radeon 610M 核显 + RTX 5060 双显卡分支已更新至 `v0.2.0-alpha`**
+> **实验性 AMD Radeon 610M 核显 + RTX 5060 双显卡分支已更新至 `v0.2.3-alpha`**
 >
-> 如需体验 **AMD Radeon 610M（`RembrandtGfx.kext`）** 核显驱动与 **RTX 5060（`NullMoth 3.1`）** 双显协同配置，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支，并前往 **[Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** 下载 [`v0.2.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.0-alpha) 预发布完整引导包（标记为 Pre-release，不影响 `main` 稳态分支）。
+> 如需体验 **AMD Radeon 610M（`RembrandtGfx.kext`）** 核显驱动与 **RTX 5060（`NullMoth 3.1`）** 双显协同配置，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支，并前往 **[Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** 下载 [`v0.2.3-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.3-alpha) 预发布完整引导包（标记为 Pre-release，不影响 `main` 稳态分支）。
 
 | 分支 | 发布版本 | 显卡方案 | 状态 | 适用场景 |
 |---|---|---|---|---|
-| **`main`** *（默认）* | [`v1.1.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.1) | RTX 5060 独显直连（`NullMoth v3.0`，屏蔽核显） | 稳定版（Stable） | 日常主力使用 |
-| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.2.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.0-alpha) | Radeon 610M（`RembrandtGfx.kext` 仿冒 `0x73ff`）+ RTX 5060（`NullMoth 3.1`） | 早期可用版（Alpha / 双显卡） | 核显测试与双卡开发（建议用外置 U 盘 EFI 引导） |
+| **`main`** *（默认）* | [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) | RTX 5060 独显直连（`NullMoth v3.0`，屏蔽核显） | 稳定版（Stable） | 日常主力使用 |
+| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.2.3-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.3-alpha) | Radeon 610M（`RembrandtGfx.kext` 仿冒 `0x73ff`）+ RTX 5060（`NullMoth 3.1`） | 早期可用版（Alpha / 双显卡） | 核显测试与双卡开发（建议用外置 U 盘 EFI 引导） |
 
-- **`igpu-610m-rembrandtgfx`（`v0.2.0-alpha`）已验证可用**：
-  - macOS 26.7.4（`MacPro7,1`）下 610M 核显显示与 Metal 加速可用；已修复 DarkWake ~21 秒黑屏（`clamshell-sleep` 阻断）以及 **`collect_stb` 持锁死循环导致的 40 秒 `WindowServer` 看门狗重启**；补齐 GC 10.3.6 黄金寄存器与 `0xFFFFFFFF` MMIO 防护，附带脱敏 OpenCore 1.0.9 完整 EFI。
+- **`igpu-610m-rembrandtgfx`（`v0.2.3-alpha`）已验证可用**：
+  - macOS 26.7.4（`MacPro7,1`）下 610M 核显显示与 Metal 加速可用，已解锁内屏原生 **240 Hz + ProMotion（60–240 Hz VRR）** eDP DSC，已修复 DarkWake ~21 秒黑屏、`collect_stb` 40 秒 `WindowServer` 看门狗重启以及 AMD `XHC1` USB 3.0 与蓝牙掉线问题，附带脱敏 OpenCore 1.0.9 完整 EFI。
   - **NullMoth 3.1（RTX 5060）双显卡协同共存**：610M 标记 `isLowPower = true`，RTX 5060 标记 `isRemovable = true`（支持在访达“显示简介”中为任意应用勾选 **“首选外部 GPU”**），适配 NullMoth 3.1 `nvcopy` BAR1 WC `movnti` 写合并加速与热插拔自动布防。
   - **驱动源码已开源**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)。
 - **`igpu-610m-rembrandtgfx` 已知限制**：610M 2 GB UMA 显存在 Chrome / 动态壁纸等重负载下仍易耗尽（`AMD ERROR! Failed to allocate`），建议为 Chrome 等重度图形应用勾选“首选外部 GPU”分流至 8 GB 显存的 RTX 5060；内屏亮度调至最低全黑；完整休眠仍为实验状态。
@@ -97,6 +97,9 @@
    - 为 **`SSDT-ALIBFix.aml`** 补齐 `_OSI("Darwin")` 保护，避免在非 macOS 系统下吞掉 AMD 原厂 `\_SB.ALIB` 调用；
    - 升级 **`WTLWireless.kext` 至 v0.15.5**（含 `HDR_TRANS` 广播 DHCP 修复与 5.9 GHz 功率表），补齐 **macOS 26.7.4 (`25G422`)** 原生 ABI，并修复 Tahoe 下未启用 `0x37`/`0x31` 就绪事件与 `getHW_ADDR (0x167)` 导致 **iPhone 个人热点及关闭私有无线局域网地址的 Wi-Fi 报 `0xe00002c2` 无法连接** 的问题（已提交上游 [Issue #14](https://github.com/watchthelight-labs/WTLWireless/issues/14) / [PR #15](https://github.com/watchthelight-labs/WTLWireless/pull/15)），同时补全 `Scripts/WTLWireless-Recovery/` 恢复模式联网脚本；
    - **双系统提示**：如需在 Windows 11 中正常使用休眠/快速启动，建议在 BIOS 中将 **`Windows Boot Manager`** 放第一启动项，进 macOS 时开机按 **`F12`** 选 `OpenCore`，避免 OpenCore 的全局 DSDT IRQ 补丁影响 Windows 电源管理。
+6. **解决 AMD `XHC1` USB 3.0 写入掉盘及连带蓝牙掉线（`v1.1.2`）**：
+   - 用 ThinkBook 16p G6 ADR 定制 **`UTBMap.kext`** 替换 `UTBDefault.kext`，精准映射 `XHC0 (15b6)`、`XHC1 (15b7)`、`XHC2 (15b8)` 并屏蔽异常的内置 `XHC1` 4 号口（`0x1da0:5511`）；
+   - 在 `Kernel > Patch` 中新增 **`IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`**（`com.apple.iokit.IOUSBMassStorageDriver`）内核补丁，禁用 AMD `XHC1` 上的 USB 3.0 UAS Streams 并强制走 BOT（Bulk-Only Transport）模式，彻底消除 U 盘/移动硬盘高负载写入断连及连带共享控制器上的 MT7925 蓝牙掉线。
 
 ---
 
