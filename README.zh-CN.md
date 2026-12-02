@@ -1,12 +1,12 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显驱动分支 (`RembrandtGfx`, `v0.2.3-alpha`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显驱动分支 (`RembrandtGfx`, `v0.3.0-alpha`)
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b>
 </p>
 
-> **分支说明（`igpu-610m-rembrandtgfx` — 双显卡共存版 `v0.2.3-alpha`）**
-> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 的 **AMD Radeon 610M (`1002:164e`) 核显 + RTX 5060 双显卡 OpenCore 1.0.9 引导 EFI**，基于自研移植的 **`RembrandtGfx.kext`**（[源码仓库](https://github.com/Yangcheng811/raphael-610m-gfx)，源自 [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) 移植适配 **Raphael / `gfx1036`**，在 **macOS 26.7.4 (`25G422`)** 下仿冒 `0x73ff` RX 6600 启用 Metal 加速），并与 **NullMoth 3.1**（RTX 5060 Laptop GPU）深度协同共存。
-> - 如需日常稳定使用的 **独显直连（RTX 5060）** 正式版 EFI，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（[`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2)）。
+> **分支说明（`igpu-610m-rembrandtgfx` — 双显卡共存 + 原生 AirDrop Beta `v0.3.0-alpha`）**
+> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 的 **AMD Radeon 610M (`1002:164e`) 核显 + RTX 5060 双显卡 OpenCore 1.0.9 引导 EFI**，基于自研移植的 **`RembrandtGfx.kext`**（[源码仓库](https://github.com/Yangcheng811/raphael-610m-gfx)，源自 [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) 移植适配 **Raphael / `gfx1036`**，在 **macOS 26.7.4 (`25G422`)** 下仿冒 `0x73ff` RX 6600 启用 Metal 加速），并与 **NullMoth 3.1**（RTX 5060 Laptop GPU）深度协同共存，现已集成 **MediaTek MT7925 原生双向隔空投送（AirDrop Beta）**。
+> - 如需 **独显直连（RTX 5060）** EFI，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（稳定版 [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) / 隔空投送测试版 [`v1.2.0-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-beta)）。
 > - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已还原为占位符，**使用前请自行生成 `MacPro7,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
 
 ---
@@ -19,15 +19,24 @@
 
 ---
 
-## `v0.2.3-alpha` 更新内容
+## `v0.3.0-alpha` 更新内容
 
-### AMD `XHC1` USB 3.0 与蓝牙防掉线稳定性修复
-- **ThinkBook 16p G6 ADR 定制 USB 端口映射（`UTBMap.kext`）**：使用定制 `UTBMap.kext` 替换 `UTBDefault.kext`，精准映射 `XHC0 (15b6)`、`XHC1 (15b7)` 与 `XHC2 (15b8)`，并屏蔽异常的内置 `XHC1` 4 号口（`0x1da0:5511`）。
-- **禁用 AMD `XHC1` USB 3.0 UAS Streams**：在 `EFI/OC/config.plist` 的 `Kernel > Patch` 中新增 `IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`（`com.apple.iokit.IOUSBMassStorageDriver`）补丁，强制走稳定的 BOT（Bulk-Only Transport）协议，彻底解决 U 盘/移动硬盘高负载写入掉盘及连带共享 `XHC1` 控制器的 MT7925 蓝牙断连问题。
+### MediaTek MT7925 原生双向隔空投送（AirDrop Beta — macOS 26.7.4 `25G422`）
+- **`WTLWireless.kext` 原生 `awdl0` AWDL 引擎**（源码：[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）：
+  - 实现原生 `IO80211AWDLProtocol`（`awdl0`）与对齐对端 16 槽 EAW 信道表（`TLV 4` + `TLV 18`）的 MT7925 离信道 ROC 时分引擎，包含每窗 `UNI_SNIFFER`、Connac3 `OMAC_IDX=1` / `WCID=2`（`STA_REC_MLD`）、完整 PSF/MIF TLV（`TLV 4/5/18/24/7`）、`PeerServiceCache` 与 IPv6 L4 校验和补全。
+- **集成 `BTLEAdvFixup.kext` 修复 MT7925 蓝牙 BLE 扩展广播**（源码：[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）：
+  - 在 `boot-args` 中启用 `-btleadv -btleadvnodupfilter`，解除 Tahoe `bluetoothd` 对第三方 MT7925 蓝牙（`0489:e111`）的 BLE 扩展广播限制（附带 APFS `#62` 校验保护），打通 Mac ↔ iPhone 隔空投送双向发现与 `NeedsCLink` 唤醒。
+- **Beta 阶段说明**：
+  - **Mac ↔ iPhone 双向文件互传已实测跑通**（0 错包/0 丢包）；当前测试版为求稳定锁定了保守速率（~1 MB/s 传统 OFDM12），后续版本将逐步解锁 HT/VHT 80 MHz + 2×2 MIMO + A-MPDU 聚合提速。
+  - 执行 macOS 系统大版本/小版本升级前，建议先从 `boot-args` 中临时移除 `-btleadv` 与 `-btleadvnodupfilter`。
 
 ---
 
-## 历史更新（`v0.2.0-alpha` – `v0.2.2-alpha`）
+## 历史更新（`v0.2.0-alpha` – `v0.2.3-alpha`）
+
+### AMD `XHC1` USB 3.0 与蓝牙防掉线稳定性修复（`v0.2.3-alpha`）
+- **ThinkBook 16p G6 ADR 定制 USB 端口映射（`UTBMap.kext`）**：使用定制 `UTBMap.kext` 替换 `UTBDefault.kext`，精准映射 `XHC0 (15b6)`、`XHC1 (15b7)` 与 `XHC2 (15b8)`，并屏蔽异常的内置 `XHC1` 4 号口（`0x1da0:5511`）。
+- **禁用 AMD `XHC1` USB 3.0 UAS Streams**：在 `EFI/OC/config.plist` 的 `Kernel > Patch` 中新增 `IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`（`com.apple.iokit.IOUSBMassStorageDriver`）补丁，强制走稳定的 BOT（Bulk-Only Transport）协议，彻底解决 U 盘/移动硬盘高负载写入掉盘及连带共享 `XHC1` 控制器的 MT7925 蓝牙断连问题。
 
 ### 0. 内屏原生 240 Hz + ProMotion（60–240 Hz VRR）eDP DSC 解锁（`v0.2.2-alpha`, `RembrandtGfx` `f7efed5`）
 - **解锁 eDP DSC 12 bpp**：修补苹果 `AmdDalServices`（`setupDsc` / `createStream` / `sendDscEnable`）中 3 处仅放行外接 DP（`0x20`）的硬编码判断，改为同时放行内置 eDP（`0x80`，`testb $0xa0`），使 AMD DC 原生 eDP DSC 链路在 HBR2 4-lane 下完整生效（可用 `-rmbno240` 关闭）。

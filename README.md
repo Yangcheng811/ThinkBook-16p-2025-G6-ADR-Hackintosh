@@ -1,12 +1,12 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M iGPU (`RembrandtGfx`, `v0.2.3-alpha`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M iGPU (`RembrandtGfx`, `v0.3.0-alpha`)
 
 <p align="center">
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Coexistence `v0.2.3-alpha`)**
-> - This branch provides the **experimental AMD Radeon 610M (`1002:164e`) iGPU + RTX 5060 Dual-GPU OpenCore 1.0.9 EFI** powered by our custom-ported **`RembrandtGfx.kext`** ([source repository](https://github.com/Yangcheng811/raphael-610m-gfx), ported from [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) to **Raphael / `gfx1036`**, spoofing `0x73ff` RX 6600 on **macOS 26.7.4 (`25G422`)**) alongside **NullMoth 3.1** for the NVIDIA RTX 5060 Laptop GPU.
-> - Looking for the **stable daily-driver dGPU-only (RTX 5060) EFI**? Switch to the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) branch ([`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2)).
+> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Coexistence `v0.3.0-alpha`)**
+> - This branch provides the **experimental AMD Radeon 610M (`1002:164e`) iGPU + RTX 5060 Dual-GPU OpenCore 1.0.9 EFI** powered by our custom-ported **`RembrandtGfx.kext`** ([source repository](https://github.com/Yangcheng811/raphael-610m-gfx), ported from [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) to **Raphael / `gfx1036`**, spoofing `0x73ff` RX 6600 on **macOS 26.7.4 (`25G422`)**) alongside **NullMoth 3.1** for the NVIDIA RTX 5060 Laptop GPU, now with **Native Bidirectional MT7925 AirDrop (Beta)**.
+> - Looking for the **dGPU-only (RTX 5060) EFI**? Switch to the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) branch (stable [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) / AirDrop beta [`v1.2.0-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-beta)).
 > - **SMBIOS Sanitized**: `PlatformInfo > Generic` contains placeholder values — **generate your own `MacPro7,1` SMBIOS before booting** (**do NOT boot with the all-zero `SystemUUID`, or macOS 26 Tahoe will stall during boot**).
 
 ---
@@ -19,15 +19,24 @@
 
 ---
 
-## What's New in `v0.2.3-alpha`
+## What's New in `v0.3.0-alpha`
 
-### AMD `XHC1` USB 3.0 & Bluetooth Stability Fix
-- **Custom ThinkBook 16p G6 ADR USB Map (`UTBMap.kext`)**: Replaced `UTBDefault.kext` with a dedicated `UTBMap.kext` mapping `XHC0 (15b6)`, `XHC1 (15b7)`, and `XHC2 (15b8)`, explicitly disabling the buggy internal `XHC1` port 4 (`0x1da0:5511`).
-- **Disable USB 3.0 UAS Streams on AMD `XHC1`**: Added an OpenCore `Kernel > Patch` for `IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS` (`com.apple.iokit.IOUSBMassStorageDriver`) to force Bulk-Only Transport (BOT), eliminating USB 3.0 flash drive / SSD disconnects under heavy write loads and preventing cascading MT7925 Bluetooth dropouts on the shared `XHC1` controller.
+### Native Bidirectional MT7925 AirDrop (Beta — macOS 26.7.4 `25G422`)
+- **Native `awdl0` AWDL Engine in `WTLWireless.kext`** ([source: `Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)):
+  - Implements native `IO80211AWDLProtocol` (`awdl0`) and an MT7925 off-channel ROC TDM engine aligned to the peer's 16-slot EAW schedule (`TLV 4` + `TLV 18`), with per-ROC `UNI_SNIFFER`, Connac3 `OMAC_IDX=1` / `WCID=2` (`STA_REC_MLD`), full PSF/MIF TLV assembly (`TLV 4/5/18/24/7`), `PeerServiceCache`, and in-place IPv6 L4 checksum completion.
+- **MT7925 BLE Extended Advertising Fix via `BTLEAdvFixup.kext`** ([source: `Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0):
+  - Enables `bluetoothd` BLE extended advertising and scanning on third-party MT7925 USB Bluetooth (`0489:e111`) with `-btleadv -btleadvnodupfilter` (plus APFS `#62` integrity rescue), allowing Mac ↔ iPhone AirDrop discovery and `NeedsCLink` wake.
+- **Current Beta Notes**:
+  - **Bidirectional Mac ↔ iPhone file transfer works** with 0 packet errors; transfer speed is currently conservative (~1 MB/s legacy OFDM12) and will be accelerated (HT/VHT 80 MHz + 2×2 MIMO + A-MPDU) in upcoming updates.
+  - Before installing a macOS system update, temporarily remove `-btleadv` and `-btleadvnodupfilter` from `boot-args`.
 
 ---
 
-## Previous Changes (`v0.2.0-alpha` – `v0.2.2-alpha`)
+## Previous Changes (`v0.2.0-alpha` – `v0.2.3-alpha`)
+
+### AMD `XHC1` USB 3.0 & Bluetooth Stability Fix (`v0.2.3-alpha`)
+- **Custom ThinkBook 16p G6 ADR USB Map (`UTBMap.kext`)**: Replaced `UTBDefault.kext` with a dedicated `UTBMap.kext` mapping `XHC0 (15b6)`, `XHC1 (15b7)`, and `XHC2 (15b8)`, explicitly disabling the buggy internal `XHC1` port 4 (`0x1da0:5511`).
+- **Disable USB 3.0 UAS Streams on AMD `XHC1`**: Added an OpenCore `Kernel > Patch` for `IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS` (`com.apple.iokit.IOUSBMassStorageDriver`) to force Bulk-Only Transport (BOT), eliminating USB 3.0 flash drive / SSD disconnects under heavy write loads and preventing cascading MT7925 Bluetooth dropouts on the shared `XHC1` controller.
 
 ### 0. Native 240 Hz + ProMotion (60–240 Hz VRR) via eDP DSC (`v0.2.2-alpha`, `RembrandtGfx` `f7efed5`)
 - **eDP DSC 12 bpp Unlocked**: Patched 3 hardcoded `SIGNAL_TYPE_DISPLAY_PORT (0x20)` checks in Apple's `AmdDalServices` (`setupDsc`, `createStream`, `sendDscEnable`) to `testb $0xa0` (`DP 0x20 | eDP 0x80`), enabling native HBR2 4-lane DSC transport on the internal eDP panel (`-rmbno240` disables).
