@@ -1,12 +1,12 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显驱动分支 (`RembrandtGfx`, `v0.2.2-alpha`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显驱动分支 (`RembrandtGfx`, `v0.2.3-alpha`)
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b>
 </p>
 
-> **分支说明（`igpu-610m-rembrandtgfx` — 双显卡共存版 `v0.2.2-alpha`）**
+> **分支说明（`igpu-610m-rembrandtgfx` — 双显卡共存版 `v0.2.3-alpha`）**
 > - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 的 **AMD Radeon 610M (`1002:164e`) 核显 + RTX 5060 双显卡 OpenCore 1.0.9 引导 EFI**，基于自研移植的 **`RembrandtGfx.kext`**（[源码仓库](https://github.com/Yangcheng811/raphael-610m-gfx)，源自 [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) 移植适配 **Raphael / `gfx1036`**，在 **macOS 26.7.4 (`25G422`)** 下仿冒 `0x73ff` RX 6600 启用 Metal 加速），并与 **NullMoth 3.1**（RTX 5060 Laptop GPU）深度协同共存。
-> - 如需日常稳定使用的 **独显直连（RTX 5060）** 正式版 EFI，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（[`v1.1.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.1)）。
+> - 如需日常稳定使用的 **独显直连（RTX 5060）** 正式版 EFI，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（[`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2)）。
 > - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已还原为占位符，**使用前请自行生成 `MacPro7,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
 
 ---
@@ -19,16 +19,20 @@
 
 ---
 
-## `v0.2.2-alpha` 更新内容
+## `v0.2.3-alpha` 更新内容
 
-### 内屏原生 240 Hz + ProMotion（60–240 Hz VRR）eDP DSC 解锁（`RembrandtGfx` `f7efed5`）
-- **解锁 eDP DSC 12 bpp**：修补苹果 `AmdDalServices`（`setupDsc` / `createStream` / `sendDscEnable`）中 3 处仅放行外接 DP（`0x20`）的硬编码判断，改为同时放行内置 eDP（`0x80`，`testb $0xa0`），使 AMD DC 原生 eDP DSC 链路在 HBR2 4-lane 下完整生效（可用 `-rmbno240` 关闭）。
-- **高刷 eDP 管线时钟自动提频**：当内置 eDP 像素时钟超过 `600 MHz`（165Hz / 240Hz）时，自动向 PMFW 申请最高 `1200 MHz` 的 `DISPCLK/DPPCLK`。
-- **实机验证真 240 Hz 与 ProMotion**：进系统后双击运行一次 **`Scripts/install-240hz-edid.command`**（输入登录密码并重启，支持 `--uninstall` 卸载），即可安装 `DisplayVendorID-e77/DisplayProductID-1659` 并在「系统设置 → 显示器」中完整显示 `60 / 120 / 165 / 240 Hz` 与 **ProMotion（60–240 Hz 自适应刷新率）**（`CVDisplayLink` 实测硬件 VSync `240.05 Hz`）。
+### AMD `XHC1` USB 3.0 与蓝牙防掉线稳定性修复
+- **ThinkBook 16p G6 ADR 定制 USB 端口映射（`UTBMap.kext`）**：使用定制 `UTBMap.kext` 替换 `UTBDefault.kext`，精准映射 `XHC0 (15b6)`、`XHC1 (15b7)` 与 `XHC2 (15b8)`，并屏蔽异常的内置 `XHC1` 4 号口（`0x1da0:5511`）。
+- **禁用 AMD `XHC1` USB 3.0 UAS Streams**：在 `EFI/OC/config.plist` 的 `Kernel > Patch` 中新增 `IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`（`com.apple.iokit.IOUSBMassStorageDriver`）补丁，强制走稳定的 BOT（Bulk-Only Transport）协议，彻底解决 U 盘/移动硬盘高负载写入掉盘及连带共享 `XHC1` 控制器的 MT7925 蓝牙断连问题。
 
 ---
 
-## 历史更新（`v0.2.0-alpha` – `v0.2.1-alpha`）
+## 历史更新（`v0.2.0-alpha` – `v0.2.2-alpha`）
+
+### 0. 内屏原生 240 Hz + ProMotion（60–240 Hz VRR）eDP DSC 解锁（`v0.2.2-alpha`, `RembrandtGfx` `f7efed5`）
+- **解锁 eDP DSC 12 bpp**：修补苹果 `AmdDalServices`（`setupDsc` / `createStream` / `sendDscEnable`）中 3 处仅放行外接 DP（`0x20`）的硬编码判断，改为同时放行内置 eDP（`0x80`，`testb $0xa0`），使 AMD DC 原生 eDP DSC 链路在 HBR2 4-lane 下完整生效（可用 `-rmbno240` 关闭）。
+- **高刷 eDP 管线时钟自动提频**：当内置 eDP 像素时钟超过 `600 MHz`（165Hz / 240Hz）时，自动向 PMFW 申请最高 `1200 MHz` 的 `DISPCLK/DPPCLK`。
+- **实机验证真 240 Hz 与 ProMotion**：进系统后双击运行一次 **`Scripts/install-240hz-edid.command`**（输入登录密码并重启，支持 `--uninstall` 卸载），即可安装 `DisplayVendorID-e77/DisplayProductID-1659` 并在「系统设置 → 显示器」中完整显示 `60 / 120 / 165 / 240 Hz` 与 **ProMotion（60–240 Hz 自适应刷新率）**（`CVDisplayLink` 实测硬件 VSync `240.05 Hz`）。
 
 ### 1. Raphael 610M 核显稳定性修复（`RembrandtGfx` `3d8fa05`）
 - **修复 `collect_stb` 持锁死循环导致的 40 秒灰屏/看门狗重启**：在 `probe.cpp` 中 hook `AMDRadeonX6000_AMDNavi23Hardware::collect_stb(AmdStbInfo*)` 直接返回 `false`，彻底消除读取 `0xecc182`/`0xecc183` 导致的 `WindowServer` 锁死。
