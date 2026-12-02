@@ -15,17 +15,17 @@
 ## 分支与发布版本
 
 > [!NOTE]
-> **实验性 AMD Radeon 610M 核显 + RTX 5060 双显卡分支已更新至 `v0.2.3-alpha`**
+> **实验性 AMD Radeon 610M 核显 + RTX 5060 双显卡分支已更新至 `v0.3.0-alpha`**
 >
-> 如需体验 **AMD Radeon 610M（`RembrandtGfx.kext`）** 核显驱动与 **RTX 5060（`NullMoth 3.1`）** 双显协同配置，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支，并前往 **[Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** 下载 [`v0.2.3-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.3-alpha) 预发布完整引导包（标记为 Pre-release，不影响 `main` 稳态分支）。
+> 如需体验 **AMD Radeon 610M（`RembrandtGfx.kext`）** 核显驱动与 **RTX 5060（`NullMoth 3.1`）** 双显协同配置（含原生 MT7925 AirDrop Beta），请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支，并前往 **[Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** 下载 [`v0.3.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.0-alpha) 预发布完整引导包（标记为 Pre-release，不影响 `main` 稳态版本）。
 
 | 分支 | 发布版本 | 显卡方案 | 状态 | 适用场景 |
 |---|---|---|---|---|
-| **`main`** *（默认）* | [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) | RTX 5060 独显直连（`NullMoth v3.0`，屏蔽核显） | 稳定版（Stable） | 日常主力使用 |
-| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.2.3-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.3-alpha) | Radeon 610M（`RembrandtGfx.kext` 仿冒 `0x73ff`）+ RTX 5060（`NullMoth 3.1`） | 早期可用版（Alpha / 双显卡） | 核显测试与双卡开发（建议用外置 U 盘 EFI 引导） |
+| **`main`** *（默认）* | [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) *（稳定版）* / [`v1.2.0-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-beta) *（AirDrop 测试版）* | RTX 5060 独显直连（`NullMoth v3.0`，屏蔽核显） | 稳定版 / Beta | 日常主力使用与原生 MT7925 隔空投送测试 |
+| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.3.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.0-alpha) | Radeon 610M（`RembrandtGfx.kext` 仿冒 `0x73ff`）+ RTX 5060（`NullMoth 3.1`） | 早期可用版（Alpha / 双显卡 + AirDrop Beta） | 核显测试与双卡开发（建议用外置 U 盘 EFI 引导） |
 
-- **`igpu-610m-rembrandtgfx`（`v0.2.3-alpha`）已验证可用**：
-  - macOS 26.7.4（`MacPro7,1`）下 610M 核显显示与 Metal 加速可用，已解锁内屏原生 **240 Hz + ProMotion（60–240 Hz VRR）** eDP DSC，已修复 DarkWake ~21 秒黑屏、`collect_stb` 40 秒 `WindowServer` 看门狗重启以及 AMD `XHC1` USB 3.0 与蓝牙掉线问题，附带脱敏 OpenCore 1.0.9 完整 EFI。
+- **`igpu-610m-rembrandtgfx`（`v0.3.0-alpha`）已验证可用**：
+  - macOS 26.7.4（`MacPro7,1`）下 610M 核显显示与 Metal 加速可用，已解锁内屏原生 **240 Hz + ProMotion（60–240 Hz VRR）** eDP DSC，已集成 **MediaTek MT7925 原生双向隔空投送（AirDrop Beta）**，并修复 DarkWake ~21 秒黑屏、`collect_stb` 40 秒 `WindowServer` 看门狗重启及 AMD `XHC1` USB 3.0 与蓝牙掉线问题，附带脱敏 OpenCore 1.0.9 完整 EFI。
   - **NullMoth 3.1（RTX 5060）双显卡协同共存**：610M 标记 `isLowPower = true`，RTX 5060 标记 `isRemovable = true`（支持在访达“显示简介”中为任意应用勾选 **“首选外部 GPU”**），适配 NullMoth 3.1 `nvcopy` BAR1 WC `movnti` 写合并加速与热插拔自动布防。
   - **驱动源码已开源**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)。
 - **`igpu-610m-rembrandtgfx` 已知限制**：610M 2 GB UMA 显存在 Chrome / 动态壁纸等重负载下仍易耗尽（`AMD ERROR! Failed to allocate`），建议为 Chrome 等重度图形应用勾选“首选外部 GPU”分流至 8 GB 显存的 RTX 5060；内屏亮度调至最低全黑；完整休眠仍为实验状态。
@@ -56,8 +56,8 @@
 | **独立显卡** | NVIDIA GeForce RTX 5060 Laptop GPU (`10DE:2D59`, 8 GB) | 正常 | **Metal 3 硬件加速**（通过 NullMoth v3.0 驱动） |
 | **核显** | AMD Radeon 610M (`1002:164E`) | 已屏蔽（`main`） | `main` 分支通过 `DeviceProperties` 注入 `disable-gpu` 屏蔽；实验性核显驱动请见 [`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx) 分支 |
 | **内置屏幕** | CSOT `MNG007DA6-2` (2560×1600, eDP, 独显直连) | 正常 | 亮度和 `F5`/`F6` 快捷键可用（见下方已知限制） |
-| **无线网卡** | MediaTek Wi-Fi 7 MT7925 (`14C3:7925`, `17AA:E0FF`) | 正常 | `WTLWireless.kext` v0.15.5 + `WTLWirelessNative.kext`（**26.7.1–26.7.4 原生 Wi-Fi 图标，已修复 iPhone 个人热点连接**，[PR #15](https://github.com/watchthelight-labs/WTLWireless/pull/15)） |
-| **蓝牙** | MediaTek Bluetooth (`0489:E111`) | 正常 | `BlueToolFixup` v2.7.2 + `LegionBtFix` v0.3.0 + `WTLWirelessBt` v0.15.5 |
+| **无线网卡** | MediaTek Wi-Fi 7 MT7925 (`14C3:7925`, `17AA:E0FF`) | 正常 | `WTLWireless.kext` v0.15.5 + `WTLWirelessNative.kext`（**26.7.4 原生 Wi-Fi、iPhone 个人热点及双向隔空投送 Beta**，[AWDL 源码](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)） |
+| **蓝牙** | MediaTek Bluetooth (`0489:E111`) | 正常 | `BlueToolFixup` v2.7.2 + `LegionBtFix` v0.3.0 + `BTLEAdvFixup`（[MT7925 BLE 广播适配](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）+ `WTLWirelessBt` v0.15.5 |
 | **声卡** | Realtek ALC3287 / ALC257 (`10EC:0257`, `17AA:3E22`, AMD `1022:15E3`) | 正常 | **`SimpleHDA` v1.0.1 + `AppleALC` v1.9.9**（`layout-id = 18` + `nmxaudio=2`），内置双扬声器 & 3.5mm 耳机自动切换均正常 |
 | **HDMI/DP 音频** | NVIDIA High Definition Audio (`10DE:22EB`) | 正常 | `NMXAudio.kext`（`nmxaudio=2` 仅接管 NVIDIA HDMI/DP） |
 | **触控板** | I2C HID Touchpad (`SYNA2BA6`) | 正常 | `VoodooI2C` + `VoodooI2CHID` + `-vi2c-force-polling`（已剔除 `VoodooGPIOAMD` 防卡死） |
@@ -68,7 +68,7 @@
 
 ### 已知限制
 - **背光低亮度回绕**：NullMoth v3.0 在这块 eDP 面板（`DPCD 0x701=0x9b 0x702=0xa7`）上存在已知 Bug（[nvidia-macos-driver #556](https://github.com/nullmoth/nvidia-macos-driver/issues/556)），硬件亮度在 **25%–100%** 区间正常，低于 ~20% 时会发生寄存器位宽回绕跳回最亮。如需 0%–100% 全量程平滑调光，可在 `boot-args` 中加入 `nvfbedpbl=0` 并在 macOS 内使用开源的 **MonitorControl**（或 **BetterDisplay**）接管 `F5`/`F6`。
-- **隔空投送（AirDrop）/ 随航（Sidecar）**：联发科 MT7925 驱动目前尚未实现苹果私有 AWDL 协议（[WTLWireless #8](https://github.com/watchthelight-labs/WTLWireless/issues/8)），局域网互传文件推荐使用免费开源的 **LocalSend**。
+- **隔空投送（AirDrop Beta）/ 随航（Sidecar）**：**`v1.2.0-beta` 已在 MT7925 + macOS 26.7.4 (`25G422`) 上实现原生双向隔空投送（Mac ↔ iPhone）**；当前测试版为求稳定使用保守速率（~1 MB/s 传统 OFDM12），后续将优化 HT/VHT 80 MHz + 2×2 MIMO + A-MPDU 聚合提速。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter`。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
 - **睡眠唤醒**：本机 BIOS 仅支持 Windows 现代待机（**S0ix**），不支持 macOS 所需的传统 **ACPI S3** 系统级睡眠。经 `pmset sleepnow` 与 `pmset -g log` 实测核查，macOS 无法进入真正的系统级睡眠（日志无 `Entering Sleep` 记录，仅触发息屏 / `DarkWake to FullWake from Invalid`，风扇保持转动），同时上游 `WTLWireless` 目前也尚未实现 S3 唤醒恢复。仅息屏 / DarkWake 唤醒后 Wi-Fi 与蓝牙均保持正常可用；建议在 macOS 系统设置中关闭自动休眠，日常仅使用“关闭显示器（息屏）”。
 
 ---
@@ -100,6 +100,9 @@
 6. **解决 AMD `XHC1` USB 3.0 写入掉盘及连带蓝牙掉线（`v1.1.2`）**：
    - 用 ThinkBook 16p G6 ADR 定制 **`UTBMap.kext`** 替换 `UTBDefault.kext`，精准映射 `XHC0 (15b6)`、`XHC1 (15b7)`、`XHC2 (15b8)` 并屏蔽异常的内置 `XHC1` 4 号口（`0x1da0:5511`）；
    - 在 `Kernel > Patch` 中新增 **`IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`**（`com.apple.iokit.IOUSBMassStorageDriver`）内核补丁，禁用 AMD `XHC1` 上的 USB 3.0 UAS Streams 并强制走 BOT（Bulk-Only Transport）模式，彻底消除 U 盘/移动硬盘高负载写入断连及连带共享控制器上的 MT7925 蓝牙掉线。
+7. **启用 MediaTek MT7925 原生双向 AWDL / 隔空投送（`v1.2.0-beta`）**：
+   - 升级 `WTLWireless.kext`，集成原生 `IO80211AWDLProtocol`（`awdl0`）与对齐对端 16 槽 EAW 信道表的 MT7925 离信道 ROC 引擎（[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）；
+   - 在 `LegionBtFix.kext` 之后加入 `BTLEAdvFixup.kext`（[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）并在 `boot-args` 启用 `-btleadv -btleadvnodupfilter`，解除 Tahoe `bluetoothd` 对第三方 MT7925 蓝牙（`0489:e111`）的 BLE 扩展广播限制。
 
 ---
 
@@ -190,6 +193,7 @@
 - [Acidanthera / OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) & `Lilu`, `VirtualSMC`, `AppleALC`, `RestrictEvents`, `BlueToolFixup`, `NVMeFix`, `VoodooPS2`, `BrightnessKeys`
 - [NullMoth / 1401](https://github.com/nullmoth/1401) & [nvidia-macos-driver](https://github.com/nullmoth/nvidia-macos-driver)（RTX 5060 Metal 3 驱动与 1401 构建工具）
 - [watchthelight-labs / WTLWireless](https://github.com/watchthelight-labs/WTLWireless) & [WTLLegionBtFix](https://github.com/watchthelight-labs/WTLLegionBtFix)（MediaTek MT7925 Wi-Fi 7 原生菜单与蓝牙驱动）
+- [retropineaple / ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm)（`BTLEAdvFixup` GPL-3.0 与 Tahoe AWDL 协议参考）
 - [laobamac / SimpleHDA](https://github.com/laobamac/SimpleHDA)（macOS 26 Tahoe 原版 AppleHDA 动态恢复）
 - [AMD-OSX / AMD_Vanilla](https://github.com/AMD-OSX/AMD_Vanilla) & [ChefKissInc / ForgedInvariant](https://github.com/ChefKissInc/ForgedInvariant)
 - [VoodooI2C / VoodooI2C](https://github.com/VoodooI2C/VoodooI2C) & [USBToolBox / kext](https://github.com/USBToolBox/kext)

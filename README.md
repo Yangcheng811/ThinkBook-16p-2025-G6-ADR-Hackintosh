@@ -15,18 +15,18 @@
 ## Branches & Releases
 
 > [!NOTE]
-> **Experimental AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch Available (`v0.2.3-alpha`)**
+> **Experimental AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch Available (`v0.3.0-alpha`)**
 >
 > Looking for **AMD Radeon 610M (`RembrandtGfx.kext`)** alongside **RTX 5060 (`NullMoth 3.1`)**?
-> Switch to the dedicated **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the pre-release EFI package from the **[Releases page](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** (tag [`v0.2.3-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.3-alpha)). It is published as a Pre-release and does not affect the stable `main` branch.
+> Switch to the dedicated **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the pre-release EFI package from the **[Releases page](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** (tag [`v0.3.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.0-alpha)). It is published as a Pre-release and does not affect the stable `main` branch.
 
 | Branch | Release | Graphics Mode | Status | Recommended For |
 |---|---|---|---|---|
-| **`main`** *(default)* | [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) | RTX 5060 dGPU Direct (`NullMoth v3.0`, iGPU disabled) | Stable | Daily driving |
-| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.2.3-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.3-alpha) | Radeon 610M (`RembrandtGfx.kext`, spoofed `0x73ff`) + RTX 5060 (`NullMoth 3.1`) | Alpha / Dual-GPU | Testing & dual-GPU development (external USB EFI recommended) |
+| **`main`** *(default)* | [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) *(Stable)* / [`v1.2.0-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-beta) *(AirDrop Beta)* | RTX 5060 dGPU Direct (`NullMoth v3.0`, iGPU disabled) | Stable / Beta | Daily driving & native MT7925 AirDrop testing |
+| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.3.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.0-alpha) | Radeon 610M (`RembrandtGfx.kext`, spoofed `0x73ff`) + RTX 5060 (`NullMoth 3.1`) | Alpha / Dual-GPU + AirDrop Beta | Testing & dual-GPU development (external USB EFI recommended) |
 
-- **Working on `igpu-610m-rembrandtgfx` (`v0.2.3-alpha`)**:
-  - Radeon 610M display & Metal acceleration on macOS 26.7.4 (`MacPro7,1`), native **240 Hz + ProMotion (60–240 Hz VRR)** via eDP DSC, DarkWake ~21 s black screen fixed (`clamshell-sleep` block), **`collect_stb` 40 s `WindowServer` Watchdog deadlock fixed**, AMD `XHC1` USB 3.0 & Bluetooth stability fix, and sanitized OpenCore 1.0.9 EFI.
+- **Working on `igpu-610m-rembrandtgfx` (`v0.3.0-alpha`)**:
+  - Radeon 610M display & Metal acceleration on macOS 26.7.4 (`MacPro7,1`), native **240 Hz + ProMotion (60–240 Hz VRR)** via eDP DSC, **native bidirectional MT7925 AirDrop (Beta)**, DarkWake ~21 s black screen fixed (`clamshell-sleep` block), **`collect_stb` 40 s `WindowServer` Watchdog deadlock fixed**, AMD `XHC1` USB 3.0 & Bluetooth stability fix, and sanitized OpenCore 1.0.9 EFI.
   - **NullMoth 3.1 RTX 5060 Dual-GPU Coexistence**: AMD 610M marked `isLowPower = true`, RTX 5060 marked `isRemovable = true` (enabling Finder's **"Prefer External GPU"** checkbox per app), NullMoth 3.1 `nvcopy` WC BAR1 `movnti` acceleration, and automatic hotplug arming.
   - **Driver Source Code**: Published at [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx).
 - **Known Issues on `igpu-610m-rembrandtgfx`**: Under heavy desktop/browser load, the 610M's 2 GB UMA VRAM can still exhaust (`AMD ERROR! Failed to allocate`) — enable **"Prefer External GPU"** on Chrome and GPU-heavy apps to offload them to the 8 GB RTX 5060; internal display goes black at minimum brightness; full sleep/wake remains experimental.
@@ -57,8 +57,8 @@
 | **dGPU** | NVIDIA GeForce RTX 5060 Laptop GPU (`10DE:2D59`, 8 GB) | Working | **Full Metal 3 hardware acceleration** via NullMoth v3.0 |
 | **iGPU** | AMD Radeon 610M (`1002:164E`) | Disabled (`main`) | Disabled via `DeviceProperties` (`disable-gpu`) on `main`; experimental driver available on [`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx) |
 | **Internal Display** | CSOT `MNG007DA6-2` (2560×1600, eDP, wired to dGPU) | Working | Brightness & `F5`/`F6` hotkeys work (see Known Limitations) |
-| **Wi-Fi** | MediaTek Wi-Fi 7 MT7925 (`14C3:7925`, `17AA:E0FF`) | Working | `WTLWireless.kext` v0.15.5 + `WTLWirelessNative.kext` (**Native Wi-Fi on 26.7.1–26.7.4, iPhone Personal Hotspot fixed**, [PR #15](https://github.com/watchthelight-labs/WTLWireless/pull/15)) |
-| **Bluetooth** | MediaTek Bluetooth (`0489:E111`) | Working | `BlueToolFixup` v2.7.2 + `LegionBtFix` v0.3.0 + `WTLWirelessBt` v0.15.5 |
+| **Wi-Fi** | MediaTek Wi-Fi 7 MT7925 (`14C3:7925`, `17AA:E0FF`) | Working | `WTLWireless.kext` v0.15.5 + `WTLWirelessNative.kext` (**Native Wi-Fi, iPhone Personal Hotspot, & Bidirectional AirDrop Beta** on 26.7.4; [AWDL source](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)) |
+| **Bluetooth** | MediaTek Bluetooth (`0489:E111`) | Working | `BlueToolFixup` v2.7.2 + `LegionBtFix` v0.3.0 + `BTLEAdvFixup` ([MT7925 BLE Adv](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0) + `WTLWirelessBt` v0.15.5 |
 | **Audio** | Realtek ALC3287 / ALC257 (`10EC:0257`, `17AA:3E22`, AMD `1022:15E3`) | Working | **`SimpleHDA` v1.0.1 + `AppleALC` v1.9.9** (`layout-id = 18` + `nmxaudio=2`), both internal stereo speakers & 3.5mm auto-switching work |
 | **HDMI/DP Audio** | NVIDIA High Definition Audio (`10DE:22EB`) | Working | `NMXAudio.kext` (`nmxaudio=2` restricts it to NVIDIA HDMI/DP only) |
 | **Touchpad** | I2C HID Touchpad (`SYNA2BA6`) | Working | `VoodooI2C` + `VoodooI2CHID` + `-vi2c-force-polling` (`VoodooGPIOAMD` stripped to prevent boot hang) |
@@ -69,7 +69,7 @@
 
 ### Known Limitations
 - **Backlight Low-Brightness Wrap-Around**: NullMoth v3.0 has a known bug on this eDP panel (`DPCD 0x701=0x9b 0x702=0xa7`, [nvidia-macos-driver #556](https://github.com/nullmoth/nvidia-macos-driver/issues/556)). Hardware brightness works smoothly from **25%–100%**, but wraps back to full brightness below ~20%. If you need smooth 0%–100% dimming, add `nvfbedpbl=0` to `boot-args` and use open-source **MonitorControl** (or **BetterDisplay**) for software dimming via `F5`/`F6`.
-- **AirDrop / Sidecar**: The MediaTek MT7925 driver does not yet implement Apple's proprietary AWDL protocol ([WTLWireless #8](https://github.com/watchthelight-labs/WTLWireless/issues/8)). Use free & open-source **LocalSend** for fast cross-device LAN file transfers.
+- **AirDrop (Beta) / Sidecar**: **Native bidirectional AirDrop (Mac ↔ iPhone) now works in `v1.2.0-beta`** on MT7925 + macOS 26.7.4 (`25G422`), with conservative transfer speed (~1 MB/s legacy OFDM12) while HT/VHT 80 MHz + 2×2 MIMO + A-MPDU acceleration is in progress. Temporarily remove `-btleadv -btleadvnodupfilter` from `boot-args` before macOS system updates. Sidecar remains unsupported; for large multi-GB LAN transfers, **LocalSend** is still recommended.
 - **Sleep / Wake**: This laptop's BIOS only supports Windows Modern Standby (**S0ix**) and does not expose legacy **ACPI S3** sleep required by macOS. Verified via `pmset sleepnow` and `pmset -g log`, macOS cannot enter true system sleep (no `Entering Sleep` entry — only display sleep / `DarkWake to FullWake from Invalid` with fans spinning), and upstream `WTLWireless` does not yet implement S3 sleep/wake recovery either. Wi-Fi and Bluetooth remain working after display sleep / DarkWake; disabling automatic system sleep in macOS System Settings and using **Display Sleep only** is recommended.
 
 ---
@@ -101,6 +101,9 @@ If you are building a Hackintosh on a similar AMD Ryzen 9 8945HX (Dragon Range) 
 6. **Fix AMD `XHC1` USB 3.0 Drive Disconnects & Cascading Bluetooth Dropouts (`v1.1.2`)**:
    - Replaced `UTBDefault.kext` with a custom ThinkBook 16p G6 ADR **`UTBMap.kext`** mapping `XHC0 (15b6)`, `XHC1 (15b7)`, and `XHC2 (15b8)`, explicitly disabling the buggy internal `XHC1` port 4 (`0x1da0:5511`);
    - Added an OpenCore `Kernel > Patch` for **`IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`** (`com.apple.iokit.IOUSBMassStorageDriver`) to disable USB 3.0 UAS Streams on AMD `XHC1` and force Bulk-Only Transport (BOT), eliminating USB 3.0 disconnects under heavy write load and preventing MT7925 Bluetooth dropouts on the shared controller.
+7. **Enable Native Bidirectional MT7925 AWDL / AirDrop (`v1.2.0-beta`)**:
+   - Upgraded `WTLWireless.kext` with our native `IO80211AWDLProtocol` (`awdl0`) and peer-slot-aligned MT7925 off-channel ROC engine ([`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop));
+   - Added `BTLEAdvFixup.kext` ([`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0, loaded after `LegionBtFix.kext`) with `-btleadv -btleadvnodupfilter` to unlock Tahoe `bluetoothd` BLE extended advertising on MT7925 (`0489:e111`).
 
 ---
 
@@ -190,6 +193,7 @@ This repository builds upon the amazing open-source Hackintosh community (origin
 - [Acidanthera / OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) & `Lilu`, `VirtualSMC`, `AppleALC`, `RestrictEvents`, `BlueToolFixup`, `NVMeFix`, `VoodooPS2`, `BrightnessKeys`
 - [NullMoth / 1401](https://github.com/nullmoth/1401) & [nvidia-macos-driver](https://github.com/nullmoth/nvidia-macos-driver) (RTX 5060 Metal 3 driver & 1401 builder)
 - [watchthelight-labs / WTLWireless](https://github.com/watchthelight-labs/WTLWireless) & [WTLLegionBtFix](https://github.com/watchthelight-labs/WTLLegionBtFix) (MediaTek MT7925 native Wi-Fi 7 & Bluetooth)
+- [retropineaple / ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) (`BTLEAdvFixup` GPL-3.0 & Tahoe AWDL protocol reference)
 - [laobamac / SimpleHDA](https://github.com/laobamac/SimpleHDA) (Dynamic vanilla AppleHDA restoration on macOS 26 Tahoe)
 - [AMD-OSX / AMD_Vanilla](https://github.com/AMD-OSX/AMD_Vanilla) & [ChefKissInc / ForgedInvariant](https://github.com/ChefKissInc/ForgedInvariant)
 - [VoodooI2C / VoodooI2C](https://github.com/VoodooI2C/VoodooI2C) & [USBToolBox / kext](https://github.com/USBToolBox/kext)
