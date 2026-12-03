@@ -103,7 +103,8 @@ If you are building a Hackintosh on a similar AMD Ryzen 9 8945HX (Dragon Range) 
    - Added an OpenCore `Kernel > Patch` for **`IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`** (`com.apple.iokit.IOUSBMassStorageDriver`) to disable USB 3.0 UAS Streams on AMD `XHC1` and force Bulk-Only Transport (BOT), eliminating USB 3.0 disconnects under heavy write load and preventing MT7925 Bluetooth dropouts on the shared controller.
 7. **Enable Native Bidirectional MT7925 AWDL / AirDrop (`v1.2.0-beta`)**:
    - Upgraded `WTLWireless.kext` with our native `IO80211AWDLProtocol` (`awdl0`) and peer-slot-aligned MT7925 off-channel ROC engine ([`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop));
-   - Added `BTLEAdvFixup.kext` ([`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0, loaded after `LegionBtFix.kext`) with `-btleadv -btleadvnodupfilter` to unlock Tahoe `bluetoothd` BLE extended advertising on MT7925 (`0489:e111`).
+   - Added `BTLEAdvFixup.kext` ([`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0, loaded after `LegionBtFix.kext`) with `-btleadv -btleadvnodupfilter` to unlock Tahoe `bluetoothd` BLE extended advertising on MT7925 (`0489:e111`);
+   - **AirDrop Usage Tip**: By macOS design, `sharingd` stops the AirDrop Bonjour server on demand when nearby iPhones go idle (BLE `GOODBYE`). If your iPhone occasionally shows *"No People Found"* or Mac → iPhone stays on *"Waiting..."* (`DNS Error: Refused`), open **Finder → AirDrop** on macOS and toggle **"Allow me to be discovered by"** from **No One → Everyone** (and set iPhone AirDrop to **Everyone for 10 Minutes**) to immediately wake `sharingd` and refresh its BLE advertising session — no reboot required.
 
 ---
 

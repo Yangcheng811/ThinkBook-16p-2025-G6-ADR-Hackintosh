@@ -102,7 +102,8 @@
    - 在 `Kernel > Patch` 中新增 **`IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`**（`com.apple.iokit.IOUSBMassStorageDriver`）内核补丁，禁用 AMD `XHC1` 上的 USB 3.0 UAS Streams 并强制走 BOT（Bulk-Only Transport）模式，彻底消除 U 盘/移动硬盘高负载写入断连及连带共享控制器上的 MT7925 蓝牙掉线。
 7. **启用 MediaTek MT7925 原生双向 AWDL / 隔空投送（`v1.2.0-beta`）**：
    - 升级 `WTLWireless.kext`，集成原生 `IO80211AWDLProtocol`（`awdl0`）与对齐对端 16 槽 EAW 信道表的 MT7925 离信道 ROC 引擎（[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）；
-   - 在 `LegionBtFix.kext` 之后加入 `BTLEAdvFixup.kext`（[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）并在 `boot-args` 启用 `-btleadv -btleadvnodupfilter`，解除 Tahoe `bluetoothd` 对第三方 MT7925 蓝牙（`0489:e111`）的 BLE 扩展广播限制。
+   - 在 `LegionBtFix.kext` 之后加入 `BTLEAdvFixup.kext`（[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）并在 `boot-args` 启用 `-btleadv -btleadvnodupfilter`，解除 Tahoe `bluetoothd` 对第三方 MT7925 蓝牙（`0489:e111`）的 BLE 扩展广播限制；
+   - **隔空投送唤醒提示**：macOS 原生省电机制下，当附近 iPhone 息屏或退出分享页发送 BLE `GOODBYE` 后，`sharingd` 会自动停止 AirDrop Bonjour 服务。如偶发 iPhone 显示「未找到用户」或 Mac → iPhone 停在「正在等待」（`DNS Error: Refused`），无需重启，只需在 Mac 上打开 **访达 → 隔空投送**，将底部「允许这些人发现我」切一次 **「关闭 → 所有人」**（同时 iPhone 设为 **「所有人（10 分钟）」**）即可立刻唤醒 `sharingd` 并刷新 BLE 广播会话。
 
 ---
 
