@@ -28,6 +28,7 @@
   - Enables `bluetoothd` BLE extended advertising and scanning on third-party MT7925 USB Bluetooth (`0489:e111`) with `-btleadv -btleadvnodupfilter` (plus APFS `#62` integrity rescue), allowing Mac ↔ iPhone AirDrop discovery and `NeedsCLink` wake.
 - **Current Beta Notes**:
   - **Bidirectional Mac ↔ iPhone file transfer works** with 0 packet errors; transfer speed is currently conservative (~1 MB/s legacy OFDM12) and will be accelerated (HT/VHT 80 MHz + 2×2 MIMO + A-MPDU) in upcoming updates.
+  - **AirDrop Wakeup Tip**: By macOS design, `sharingd` stops the AirDrop Bonjour server on demand when nearby iPhones go idle (BLE `GOODBYE`). If your iPhone occasionally shows *"No People Found"* or Mac → iPhone stays on *"Waiting..."* (`DNS Error: Refused`), open **Finder → AirDrop** on macOS and toggle **"Allow me to be discovered by"** from **No One → Everyone** (and set iPhone AirDrop to **Everyone for 10 Minutes**) to immediately wake `sharingd` and refresh its BLE advertising session — no reboot required.
   - Before installing a macOS system update, temporarily remove `-btleadv` and `-btleadvnodupfilter` from `boot-args`.
 
 ---

@@ -28,6 +28,7 @@
   - 在 `boot-args` 中启用 `-btleadv -btleadvnodupfilter`，解除 Tahoe `bluetoothd` 对第三方 MT7925 蓝牙（`0489:e111`）的 BLE 扩展广播限制（附带 APFS `#62` 校验保护），打通 Mac ↔ iPhone 隔空投送双向发现与 `NeedsCLink` 唤醒。
 - **Beta 阶段说明**：
   - **Mac ↔ iPhone 双向文件互传已实测跑通**（0 错包/0 丢包）；当前测试版为求稳定锁定了保守速率（~1 MB/s 传统 OFDM12），后续版本将逐步解锁 HT/VHT 80 MHz + 2×2 MIMO + A-MPDU 聚合提速。
+  - **隔空投送唤醒提示**：macOS 原生省电机制下，当附近 iPhone 息屏或退出分享页发送 BLE `GOODBYE` 后，`sharingd` 会自动停止 AirDrop Bonjour 服务。如偶发 iPhone 显示「未找到用户」或 Mac → iPhone 停在「正在等待」（`DNS Error: Refused`），无需重启，只需在 Mac 上打开 **访达 → 隔空投送**，将底部「允许这些人发现我」切一次 **「关闭 → 所有人」**（同时 iPhone 设为 **「所有人（10 分钟）」**）即可立刻唤醒 `sharingd` 并刷新 BLE 广播会话。
   - 执行 macOS 系统大版本/小版本升级前，建议先从 `boot-args` 中临时移除 `-btleadv` 与 `-btleadvnodupfilter`。
 
 ---
