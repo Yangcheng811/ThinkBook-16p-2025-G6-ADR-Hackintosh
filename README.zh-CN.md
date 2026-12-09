@@ -15,17 +15,17 @@
 ## 分支与发布版本
 
 > [!NOTE]
-> **实验性 AMD Radeon 610M 核显 + RTX 5060 双显卡分支已更新至 `v0.3.0-alpha`**
+> **实验性 AMD Radeon 610M 核显 + RTX 5060 双显卡分支已更新至 `v0.3.1-alpha`**
 >
-> 如需体验 **AMD Radeon 610M（`RembrandtGfx.kext`）** 核显驱动与 **RTX 5060（`NullMoth 3.1`）** 双显协同配置（含原生 MT7925 AirDrop Beta），请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支，并前往 **[Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** 下载 [`v0.3.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.0-alpha) 预发布完整引导包（标记为 Pre-release，不影响 `main` 稳态版本）。
+> 如需体验 **AMD Radeon 610M（`RembrandtGfx.kext`）** 核显驱动与 **RTX 5060（`NullMoth 3.1`）** 双显协同配置（含原生 MT7925 AirDrop + `MacBookPro16,1` 低电量模式），请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支，并前往 **[Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** 下载 [`v0.3.1-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.1-alpha) 预发布完整引导包（标记为 Pre-release，不影响 `main` 正式版）。
 
 | 分支 | 发布版本 | 显卡方案 | 状态 | 适用场景 |
 |---|---|---|---|---|
 | **`main`** *（默认）* | [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0) *（最新正式版）* | RTX 5060 独显直连（`NullMoth v3.0`，屏蔽核显） | 正式版 | 日常主力使用（含原生 MT7925 隔空投送 + `MacBookPro16,1` 低电量模式 + 真实 CPU 名称） |
-| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.3.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.0-alpha) | Radeon 610M（`RembrandtGfx.kext` 仿冒 `0x73ff`）+ RTX 5060（`NullMoth 3.1`） | 早期可用版（Alpha / 双显卡 + AirDrop Beta） | 核显测试与双卡开发（建议用外置 U 盘 EFI 引导） |
+| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.3.1-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.1-alpha) | Radeon 610M（`RembrandtGfx.kext` 仿冒 `0x73ff`）+ RTX 5060（`NullMoth 3.1`） | 早期可用版（Alpha / 双显卡 + AirDrop） | 核显测试与双卡开发（建议用外置 U 盘 EFI 引导） |
 
-- **`igpu-610m-rembrandtgfx`（`v0.3.0-alpha`）已验证可用**：
-  - macOS 26.7.4（`MacPro7,1`）下 610M 核显显示与 Metal 加速可用，已解锁内屏原生 **240 Hz + ProMotion（60–240 Hz VRR）** eDP DSC，已集成 **MediaTek MT7925 原生双向隔空投送（AirDrop Beta）**，并修复 DarkWake ~21 秒黑屏、`collect_stb` 40 秒 `WindowServer` 看门狗重启及 AMD `XHC1` USB 3.0 与蓝牙掉线问题，附带脱敏 OpenCore 1.0.9 完整 EFI。
+- **`igpu-610m-rembrandtgfx`（`v0.3.1-alpha`）已验证可用**：
+  - macOS 26.7.4（`MacBookPro16,1`，支持原生电池低电量模式与真实 CPU 名称）下 610M 核显显示与 Metal 加速可用，已解锁内屏原生 **240 Hz + ProMotion（60–240 Hz VRR）** eDP DSC，已集成 **MediaTek MT7925 原生双向隔空投送**，并修复 DarkWake ~21 秒黑屏、`collect_stb` 40 秒 `WindowServer` 看门狗重启及 AMD `XHC1` USB 3.0 与蓝牙掉线问题，附带脱敏 OpenCore 1.0.9 完整 EFI。
   - **NullMoth 3.1（RTX 5060）双显卡协同共存**：610M 标记 `isLowPower = true`，RTX 5060 标记 `isRemovable = true`（支持在访达“显示简介”中为任意应用勾选 **“首选外部 GPU”**），适配 NullMoth 3.1 `nvcopy` BAR1 WC `movnti` 写合并加速与热插拔自动布防。
   - **驱动源码已开源**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)。
 - **`igpu-610m-rembrandtgfx` 已知限制**：610M 2 GB UMA 显存在 Chrome / 动态壁纸等重负载下仍易耗尽（`AMD ERROR! Failed to allocate`），建议为 Chrome 等重度图形应用勾选“首选外部 GPU”分流至 8 GB 显存的 RTX 5060；内屏亮度调至最低全黑；完整休眠仍为实验状态。
