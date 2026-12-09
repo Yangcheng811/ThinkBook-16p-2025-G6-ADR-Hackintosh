@@ -7,7 +7,7 @@
 **OpenCore 1.0.9** Hackintosh EFI and complete installation guide for the **Lenovo ThinkBook 16p 2025 (G6 ADR / Model `21U0`)**, powered by **NullMoth `1401` + `nvidia-macos-driver` v3.0** for **NVIDIA GeForce RTX 5060 Laptop GPU** Metal 3 acceleration, tested and verified on **macOS 26.7.3 – 26.7.4 (Tahoe)**.
 
 > **Disclaimer & Safety Notes**
-> 1. `PlatformInfo > Generic` (Serial Number / MLB / UUID / ROM) in this repository is sanitized with placeholders. **You MUST generate your own SMBIOS (`MacPro7,1`) before booting — do NOT boot with the all-zero `SystemUUID` (`00000000-...`), or macOS 26 Tahoe will stall during boot.**
+> 1. `PlatformInfo > Generic` (Serial Number / MLB / UUID / ROM) in this repository is sanitized with placeholders. **You MUST generate your own SMBIOS (`MacBookPro16,1`) before booting — do NOT boot with the all-zero `SystemUUID` (`00000000-...`), or macOS 26 Tahoe will stall during boot.**
 > 2. **NEVER disable `Booter > Quirks > DisableVariableWrite = True` on this AMD platform** while `DevirtualiseMmio` or `SetupVirtualMap` is enabled — direct macOS NVRAM writes can cause certain AMD motherboards to fail POST.
 
 ---
@@ -82,7 +82,7 @@ If you are building a Hackintosh on a similar AMD Ryzen 9 8945HX (Dragon Range) 
    - Enabled kernel patch `CaseySJ | IOPCIIsHotplugPort | Fix PCI bus enumeration on AM5 | 13.0+`;
    - Blocked `com.apple.iokit.IONDRVSupport` under `Kernel > Block`;
    - Added `ForgedInvariant.kext` v1.5.0 (Zen 4 TSC synchronization);
-   - Disabled `WhateverGreen.kext`, switched SMBIOS to `MacPro7,1` (`ProcessorType = 3841`, `CustomSMBIOSGuid = True`);
+   - Disabled `WhateverGreen.kext`, set `ProcessorType = 3841` and `CustomSMBIOSGuid = True` (SMBIOS `MacBookPro16,1` on `main`);
    - Enabled `DisableRtcChecksum = True`, `LapicKernelPanic = True`, `DevirtualiseMmio = True` + full sub-4G `MmioWhitelist` (including `0xFF000000`) + `DisableVariableWrite = True` + `ResizeAppleGpuBars = 0` (for installation).
 2. **Fix Lenovo AMD Laptop `VoodooGPIOAMD` Hang**:
    - Kept `VoodooGPIO.kext` for `VoodooI2C` symbol resolution, stripped the `VoodooGPIOAMD` personality from `Contents/Info.plist`, and paired with `-vi2c-force-polling` to drive the `SYNA2BA6` I2C touchpad cleanly.
@@ -105,6 +105,9 @@ If you are building a Hackintosh on a similar AMD Ryzen 9 8945HX (Dragon Range) 
    - Upgraded `WTLWireless.kext` with our native `IO80211AWDLProtocol` (`awdl0`) and peer-slot-aligned MT7925 off-channel ROC engine ([`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop));
    - Added `BTLEAdvFixup.kext` ([`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0, loaded after `LegionBtFix.kext`) with `-btleadv -btleadvnodupfilter` to unlock Tahoe `bluetoothd` BLE extended advertising on MT7925 (`0489:e111`);
    - **AirDrop Usage Tip**: By macOS design, `sharingd` stops the AirDrop Bonjour server on demand when nearby iPhones go idle (BLE `GOODBYE`). If your iPhone occasionally shows *"No People Found"* or Mac → iPhone stays on *"Waiting..."* (`DNS Error: Refused`), open **Finder → AirDrop** on macOS and toggle **"Allow me to be discovered by"** from **No One → Everyone** (and set iPhone AirDrop to **Everyone for 10 Minutes**) to immediately wake `sharingd` and refresh its BLE advertising session — no reboot required.
+8. **Enable Native Battery Low Power Mode & Real CPU Name in About This Mac**:
+   - Switched `PlatformInfo > Generic > SystemProductName` to **`MacBookPro16,1`** (native 16-inch MacBook Pro SMBIOS supported by macOS 26 Tahoe), unlocking the native **Low Power Mode** dropdown in **System Settings → Battery**;
+   - Updated `boot-args` from `revpatch=sbvmm` to **`revpatch=sbvmm,cpuname`** so `RestrictEvents.kext` no longer overrides NVRAM's `cpuname` patch and displays the real **`AMD Ryzen 9 8945HX`** in **About This Mac**.
 
 ---
 
@@ -127,7 +130,7 @@ Press `F2` at boot to enter Lenovo BIOS:
 2. Download the latest `1401` Windows tool from [nullmoth/1401 Releases](https://github.com/nullmoth/1401/releases) and build the **macOS 26 Tahoe** Recovery USB (this automatically writes `com.apple.recovery.boot` plus the offline `NullMoth/` GPU driver package and NVIDIA firmware).
 3. **Replace EFI**: Delete the `EFI` folder on the USB drive and copy this repository's `EFI` folder to the USB root.
 4. **Generate Your Own SMBIOS**:
-   - Run [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS), pick **`MacPro7,1`**, and generate new `SystemSerialNumber`, `MLB`, and `SystemUUID`.
+   - Run [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS), pick **`MacBookPro16,1`**, and generate new `SystemSerialNumber`, `MLB`, and `SystemUUID`.
    - Open `EFI/OC/config.plist` with ProperTree / OCAT and replace the placeholders under `PlatformInfo > Generic`.
 5. **Copy Helper Scripts to USB** (already normalized to Unix `LF` line endings in `Scripts/`):
    - Copy `Scripts/WTLWireless-Recovery/` to the USB root and rename it to `WTLWireless/` (for Wi-Fi in macOS Recovery);

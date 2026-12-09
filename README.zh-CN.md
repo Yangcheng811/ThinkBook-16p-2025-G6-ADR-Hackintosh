@@ -7,7 +7,7 @@
 适用于 **联想 ThinkBook 16p 2025（G6 ADR / 型号 `21U0`）** 的 **OpenCore 1.0.9** 黑苹果 EFI 与完整安装指南，基于 **NullMoth `1401` + `nvidia-macos-driver` v3.0** 驱动 **RTX 5060 Laptop GPU**（Metal 3 硬件加速），实测运行 **macOS 26.7.3 – 26.7.4 (Tahoe)**。
 
 > **免责声明与安全提示**
-> 1. 本仓库中的 `PlatformInfo > Generic`（序列号 / MLB / UUID / ROM）已脱敏为占位符，**使用前必须自行生成三码**（机型 `MacPro7,1`）；**切勿直接使用全零 `SystemUUID`（`00000000-...`）启动，否则 macOS 26 会卡在开机阶段**。
+> 1. 本仓库中的 `PlatformInfo > Generic`（序列号 / MLB / UUID / ROM）已脱敏为占位符，**使用前必须自行生成三码**（机型 `MacBookPro16,1`）；**切勿直接使用全零 `SystemUUID`（`00000000-...`）启动，否则 macOS 26 会卡在开机阶段**。
 > 2. **AMD 平台严禁关闭 `Booter > Quirks > DisableVariableWrite = True`**（当开启 `DevirtualiseMmio` 或 `SetupVirtualMap` 时，macOS 直接写固件 NVRAM 可能导致部分 AMD 主板无法 POST）。
 
 ---
@@ -81,7 +81,7 @@
    - 启用内核补丁 `CaseySJ | IOPCIIsHotplugPort | Fix PCI bus enumeration on AM5 | 13.0+`；
    - `Kernel > Block` 屏蔽 `com.apple.iokit.IONDRVSupport`；
    - 加入 `ForgedInvariant.kext` v1.5.0（Zen 4 TSC 同步）；
-   - 关闭 `WhateverGreen.kext`，机型切换为 `MacPro7,1`（`ProcessorType = 3841`，`CustomSMBIOSGuid = True`）；
+   - 关闭 `WhateverGreen.kext`，设置 `ProcessorType = 3841`、`CustomSMBIOSGuid = True`（`main` 分支采用 `MacBookPro16,1` 机型）；
    - 开启 `DisableRtcChecksum = True`、`LapicKernelPanic = True`、`DevirtualiseMmio = True` + 全量 4G 以下 `MmioWhitelist`（含 `0xFF000000`）+ `DisableVariableWrite = True` + `ResizeAppleGpuBars = 0`（安装期）。
 2. **解决联想 AMD 笔记本 `VoodooGPIOAMD` 启动卡死**：
    - 保留 `VoodooGPIO.kext` 以满足 `VoodooI2C` 符号依赖，但从其 `Contents/Info.plist` 中移除了 `VoodooGPIOAMD` personality，并配合 `-vi2c-force-polling` 驱动 `SYNA2BA6` 触控板。
@@ -104,6 +104,9 @@
    - 升级 `WTLWireless.kext`，集成原生 `IO80211AWDLProtocol`（`awdl0`）与对齐对端 16 槽 EAW 信道表的 MT7925 离信道 ROC 引擎（[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）；
    - 在 `LegionBtFix.kext` 之后加入 `BTLEAdvFixup.kext`（[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）并在 `boot-args` 启用 `-btleadv -btleadvnodupfilter`，解除 Tahoe `bluetoothd` 对第三方 MT7925 蓝牙（`0489:e111`）的 BLE 扩展广播限制；
    - **隔空投送唤醒提示**：macOS 原生省电机制下，当附近 iPhone 息屏或退出分享页发送 BLE `GOODBYE` 后，`sharingd` 会自动停止 AirDrop Bonjour 服务。如偶发 iPhone 显示「未找到用户」或 Mac → iPhone 停在「正在等待」（`DNS Error: Refused`），无需重启，只需在 Mac 上打开 **访达 → 隔空投送**，将底部「允许这些人发现我」切一次 **「关闭 → 所有人」**（同时 iPhone 设为 **「所有人（10 分钟）」**）即可立刻唤醒 `sharingd` 并刷新 BLE 广播会话。
+8. **解锁原生电池「低电量模式」与「关于本机」真实 CPU 名称**：
+   - 将 `PlatformInfo > Generic > SystemProductName` 切换为 macOS 26 Tahoe 原生支持的 16 英寸笔记本机型 **`MacBookPro16,1`**，解锁 **系统设置 → 电池** 中的原生 **低电量模式** 选项；
+   - 将 `boot-args` 中的 `revpatch=sbvmm` 更新为 **`revpatch=sbvmm,cpuname`**，避免覆盖 NVRAM 中的 `cpuname` 补丁，使 `RestrictEvents.kext` 在 **关于本机** 中正确显示 **`AMD Ryzen 9 8945HX`**。
 
 ---
 
@@ -126,7 +129,7 @@
 2. 从 [nullmoth/1401 Releases](https://github.com/nullmoth/1401/releases) 下载最新版 `1401` Windows 工具，构建 **macOS 26 Tahoe** 恢复镜像 U 盘（工具会自动写入 `com.apple.recovery.boot` 和 `NullMoth/` 离线显卡驱动包 + NVIDIA 固件）。
 3. **替换 EFI**：删除 U 盘里的 `EFI` 文件夹，将本仓库的 `EFI` 文件夹复制到 U 盘根目录。
 4. **生成你自己的 SMBIOS 三码**：
-   - 使用 [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 选择机型 **`MacPro7,1`**，生成新的 `SystemSerialNumber`、`MLB`、`SystemUUID`。
+   - 使用 [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 选择机型 **`MacBookPro16,1`**，生成新的 `SystemSerialNumber`、`MLB`、`SystemUUID`。
    - 用 ProperTree / OCAT 打开 `EFI/OC/config.plist`，填入 `PlatformInfo > Generic` 替换占位符，保存。
 5. **复制辅助脚本到 U 盘**（确保均为 Unix `LF` 换行符，本仓库 `Scripts/` 中已转好）：
    - 将 `Scripts/WTLWireless-Recovery/` 文件夹复制到 U 盘根目录并重命名为 `WTLWireless/`（用于恢复模式联网）；
