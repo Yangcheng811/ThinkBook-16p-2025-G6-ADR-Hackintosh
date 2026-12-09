@@ -35,9 +35,16 @@
 
 ## Screenshots
 
-| macOS 26.7.4 Tahoe Desktop (Liquid Glass & Native Wi-Fi 7) | About This Mac (`MacBookPro16,1` · Ryzen 9 8945HX + RTX 5060 8 GB) |
-| :---: | :---: |
-| ![macOS 26.7.3 Tahoe Desktop](assets/macos-desktop.jpg) | ![About This Mac - RTX 5060](assets/about-this-mac.jpg) |
+<table>
+  <tr>
+    <th width="50%">macOS 26.7.4 Tahoe Desktop (Liquid Glass & Native Wi-Fi 7)</th>
+    <th width="50%">About This Mac (<code>MacBookPro16,1</code> · Ryzen 9 8945HX + RTX 5060 8 GB)</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/macos-desktop.jpg" alt="macOS 26.7.4 Tahoe Desktop" width="100%"></td>
+    <td width="50%"><img src="assets/about-this-mac-mbp161.jpg" alt="About This Mac - MacBookPro16,1 RTX 5060" width="100%"></td>
+  </tr>
+</table>
 
 <details>
 <summary>Windows 11 Hardware Verification (ThinkBook 16p G6 ADR / Ryzen 9 8945HX / RTX 5060)</summary>

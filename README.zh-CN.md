@@ -34,9 +34,16 @@
 
 ## 实机截图
 
-| macOS 26.7.4 Tahoe 桌面（Liquid Glass & 原生 Wi-Fi 7） | 关于本机（`MacBookPro16,1` · Ryzen 9 8945HX + RTX 5060 8 GB） |
-| :---: | :---: |
-| ![macOS 26.7.3 Tahoe 桌面](assets/macos-desktop.jpg) | ![关于本机 - RTX 5060](assets/about-this-mac.jpg) |
+<table>
+  <tr>
+    <th width="50%">macOS 26.7.4 Tahoe 桌面（Liquid Glass &amp; 原生 Wi-Fi 7）</th>
+    <th width="50%">关于本机（<code>MacBookPro16,1</code> · Ryzen 9 8945HX + RTX 5060 8 GB）</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/macos-desktop.jpg" alt="macOS 26.7.4 Tahoe 桌面" width="100%"></td>
+    <td width="50%"><img src="assets/about-this-mac-mbp161.jpg" alt="关于本机 - MacBookPro16,1 RTX 5060" width="100%"></td>
+  </tr>
+</table>
 
 <details>
 <summary>Windows 11 硬件信息核验（ThinkBook 16p G6 ADR / Ryzen 9 8945HX / RTX 5060）</summary>
