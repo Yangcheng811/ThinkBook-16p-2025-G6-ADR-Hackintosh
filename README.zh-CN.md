@@ -34,7 +34,7 @@
 
 ## 实机截图
 
-| macOS 26.7.3 Tahoe 桌面（Liquid Glass & 原生 Wi-Fi 7） | 关于本机（RTX 5060 8 GB Metal 3） |
+| macOS 26.7.4 Tahoe 桌面（Liquid Glass & 原生 Wi-Fi 7） | 关于本机（`MacBookPro16,1` · Ryzen 9 8945HX + RTX 5060 8 GB） |
 | :---: | :---: |
 | ![macOS 26.7.3 Tahoe 桌面](assets/macos-desktop.jpg) | ![关于本机 - RTX 5060](assets/about-this-mac.jpg) |
 

@@ -35,7 +35,7 @@
 
 ## Screenshots
 
-| macOS 26.7.3 Tahoe Desktop (Liquid Glass & Native Wi-Fi 7) | About This Mac (RTX 5060 8 GB Metal 3) |
+| macOS 26.7.4 Tahoe Desktop (Liquid Glass & Native Wi-Fi 7) | About This Mac (`MacBookPro16,1` · Ryzen 9 8945HX + RTX 5060 8 GB) |
 | :---: | :---: |
 | ![macOS 26.7.3 Tahoe Desktop](assets/macos-desktop.jpg) | ![About This Mac - RTX 5060](assets/about-this-mac.jpg) |
 
