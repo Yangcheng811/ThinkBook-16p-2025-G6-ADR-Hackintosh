@@ -22,7 +22,7 @@
 
 | Branch | Release | Graphics Mode | Status | Recommended For |
 |---|---|---|---|---|
-| **`main`** *(default)* | [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) *(Stable)* / [`v1.2.0-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-beta) *(AirDrop Beta)* | RTX 5060 dGPU Direct (`NullMoth v3.0`, iGPU disabled) | Stable / Beta | Daily driving & native MT7925 AirDrop testing |
+| **`main`** *(default)* | [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0) *(Latest Stable)* | RTX 5060 dGPU Direct (`NullMoth v3.0`, iGPU disabled) | Stable | Daily driving (AirDrop + `MacBookPro16,1` Low Power Mode + real CPU name) |
 | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.3.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.0-alpha) | Radeon 610M (`RembrandtGfx.kext`, spoofed `0x73ff`) + RTX 5060 (`NullMoth 3.1`) | Alpha / Dual-GPU + AirDrop Beta | Testing & dual-GPU development (external USB EFI recommended) |
 
 - **Working on `igpu-610m-rembrandtgfx` (`v0.3.0-alpha`)**:
@@ -69,7 +69,7 @@
 
 ### Known Limitations
 - **Backlight Low-Brightness Wrap-Around**: NullMoth v3.0 has a known bug on this eDP panel (`DPCD 0x701=0x9b 0x702=0xa7`, [nvidia-macos-driver #556](https://github.com/nullmoth/nvidia-macos-driver/issues/556)). Hardware brightness works smoothly from **25%–100%**, but wraps back to full brightness below ~20%. If you need smooth 0%–100% dimming, add `nvfbedpbl=0` to `boot-args` and use open-source **MonitorControl** (or **BetterDisplay**) for software dimming via `F5`/`F6`.
-- **AirDrop (Beta) / Sidecar**: **Native bidirectional AirDrop (Mac ↔ iPhone) now works in `v1.2.0-beta`** on MT7925 + macOS 26.7.4 (`25G422`), with conservative transfer speed (~1 MB/s legacy OFDM12) while HT/VHT 80 MHz + 2×2 MIMO + A-MPDU acceleration is in progress. Temporarily remove `-btleadv -btleadvnodupfilter` from `boot-args` before macOS system updates. Sidecar remains unsupported; for large multi-GB LAN transfers, **LocalSend** is still recommended.
+- **AirDrop / Sidecar**: **Native bidirectional AirDrop (Mac ↔ iPhone) is included in `v1.2.0`** on MT7925 + macOS 26.7.4 (`25G422`), with stable conservative transfer speed (~1–2 MB/s). Temporarily remove `-btleadv -btleadvnodupfilter` from `boot-args` before macOS system updates. Sidecar remains unsupported; for large multi-GB LAN transfers, **LocalSend** is still recommended.
 - **Sleep / Wake**: This laptop's BIOS only supports Windows Modern Standby (**S0ix**) and does not expose legacy **ACPI S3** sleep required by macOS. Verified via `pmset sleepnow` and `pmset -g log`, macOS cannot enter true system sleep (no `Entering Sleep` entry — only display sleep / `DarkWake to FullWake from Invalid` with fans spinning), and upstream `WTLWireless` does not yet implement S3 sleep/wake recovery either. Wi-Fi and Bluetooth remain working after display sleep / DarkWake; disabling automatic system sleep in macOS System Settings and using **Display Sleep only** is recommended.
 
 ---
@@ -101,7 +101,7 @@ If you are building a Hackintosh on a similar AMD Ryzen 9 8945HX (Dragon Range) 
 6. **Fix AMD `XHC1` USB 3.0 Drive Disconnects & Cascading Bluetooth Dropouts (`v1.1.2`)**:
    - Replaced `UTBDefault.kext` with a custom ThinkBook 16p G6 ADR **`UTBMap.kext`** mapping `XHC0 (15b6)`, `XHC1 (15b7)`, and `XHC2 (15b8)`, explicitly disabling the buggy internal `XHC1` port 4 (`0x1da0:5511`);
    - Added an OpenCore `Kernel > Patch` for **`IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`** (`com.apple.iokit.IOUSBMassStorageDriver`) to disable USB 3.0 UAS Streams on AMD `XHC1` and force Bulk-Only Transport (BOT), eliminating USB 3.0 disconnects under heavy write load and preventing MT7925 Bluetooth dropouts on the shared controller.
-7. **Enable Native Bidirectional MT7925 AWDL / AirDrop (`v1.2.0-beta`)**:
+7. **Enable Native Bidirectional MT7925 AWDL / AirDrop (`v1.2.0`)**:
    - Upgraded `WTLWireless.kext` with our native `IO80211AWDLProtocol` (`awdl0`) and peer-slot-aligned MT7925 off-channel ROC engine ([`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop));
    - Added `BTLEAdvFixup.kext` ([`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0, loaded after `LegionBtFix.kext`) with `-btleadv -btleadvnodupfilter` to unlock Tahoe `bluetoothd` BLE extended advertising on MT7925 (`0489:e111`);
    - **AirDrop Usage Tip**: By macOS design, `sharingd` stops the AirDrop Bonjour server on demand when nearby iPhones go idle (BLE `GOODBYE`). If your iPhone occasionally shows *"No People Found"* or Mac → iPhone stays on *"Waiting..."* (`DNS Error: Refused`), open **Finder → AirDrop** on macOS and toggle **"Allow me to be discovered by"** from **No One → Everyone** (and set iPhone AirDrop to **Everyone for 10 Minutes**) to immediately wake `sharingd` and refresh its BLE advertising session — no reboot required.

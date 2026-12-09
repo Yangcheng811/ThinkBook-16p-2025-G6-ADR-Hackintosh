@@ -21,7 +21,7 @@
 
 | 分支 | 发布版本 | 显卡方案 | 状态 | 适用场景 |
 |---|---|---|---|---|
-| **`main`** *（默认）* | [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) *（稳定版）* / [`v1.2.0-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-beta) *（AirDrop 测试版）* | RTX 5060 独显直连（`NullMoth v3.0`，屏蔽核显） | 稳定版 / Beta | 日常主力使用与原生 MT7925 隔空投送测试 |
+| **`main`** *（默认）* | [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0) *（最新正式版）* | RTX 5060 独显直连（`NullMoth v3.0`，屏蔽核显） | 正式版 | 日常主力使用（含原生 MT7925 隔空投送 + `MacBookPro16,1` 低电量模式 + 真实 CPU 名称） |
 | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.3.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.0-alpha) | Radeon 610M（`RembrandtGfx.kext` 仿冒 `0x73ff`）+ RTX 5060（`NullMoth 3.1`） | 早期可用版（Alpha / 双显卡 + AirDrop Beta） | 核显测试与双卡开发（建议用外置 U 盘 EFI 引导） |
 
 - **`igpu-610m-rembrandtgfx`（`v0.3.0-alpha`）已验证可用**：
@@ -68,7 +68,7 @@
 
 ### 已知限制
 - **背光低亮度回绕**：NullMoth v3.0 在这块 eDP 面板（`DPCD 0x701=0x9b 0x702=0xa7`）上存在已知 Bug（[nvidia-macos-driver #556](https://github.com/nullmoth/nvidia-macos-driver/issues/556)），硬件亮度在 **25%–100%** 区间正常，低于 ~20% 时会发生寄存器位宽回绕跳回最亮。如需 0%–100% 全量程平滑调光，可在 `boot-args` 中加入 `nvfbedpbl=0` 并在 macOS 内使用开源的 **MonitorControl**（或 **BetterDisplay**）接管 `F5`/`F6`。
-- **隔空投送（AirDrop Beta）/ 随航（Sidecar）**：**`v1.2.0-beta` 已在 MT7925 + macOS 26.7.4 (`25G422`) 上实现原生双向隔空投送（Mac ↔ iPhone）**；当前测试版为求稳定使用保守速率（~1 MB/s 传统 OFDM12），后续将优化 HT/VHT 80 MHz + 2×2 MIMO + A-MPDU 聚合提速。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter`。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
+- **隔空投送（AirDrop）/ 随航（Sidecar）**：**`v1.2.0` 已在 MT7925 + macOS 26.7.4 (`25G422`) 上正式集成原生双向隔空投送（Mac ↔ iPhone）**，实测稳定可用（传输速率约 1–2 MB/s）。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter`。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
 - **睡眠唤醒**：本机 BIOS 仅支持 Windows 现代待机（**S0ix**），不支持 macOS 所需的传统 **ACPI S3** 系统级睡眠。经 `pmset sleepnow` 与 `pmset -g log` 实测核查，macOS 无法进入真正的系统级睡眠（日志无 `Entering Sleep` 记录，仅触发息屏 / `DarkWake to FullWake from Invalid`，风扇保持转动），同时上游 `WTLWireless` 目前也尚未实现 S3 唤醒恢复。仅息屏 / DarkWake 唤醒后 Wi-Fi 与蓝牙均保持正常可用；建议在 macOS 系统设置中关闭自动休眠，日常仅使用“关闭显示器（息屏）”。
 
 ---
@@ -100,7 +100,7 @@
 6. **解决 AMD `XHC1` USB 3.0 写入掉盘及连带蓝牙掉线（`v1.1.2`）**：
    - 用 ThinkBook 16p G6 ADR 定制 **`UTBMap.kext`** 替换 `UTBDefault.kext`，精准映射 `XHC0 (15b6)`、`XHC1 (15b7)`、`XHC2 (15b8)` 并屏蔽异常的内置 `XHC1` 4 号口（`0x1da0:5511`）；
    - 在 `Kernel > Patch` 中新增 **`IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`**（`com.apple.iokit.IOUSBMassStorageDriver`）内核补丁，禁用 AMD `XHC1` 上的 USB 3.0 UAS Streams 并强制走 BOT（Bulk-Only Transport）模式，彻底消除 U 盘/移动硬盘高负载写入断连及连带共享控制器上的 MT7925 蓝牙掉线。
-7. **启用 MediaTek MT7925 原生双向 AWDL / 隔空投送（`v1.2.0-beta`）**：
+7. **启用 MediaTek MT7925 原生双向 AWDL / 隔空投送（`v1.2.0`）**：
    - 升级 `WTLWireless.kext`，集成原生 `IO80211AWDLProtocol`（`awdl0`）与对齐对端 16 槽 EAW 信道表的 MT7925 离信道 ROC 引擎（[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）；
    - 在 `LegionBtFix.kext` 之后加入 `BTLEAdvFixup.kext`（[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）并在 `boot-args` 启用 `-btleadv -btleadvnodupfilter`，解除 Tahoe `bluetoothd` 对第三方 MT7925 蓝牙（`0489:e111`）的 BLE 扩展广播限制；
    - **隔空投送唤醒提示**：macOS 原生省电机制下，当附近 iPhone 息屏或退出分享页发送 BLE `GOODBYE` 后，`sharingd` 会自动停止 AirDrop Bonjour 服务。如偶发 iPhone 显示「未找到用户」或 Mac → iPhone 停在「正在等待」（`DNS Error: Refused`），无需重启，只需在 Mac 上打开 **访达 → 隔空投送**，将底部「允许这些人发现我」切一次 **「关闭 → 所有人」**（同时 iPhone 设为 **「所有人（10 分钟）」**）即可立刻唤醒 `sharingd` 并刷新 BLE 广播会话。
