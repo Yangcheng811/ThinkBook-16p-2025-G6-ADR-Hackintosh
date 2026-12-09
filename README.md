@@ -1,13 +1,13 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M iGPU (`RembrandtGfx`, `v0.3.0-alpha`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M iGPU (`RembrandtGfx`, `v0.3.1-alpha`)
 
 <p align="center">
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Coexistence `v0.3.0-alpha`)**
-> - This branch provides the **experimental AMD Radeon 610M (`1002:164e`) iGPU + RTX 5060 Dual-GPU OpenCore 1.0.9 EFI** powered by our custom-ported **`RembrandtGfx.kext`** ([source repository](https://github.com/Yangcheng811/raphael-610m-gfx), ported from [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) to **Raphael / `gfx1036`**, spoofing `0x73ff` RX 6600 on **macOS 26.7.4 (`25G422`)**) alongside **NullMoth 3.1** for the NVIDIA RTX 5060 Laptop GPU, now with **Native Bidirectional MT7925 AirDrop (Beta)**.
-> - Looking for the **dGPU-only (RTX 5060) EFI**? Switch to the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) branch (stable [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) / AirDrop beta [`v1.2.0-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-beta)).
-> - **SMBIOS Sanitized**: `PlatformInfo > Generic` contains placeholder values — **generate your own `MacPro7,1` SMBIOS before booting** (**do NOT boot with the all-zero `SystemUUID`, or macOS 26 Tahoe will stall during boot**).
+> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Coexistence `v0.3.1-alpha`)**
+> - This branch provides the **experimental AMD Radeon 610M (`1002:164e`) iGPU + RTX 5060 Dual-GPU OpenCore 1.0.9 EFI** powered by our custom-ported **`RembrandtGfx.kext`** ([source repository](https://github.com/Yangcheng811/raphael-610m-gfx), ported from [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) to **Raphael / `gfx1036`**, spoofing `0x73ff` RX 6600 on **macOS 26.7.4 (`25G422`)**) alongside **NullMoth 3.1** for the NVIDIA RTX 5060 Laptop GPU, with **Native Bidirectional MT7925 AirDrop**, **`MacBookPro16,1` Battery Low Power Mode**, and real **`AMD Ryzen 9 8945HX`** CPU name.
+> - Looking for the **dGPU-only (RTX 5060) EFI**? Switch to the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) branch (latest stable [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0)).
+> - **SMBIOS Sanitized**: `PlatformInfo > Generic` contains placeholder values — **generate your own `MacBookPro16,1` SMBIOS before booting** (**do NOT boot with the all-zero `SystemUUID`, or macOS 26 Tahoe will stall during boot**).
 
 ---
 
@@ -19,9 +19,13 @@
 
 ---
 
-## What's New in `v0.3.0-alpha`
+## What's New in `v0.3.1-alpha`
 
-### Native Bidirectional MT7925 AirDrop (Beta — macOS 26.7.4 `25G422`)
+### Native Battery Low Power Mode (`MacBookPro16,1`) & Real CPU Name
+- Switched `PlatformInfo > Generic > SystemProductName` to **`MacBookPro16,1`** (native 16-inch MacBook Pro SMBIOS supported by macOS 26 Tahoe), unlocking the native **Low Power Mode** option in **System Settings → Battery**.
+- Updated `boot-args` from `revpatch=sbvmm` to **`revpatch=sbvmm,cpuname`** so `RestrictEvents.kext` displays the real **`AMD Ryzen 9 8945HX`** in **About This Mac**.
+
+### Native Bidirectional MT7925 AirDrop (`v0.3.0-alpha`+)
 - **Native `awdl0` AWDL Engine in `WTLWireless.kext`** ([source: `Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)):
   - Implements native `IO80211AWDLProtocol` (`awdl0`) and an MT7925 off-channel ROC TDM engine aligned to the peer's 16-slot EAW schedule (`TLV 4` + `TLV 18`), with per-ROC `UNI_SNIFFER`, Connac3 `OMAC_IDX=1` / `WCID=2` (`STA_REC_MLD`), full PSF/MIF TLV assembly (`TLV 4/5/18/24/7`), `PeerServiceCache`, and in-place IPv6 L4 checksum completion.
 - **MT7925 BLE Extended Advertising Fix via `BTLEAdvFixup.kext`** ([source: `Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0):

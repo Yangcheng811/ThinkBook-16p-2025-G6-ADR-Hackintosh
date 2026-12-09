@@ -1,13 +1,13 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显驱动分支 (`RembrandtGfx`, `v0.3.0-alpha`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显驱动分支 (`RembrandtGfx`, `v0.3.1-alpha`)
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b>
 </p>
 
-> **分支说明（`igpu-610m-rembrandtgfx` — 双显卡共存 + 原生 AirDrop Beta `v0.3.0-alpha`）**
-> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 的 **AMD Radeon 610M (`1002:164e`) 核显 + RTX 5060 双显卡 OpenCore 1.0.9 引导 EFI**，基于自研移植的 **`RembrandtGfx.kext`**（[源码仓库](https://github.com/Yangcheng811/raphael-610m-gfx)，源自 [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) 移植适配 **Raphael / `gfx1036`**，在 **macOS 26.7.4 (`25G422`)** 下仿冒 `0x73ff` RX 6600 启用 Metal 加速），并与 **NullMoth 3.1**（RTX 5060 Laptop GPU）深度协同共存，现已集成 **MediaTek MT7925 原生双向隔空投送（AirDrop Beta）**。
-> - 如需 **独显直连（RTX 5060）** EFI，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（稳定版 [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) / 隔空投送测试版 [`v1.2.0-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-beta)）。
-> - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已还原为占位符，**使用前请自行生成 `MacPro7,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
+> **分支说明（`igpu-610m-rembrandtgfx` — 双显卡共存 + 原生 AirDrop + 低电量模式 `v0.3.1-alpha`）**
+> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 的 **AMD Radeon 610M (`1002:164e`) 核显 + RTX 5060 双显卡 OpenCore 1.0.9 引导 EFI**，基于自研移植的 **`RembrandtGfx.kext`**（[源码仓库](https://github.com/Yangcheng811/raphael-610m-gfx)，源自 [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) 移植适配 **Raphael / `gfx1036`**，在 **macOS 26.7.4 (`25G422`)** 下仿冒 `0x73ff` RX 6600 启用 Metal 加速），并与 **NullMoth 3.1**（RTX 5060 Laptop GPU）深度协同共存，集成 **MediaTek MT7925 原生双向隔空投送**、**`MacBookPro16,1` 电池低电量模式** 与 **真实 CPU 名称显示**。
+> - 如需 **独显直连（RTX 5060）** EFI，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（最新正式版 [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0)）。
+> - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已还原为占位符，**使用前请自行生成 `MacBookPro16,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
 
 ---
 
@@ -19,9 +19,13 @@
 
 ---
 
-## `v0.3.0-alpha` 更新内容
+## `v0.3.1-alpha` 更新内容
 
-### MediaTek MT7925 原生双向隔空投送（AirDrop Beta — macOS 26.7.4 `25G422`）
+### 原生电池「低电量模式」（`MacBookPro16,1`）与真实 CPU 名称
+- 将 `PlatformInfo > Generic > SystemProductName` 切换为 macOS 26 Tahoe 原生支持的 16 英寸笔记本机型 **`MacBookPro16,1`**，解锁 **系统设置 → 电池** 原生 **低电量模式**。
+- 将 `boot-args` 中的 `revpatch=sbvmm` 更新为 **`revpatch=sbvmm,cpuname`**，使 `RestrictEvents.kext` 在 **关于本机** 中显示真实 **`AMD Ryzen 9 8945HX`**。
+
+### MediaTek MT7925 原生双向隔空投送（`v0.3.0-alpha`+）
 - **`WTLWireless.kext` 原生 `awdl0` AWDL 引擎**（源码：[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）：
   - 实现原生 `IO80211AWDLProtocol`（`awdl0`）与对齐对端 16 槽 EAW 信道表（`TLV 4` + `TLV 18`）的 MT7925 离信道 ROC 时分引擎，包含每窗 `UNI_SNIFFER`、Connac3 `OMAC_IDX=1` / `WCID=2`（`STA_REC_MLD`）、完整 PSF/MIF TLV（`TLV 4/5/18/24/7`）、`PeerServiceCache` 与 IPv6 L4 校验和补全。
 - **集成 `BTLEAdvFixup.kext` 修复 MT7925 蓝牙 BLE 扩展广播**（源码：[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）：
