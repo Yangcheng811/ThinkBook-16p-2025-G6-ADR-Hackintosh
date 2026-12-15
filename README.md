@@ -38,6 +38,7 @@
   - Fixed `MacBookPro16,1` `displaypolicyd` GMUX boot black screen, 2-CU `GE_PC_ALLOC` (Metal + OpenGL) System Settings freezes / `?` icons, `collect_stb` 40 s watchdog deadlocks, and DarkWake ~21 s blackouts;
   - Includes zero-disk-modification **native Dual-GPU display in About This Mac**, real `AMD Radeon 610M` name, `alloclow / allocboth` VRAM fallback, native **240 Hz + ProMotion (60–240 Hz VRR)** via eDP DSC, **native bidirectional MT7925 AirDrop**, and **`MacBookPro16,1` Low Power Mode**;
   - **Driver Source Code**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) ([`v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)).
+- **Version Archive**: The Releases page only displays the latest stable release per branch. Browse or download all historical releases in **[Version History (`VERSIONS.md`)](VERSIONS.md)**.
 
 ---
 

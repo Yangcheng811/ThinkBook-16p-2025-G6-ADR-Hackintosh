@@ -38,6 +38,7 @@
   - 修复 `MacBookPro16,1` `displaypolicyd` GMUX 亮背光黑屏、2-CU `GE_PC_ALLOC`（Metal + OpenGL）打开「系统设置」卡死 / `?` 图标、`collect_stb` 40 秒看门狗死锁与 DarkWake ~21 秒黑屏；
   - 新增零磁盘修改的 **「关于本机」双显卡原生显示**、真实 `AMD Radeon 610M` 名称、`alloclow / allocboth` 小显存回退机制、原生 **240 Hz + ProMotion（60–240 Hz VRR）** eDP DSC、**MT7925 原生双向隔空投送** 与 **`MacBookPro16,1` 低电量模式**；
   - **驱动源码已开源**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（[`v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）。
+- **历史版本归档**：Releases 页面仅展示各分支最新正式版，如需浏览或下载全部历史版本请访问 **[版本列表（VERSIONS.md）](VERSIONS.md)**。
 
 ---
 
