@@ -12,24 +12,32 @@
 
 ---
 
-## Branches & Releases
+## Branches & Releases (Which Branch Should I Choose?)
 
-> [!NOTE]
-> **Experimental AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch Available (`v0.3.1-alpha`)**
+> [!TIP]
+> **AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch is Now Stable: [`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)** (Driver source: [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0))
 >
-> Looking for **AMD Radeon 610M (`RembrandtGfx.kext`)** alongside **RTX 5060 (`NullMoth 3.1`)**?
-> Switch to the dedicated **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the pre-release EFI package from the **[Releases page](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** (tag [`v0.3.1-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.1-alpha)). It is published as a Pre-release and does not affect the stable `main` branch.
+> To run **AMD Radeon 610M + RTX 5060 Dual-GPU in BIOS Hybrid Mode**, switch to the **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the stable **[`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)** package.
+> *(Note: Older `v0.3.1-alpha` and `raphael-610m-gfx v0.1.0-alpha` contain severe bugs including `MacBookPro16,1` boot black screen and System Settings freezes — do not use them.)*
 
-| Branch | Release | Graphics Mode | Status | Recommended For |
-|---|---|---|---|---|
-| **`main`** *(default)* | [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0) *(Latest Stable)* | RTX 5060 dGPU Direct (`NullMoth v3.0`, iGPU disabled) | Stable | Daily driving (AirDrop + `MacBookPro16,1` Low Power Mode + real CPU name) |
-| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.3.1-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.1-alpha) | Radeon 610M (`RembrandtGfx.kext`, spoofed `0x73ff`) + RTX 5060 (`NullMoth 3.1`) | Alpha / Dual-GPU + AirDrop | Testing & dual-GPU development (external USB EFI recommended) |
+| Aspect | **`main`** *(Default · dGPU-Direct Daily Driver)* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *(Hybrid Dual-GPU Stable)* |
+|---|---|---|
+| **Latest Stable Release** | [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0) | [`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu) |
+| **BIOS Graphics Mode** | **Discrete Graphics (dGPU Direct)** | **Hybrid Graphics (Switchable)** |
+| **Desktop & Animations** | **RTX 5060 (8 GB VRAM) drives `WindowServer` & all animations natively** | AMD 610M (2 CU / shared UMA) drives built-in eDP compositing; Metal compute & video decode offload to RTX 5060 |
+| **Heavy Multi-App Smoothness** | **Best** (silky 240 Hz even with dozens of windows & live wallpapers) | Smooth for light–medium workloads; **on 16 GB RAM + 1 GB UMA, heavy multi-window / live wallpapers can stutter on 2 CUs** (120 Hz + static wallpaper recommended) |
+| **Windows AAA Gaming RAM** | **Full 16 GB available** (iGPU disabled, 0 MB reserved) | BIOS UMA reserves 1–2 GB (keep **1 GB** on 16 GB laptops for 15 GB Windows RAM; 32 GB laptops can comfortably use **2 GB**) |
+| **Battery & Dual-Boot** | Higher idle draw; requires BIOS switch if Windows uses Hybrid mode | **Better light-use battery life** & **zero BIOS switching** between Windows and macOS |
+| **About This Mac** | `NVIDIA GeForce RTX 5060 Laptop GPU 8 GB` | **Natively displays BOTH `AMD Radeon 610M 1 GB` + `NVIDIA GeForce RTX 5060 Laptop GPU 8 GB`** |
 
-- **Working on `igpu-610m-rembrandtgfx` (`v0.3.1-alpha`)**:
-  - Radeon 610M display & Metal acceleration on macOS 26.7.4 (`MacBookPro16,1`, native Battery Low Power Mode & real CPU name), native **240 Hz + ProMotion (60–240 Hz VRR)** via eDP DSC, **native bidirectional MT7925 AirDrop**, DarkWake ~21 s black screen fixed (`clamshell-sleep` block), **`collect_stb` 40 s `WindowServer` Watchdog deadlock fixed**, AMD `XHC1` USB 3.0 & Bluetooth stability fix, and sanitized OpenCore 1.0.9 EFI.
-  - **NullMoth 3.1 RTX 5060 Dual-GPU Coexistence**: AMD 610M marked `isLowPower = true`, RTX 5060 marked `isRemovable = true` (enabling Finder's **"Prefer External GPU"** checkbox per app), NullMoth 3.1 `nvcopy` WC BAR1 `movnti` acceleration, and automatic hotplug arming.
-  - **Driver Source Code**: Published at [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx).
-- **Known Issues on `igpu-610m-rembrandtgfx`**: Under heavy desktop/browser load, the 610M's 2 GB UMA VRAM can still exhaust (`AMD ERROR! Failed to allocate`) — enable **"Prefer External GPU"** on Chrome and GPU-heavy apps to offload them to the 8 GB RTX 5060; internal display goes black at minimum brightness; full sleep/wake remains experimental.
+**Quick Selection Guide:**
+- **Choose `main` (recommended daily driver for most users)**: If you want **full RTX 5060-driven 240 Hz animations**, heavy multitasking / live wallpapers, or **16 GB RAM + Windows AAA gaming** (keeps all 16 GB RAM available).
+- **Choose `igpu-610m-rembrandtgfx` (Dual-GPU Stable)**: If you prefer **lower light-use power draw**, **no BIOS MUX toggling** between Windows and macOS, **native dual-GPU display & coexistence**, or have **32 GB RAM**.
+
+- **Verified & Fixed in `igpu-610m-rembrandtgfx` (`v1.0.0-igpu`)**:
+  - Fixed `MacBookPro16,1` `displaypolicyd` GMUX boot black screen, 2-CU `GE_PC_ALLOC` (Metal + OpenGL) System Settings freezes / `?` icons, `collect_stb` 40 s watchdog deadlocks, and DarkWake ~21 s blackouts;
+  - Includes zero-disk-modification **native Dual-GPU display in About This Mac**, real `AMD Radeon 610M` name, `alloclow / allocboth` VRAM fallback, native **240 Hz + ProMotion (60–240 Hz VRR)** via eDP DSC, **native bidirectional MT7925 AirDrop**, and **`MacBookPro16,1` Low Power Mode**;
+  - **Driver Source Code**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) ([`v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)).
 
 ---
 
@@ -62,7 +70,7 @@
 | **Laptop / Board** | Lenovo ThinkBook 16p 2025 (G6 ADR, `21U0`, `LNVNB161216`) | Working | BIOS `R7CN28WW` (Discrete GPU / dGPU-Direct mode required) |
 | **CPU** | AMD Ryzen 9 8945HX (Dragon Range / Zen 4, 16C/32T) | Working | AMD Vanilla Patches + `ForgedInvariant.kext` v1.5.0 |
 | **dGPU** | NVIDIA GeForce RTX 5060 Laptop GPU (`10DE:2D59`, 8 GB) | Working | **Full Metal 3 hardware acceleration** via NullMoth v3.0 |
-| **iGPU** | AMD Radeon 610M (`1002:164E`) | Disabled (`main`) | Disabled via `DeviceProperties` (`disable-gpu`) on `main`; experimental driver available on [`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx) |
+| **iGPU** | AMD Radeon 610M (`1002:164E`) | Disabled (`main`) | Disabled via `DeviceProperties` (`disable-gpu`) on `main`; stable dual-GPU iGPU EFI available on [`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx) ([`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)) |
 | **Internal Display** | CSOT `MNG007DA6-2` (2560×1600, eDP, wired to dGPU) | Working | Brightness & `F5`/`F6` hotkeys work (see Known Limitations) |
 | **Wi-Fi** | MediaTek Wi-Fi 7 MT7925 (`14C3:7925`, `17AA:E0FF`) | Working | `WTLWireless.kext` v0.15.5 + `WTLWirelessNative.kext` (**Native Wi-Fi, iPhone Personal Hotspot, & Bidirectional AirDrop Beta** on 26.7.4; [AWDL source](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)) |
 | **Bluetooth** | MediaTek Bluetooth (`0489:E111`) | Working | `BlueToolFixup` v2.7.2 + `LegionBtFix` v0.3.0 + `BTLEAdvFixup` ([MT7925 BLE Adv](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0) + `WTLWirelessBt` v0.15.5 |

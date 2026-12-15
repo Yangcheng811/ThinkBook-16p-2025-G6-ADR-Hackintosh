@@ -12,23 +12,32 @@
 
 ---
 
-## 分支与发布版本
+## 分支与发布版本（如何选择分支？）
 
-> [!NOTE]
-> **实验性 AMD Radeon 610M 核显 + RTX 5060 双显卡分支已更新至 `v0.3.1-alpha`**
+> [!TIP]
+> **AMD Radeon 610M 核显 + RTX 5060 双显卡分支现已发布正式版 [`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)**（驱动源码 [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）
 >
-> 如需体验 **AMD Radeon 610M（`RembrandtGfx.kext`）** 核显驱动与 **RTX 5060（`NullMoth 3.1`）** 双显协同配置（含原生 MT7925 AirDrop + `MacBookPro16,1` 低电量模式），请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支，并前往 **[Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases)** 下载 [`v0.3.1-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.1-alpha) 预发布完整引导包（标记为 Pre-release，不影响 `main` 正式版）。
+> 如需在 **BIOS 混合模式** 下使用 **AMD Radeon 610M + RTX 5060 双显卡协同**，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支并下载正式版 [`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)。
+> *（注：旧测试版 `v0.3.1-alpha` 与驱动源码 `v0.1.0-alpha` 存在 `MacBookPro16,1` 开机黑屏、系统设置卡死等严重 Bug，请勿再使用。）*
 
-| 分支 | 发布版本 | 显卡方案 | 状态 | 适用场景 |
-|---|---|---|---|---|
-| **`main`** *（默认）* | [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0) *（最新正式版）* | RTX 5060 独显直连（`NullMoth v3.0`，屏蔽核显） | 正式版 | 日常主力使用（含原生 MT7925 隔空投送 + `MacBookPro16,1` 低电量模式 + 真实 CPU 名称） |
-| **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** | [`v0.3.1-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.1-alpha) | Radeon 610M（`RembrandtGfx.kext` 仿冒 `0x73ff`）+ RTX 5060（`NullMoth 3.1`） | 早期可用版（Alpha / 双显卡 + AirDrop） | 核显测试与双卡开发（建议用外置 U 盘 EFI 引导） |
+| 对比维度 | **`main`** *（默认 · 独显直连主力版）* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *（核显双卡正式版）* |
+|---|---|---|
+| **最新正式版** | [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0) | [`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu) |
+| **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
+| **桌面与系统动画** | **RTX 5060（8 GB 显存）全程原生接管 `WindowServer` 与全部动画** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
+| **多窗口与高刷体验** | **极佳**（240 Hz + 多开几十个窗口 + 动态壁纸全程丝滑） | 轻中度办公流畅；**16 GB 内存 + 1 GB UMA 下多开重度窗口或动态壁纸时 2-CU 动画会掉帧**（建议 120 Hz + 静态壁纸） |
+| **Windows 大型 3A 游戏内存** | **完整 16 GB 可用**（核显关闭，0 内存占用） | BIOS 划走 1–2 GB UMA（16 GB 机型建议保持 **1 GB** 以留出 15 GB 给 Windows；32 GB 机型可放心设 **2 GB**） |
+| **续航与双系统切换** | 独显常驻功耗略高；若 Windows 用混合模式需切 BIOS | **低功耗续航更好**，且 **Windows / macOS 共用混合模式免切 BIOS** |
+| **关于本机显示** | `NVIDIA GeForce RTX 5060 Laptop GPU 8 GB` | **原生双行同时显示 `AMD Radeon 610M 1 GB` + `NVIDIA GeForce RTX 5060 Laptop GPU 8 GB`** |
 
-- **`igpu-610m-rembrandtgfx`（`v0.3.1-alpha`）已验证可用**：
-  - macOS 26.7.4（`MacBookPro16,1`，支持原生电池低电量模式与真实 CPU 名称）下 610M 核显显示与 Metal 加速可用，已解锁内屏原生 **240 Hz + ProMotion（60–240 Hz VRR）** eDP DSC，已集成 **MediaTek MT7925 原生双向隔空投送**，并修复 DarkWake ~21 秒黑屏、`collect_stb` 40 秒 `WindowServer` 看门狗重启及 AMD `XHC1` USB 3.0 与蓝牙掉线问题，附带脱敏 OpenCore 1.0.9 完整 EFI。
-  - **NullMoth 3.1（RTX 5060）双显卡协同共存**：610M 标记 `isLowPower = true`，RTX 5060 标记 `isRemovable = true`（支持在访达“显示简介”中为任意应用勾选 **“首选外部 GPU”**），适配 NullMoth 3.1 `nvcopy` BAR1 WC `movnti` 写合并加速与热插拔自动布防。
-  - **驱动源码已开源**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)。
-- **`igpu-610m-rembrandtgfx` 已知限制**：610M 2 GB UMA 显存在 Chrome / 动态壁纸等重负载下仍易耗尽（`AMD ERROR! Failed to allocate`），建议为 Chrome 等重度图形应用勾选“首选外部 GPU”分流至 8 GB 显存的 RTX 5060；内屏亮度调至最低全黑；完整休眠仍为实验状态。
+**一句话选型建议：**
+- **选 `main`（绝大多数用户日常主力首选）**：想要 **RTX 5060 全程接管 240 Hz 丝滑桌面动画**、习惯多开应用或动态壁纸，或 **16 GB 内存且在 Windows 玩大型 3A 游戏**（保住完整 16 GB 内存）。
+- **选 `igpu-610m-rembrandtgfx`（核显双卡正式版）**：看重**轻办公低功耗续航**、不想在 Windows / macOS 间频繁切换 BIOS 显卡模式、希望体验 **610M + RTX 5060 原生双卡显示与协同**，或**已升级 32 GB 内存**。
+
+- **`igpu-610m-rembrandtgfx`（`v1.0.0-igpu`）已完整修复并验证**：
+  - 修复 `MacBookPro16,1` `displaypolicyd` GMUX 亮背光黑屏、2-CU `GE_PC_ALLOC`（Metal + OpenGL）打开「系统设置」卡死 / `?` 图标、`collect_stb` 40 秒看门狗死锁与 DarkWake ~21 秒黑屏；
+  - 新增零磁盘修改的 **「关于本机」双显卡原生显示**、真实 `AMD Radeon 610M` 名称、`alloclow / allocboth` 小显存回退机制、原生 **240 Hz + ProMotion（60–240 Hz VRR）** eDP DSC、**MT7925 原生双向隔空投送** 与 **`MacBookPro16,1` 低电量模式**；
+  - **驱动源码已开源**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（[`v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）。
 
 ---
 
@@ -61,7 +70,7 @@
 | **机型 / 主板** | Lenovo ThinkBook 16p 2025 (G6 ADR, `21U0`, `LNVNB161216`) | 正常 | BIOS `R7CN28WW`（需切换独显直连） |
 | **处理器** | AMD Ryzen 9 8945HX (Dragon Range / Zen 4, 16C/32T) | 正常 | AMD Vanilla Patches + `ForgedInvariant.kext` v1.5.0 |
 | **独立显卡** | NVIDIA GeForce RTX 5060 Laptop GPU (`10DE:2D59`, 8 GB) | 正常 | **Metal 3 硬件加速**（通过 NullMoth v3.0 驱动） |
-| **核显** | AMD Radeon 610M (`1002:164E`) | 已屏蔽（`main`） | `main` 分支通过 `DeviceProperties` 注入 `disable-gpu` 屏蔽；实验性核显驱动请见 [`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx) 分支 |
+| **核显** | AMD Radeon 610M (`1002:164E`) | 已屏蔽（`main`） | `main` 分支通过 `DeviceProperties` 注入 `disable-gpu` 屏蔽；核显双卡正式版请见 [`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx) 分支（[`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)） |
 | **内置屏幕** | CSOT `MNG007DA6-2` (2560×1600, eDP, 独显直连) | 正常 | 亮度和 `F5`/`F6` 快捷键可用（见下方已知限制） |
 | **无线网卡** | MediaTek Wi-Fi 7 MT7925 (`14C3:7925`, `17AA:E0FF`) | 正常 | `WTLWireless.kext` v0.15.5 + `WTLWirelessNative.kext`（**26.7.4 原生 Wi-Fi、iPhone 个人热点及双向隔空投送 Beta**，[AWDL 源码](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)） |
 | **蓝牙** | MediaTek Bluetooth (`0489:E111`) | 正常 | `BlueToolFixup` v2.7.2 + `LegionBtFix` v0.3.0 + `BTLEAdvFixup`（[MT7925 BLE 广播适配](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）+ `WTLWirelessBt` v0.15.5 |
