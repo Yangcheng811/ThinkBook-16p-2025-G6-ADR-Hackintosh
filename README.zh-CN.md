@@ -12,6 +12,7 @@
 > - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 在 **BIOS 混合模式（Hybrid Graphics）** 下的 **AMD Radeon 610M (`1002:164e`) 核显 + NVIDIA RTX 5060 双显卡 OpenCore 1.0.9 正式版 EFI**，基于开源移植的 **`RembrandtGfx.kext` `v1.0.0`**（[源码仓库 `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)）与 **NullMoth 3.1 / 3.4.1** 协同运行。
 > - 如需 **RTX 5060 独显直连（全程接管 240 Hz 桌面动画与全部渲染）**，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（最新正式版 [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0)）。
 > - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已脱敏为占位符，**使用前请自行生成 `MacBookPro16,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
+> - **历史版本入口**：GitHub Releases 仅保留各分支最新正式版，全部历史版本请见 **[版本列表（VERSIONS.md）](VERSIONS.md)**。
 
 ---
 

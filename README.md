@@ -12,6 +12,7 @@
 > - This branch provides the **stable OpenCore 1.0.9 EFI for BIOS Hybrid Graphics Mode** on the **Lenovo ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)**, driving the **AMD Radeon 610M (`1002:164e`) iGPU** via our custom-ported **`RembrandtGfx.kext` `v1.0.0`** ([source: `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)) alongside **NullMoth 3.1 / 3.4.1** for the **NVIDIA GeForce RTX 5060 Laptop GPU**.
 > - Looking for **RTX 5060 Discrete-Direct mode (full dGPU-driven 240 Hz desktop animations & rendering)**? Switch to the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) branch (latest stable [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0)).
 > - **SMBIOS Sanitized**: `PlatformInfo > Generic` contains placeholder values — **generate your own `MacBookPro16,1` SMBIOS before booting** (**do NOT boot with the all-zero `SystemUUID`, or macOS 26 Tahoe will stall during boot**).
+> - **Version History**: Only the latest stable release per branch is kept on GitHub Releases. Browse or download all historical versions in **[Version History (`VERSIONS.md`)](VERSIONS.md)**.
 
 ---
 
