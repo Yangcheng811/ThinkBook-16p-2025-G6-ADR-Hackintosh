@@ -1,89 +1,91 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显驱动分支 (`RembrandtGfx`, `v0.3.1-alpha`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显双卡正式版 (`RembrandtGfx`, `v1.0.0-igpu`)
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b>
 </p>
 
-> **分支说明（`igpu-610m-rembrandtgfx` — 双显卡共存 + 原生 AirDrop + 低电量模式 `v0.3.1-alpha`）**
-> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 的 **AMD Radeon 610M (`1002:164e`) 核显 + RTX 5060 双显卡 OpenCore 1.0.9 引导 EFI**，基于自研移植的 **`RembrandtGfx.kext`**（[源码仓库](https://github.com/Yangcheng811/raphael-610m-gfx)，源自 [caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) 移植适配 **Raphael / `gfx1036`**，在 **macOS 26.7.4 (`25G422`)** 下仿冒 `0x73ff` RX 6600 启用 Metal 加速），并与 **NullMoth 3.1**（RTX 5060 Laptop GPU）深度协同共存，集成 **MediaTek MT7925 原生双向隔空投送**、**`MacBookPro16,1` 电池低电量模式** 与 **真实 CPU 名称显示**。
-> - 如需 **独显直连（RTX 5060）** EFI，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（最新正式版 [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0)）。
-> - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已还原为占位符，**使用前请自行生成 `MacBookPro16,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
+> [!CAUTION]
+> **旧测试版 `v0.3.1-alpha`（及驱动源码 `v0.1.0-alpha`）存在严重 Bug，请直接升级至 `v1.0.0-igpu`！**
+> `v0.3.1-alpha` 在切换至 `MacBookPro16,1` 后缺少 `displaypolicyd` GMUX 绕过补丁会导致**开机亮背光黑屏**，且缺少 2-CU `GE_PC_ALLOC` OpenGL/Metal 补丁与 `alloclow` 显存回退机制会导致打开「系统设置」等界面时桌面卡死与图标显示 `?`。以上问题均已在 **`v1.0.0-igpu`**（`RembrandtGfx v1.0.0`）中彻底修复。
+
+> **分支说明（`igpu-610m-rembrandtgfx` — 核显 + RTX 5060 双显卡正式版 `v1.0.0-igpu`）**
+> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 在 **BIOS 混合模式（Hybrid Graphics）** 下的 **AMD Radeon 610M (`1002:164e`) 核显 + NVIDIA RTX 5060 双显卡 OpenCore 1.0.9 正式版 EFI**，基于开源移植的 **`RembrandtGfx.kext` `v1.0.0`**（[源码仓库 `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)）与 **NullMoth 3.1 / 3.4.1** 协同运行。
+> - 如需 **RTX 5060 独显直连（全程接管 240 Hz 桌面动画与全部渲染）**，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（最新正式版 [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0)）。
+> - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已脱敏为占位符，**使用前请自行生成 `MacBookPro16,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
+
+---
+
+## 如何选择分支？（`main` 独显直连 vs `igpu-610m-rembrandtgfx` 核显双卡）
+
+> **核心技术背景**：macOS 的桌面与系统动画（`WindowServer`，负责调度中心、程序坞、最小化、Liquid Glass 毛玻璃）**强制运行在物理直连内屏的那张显卡上**，无法在混合模式下由无屏显的独显软件接管。因此两条分支定位完全不同，请按自身场景选择：
+
+| 对比维度 | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main)（`v1.2.0` · **独显直连主力版**） | **`igpu-610m-rembrandtgfx`**（`v1.0.0-igpu` · **核显双卡正式版**） |
+|---|---|---|
+| **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
+| **桌面 / 动画接管** | **RTX 5060（8 GB 显存）全程原生接管** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
+| **多窗口流畅度** | **极佳**（240 Hz + 多开几十个窗口 + 动态壁纸全程丝滑） | 轻中度办公流畅；**16 GB 内存 + 1 GB UMA 下多开重度窗口或动态壁纸时 2-CU 动画会掉帧**（建议 120 Hz + 静态壁纸） |
+| **Windows 大型 3A 游戏内存** | **完整 16 GB 可用**（核显关闭不占内存） | BIOS 划走 1 GB / 2 GB UMA（16 GB 机型建议只设 **1 GB** 以保住 Windows 15 GB 内存；32 GB 机型可放心设 **2 GB**） |
+| **续航与发热** | 独显常驻，待机功耗较高、续航较短 | **支持核显低功耗驱动 + `MacBookPro16,1` 低电量模式**，轻办公续航更好 |
+| **切换双系统便利性** | 若 Windows 想用混合模式需进 BIOS 切换 | **无需来回切 BIOS**，Windows 与 macOS 共用混合模式 |
+| **关于本机显示** | `NVIDIA GeForce RTX 5060 Laptop GPU 8 GB` | **原生双行同时显示 `AMD Radeon 610M 1 GB` + `NVIDIA GeForce RTX 5060 Laptop GPU 8 GB`** |
+
+**选型建议：**
+- **选 `main`（独显直连，绝大多数用户的日常主力推荐）**：追求 **240 Hz 全程满血丝滑动画**、经常同时打开大量应用 / 使用动态壁纸、**16 GB 内存且需要在 Windows 畅玩大型 3A 游戏**（需要满血 16 GB 内存）。
+- **选 `igpu-610m-rembrandtgfx`（核显双卡正式版）**：看重**轻办公低功耗续航**、不想在 Windows/macOS 之间频繁切 BIOS 显卡模式、希望体验 **610M + RTX 5060 原生双卡协同**，或**已升级 32 GB 内存**（可将 BIOS UMA 调至 2 GB 兼顾流畅度与 Windows 内存）。
 
 ---
 
 ## 实机截图（macOS 26.7.4 Tahoe — 混合 / 双显卡模式）
 
-| 关于本机（`AMD Radeon RX 6600`） | 系统信息（610M `0x73ff` Metal + RTX 5060） |
-| :---: | :---: |
-| ![关于本机 - RX 6600](assets/igpu-about-this-mac.jpg) | ![系统信息 - 双显卡识别](assets/igpu-system-info.jpg) |
+<table>
+  <tr>
+    <th width="50%">关于本机（<code>MacBookPro16,1</code> · Ryzen 9 8945HX + 610M &amp; RTX 5060 双显卡原生显示）</th>
+    <th width="50%">系统信息（AMD 610M Metal 3 + NVIDIA RTX 5060 协同识别）</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/igpu-about-this-mac-dualgpu.jpg" alt="关于本机 - AMD Radeon 610M + NVIDIA RTX 5060 双显卡" width="100%"></td>
+    <td width="50%"><img src="assets/igpu-system-info.jpg" alt="系统信息 - 双显卡识别" width="100%"></td>
+  </tr>
+</table>
 
 ---
 
-## `v0.3.1-alpha` 更新内容
+## `v1.0.0-igpu`（正式版）更新内容
 
-### 原生电池「低电量模式」（`MacBookPro16,1`）与真实 CPU 名称
-- 将 `PlatformInfo > Generic > SystemProductName` 切换为 macOS 26 Tahoe 原生支持的 16 英寸笔记本机型 **`MacBookPro16,1`**，解锁 **系统设置 → 电池** 原生 **低电量模式**。
-- 将 `boot-args` 中的 `revpatch=sbvmm` 更新为 **`revpatch=sbvmm,cpuname`**，使 `RestrictEvents.kext` 在 **关于本机** 中显示真实 **`AMD Ryzen 9 8945HX`**。
+基于 [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)，彻底修复 `v0.3.1-alpha` 中的严重问题并完善体验：
 
-### MediaTek MT7925 原生双向隔空投送（`v0.3.0-alpha`+）
-- **`WTLWireless.kext` 原生 `awdl0` AWDL 引擎**（源码：[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）：
-  - 实现原生 `IO80211AWDLProtocol`（`awdl0`）与对齐对端 16 槽 EAW 信道表（`TLV 4` + `TLV 18`）的 MT7925 离信道 ROC 时分引擎，包含每窗 `UNI_SNIFFER`、Connac3 `OMAC_IDX=1` / `WCID=2`（`STA_REC_MLD`）、完整 PSF/MIF TLV（`TLV 4/5/18/24/7`）、`PeerServiceCache` 与 IPv6 L4 校验和补全。
-- **集成 `BTLEAdvFixup.kext` 修复 MT7925 蓝牙 BLE 扩展广播**（源码：[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）：
-  - 在 `boot-args` 中启用 `-btleadv -btleadvnodupfilter`，解除 Tahoe `bluetoothd` 对第三方 MT7925 蓝牙（`0489:e111`）的 BLE 扩展广播限制（附带 APFS `#62` 校验保护），打通 Mac ↔ iPhone 隔空投送双向发现与 `NeedsCLink` 唤醒。
-- **Beta 阶段说明**：
-  - **Mac ↔ iPhone 双向文件互传已实测跑通**（0 错包/0 丢包）；当前测试版为求稳定锁定了保守速率（~1 MB/s 传统 OFDM12），后续版本将逐步解锁 HT/VHT 80 MHz + 2×2 MIMO + A-MPDU 聚合提速。
-  - **隔空投送唤醒提示**：macOS 原生省电机制下，当附近 iPhone 息屏或退出分享页发送 BLE `GOODBYE` 后，`sharingd` 会自动停止 AirDrop Bonjour 服务。如偶发 iPhone 显示「未找到用户」或 Mac → iPhone 停在「正在等待」（`DNS Error: Refused`），无需重启，只需在 Mac 上打开 **访达 → 隔空投送**，将底部「允许这些人发现我」切一次 **「关闭 → 所有人」**（同时 iPhone 设为 **「所有人（10 分钟）」**）即可立刻唤醒 `sharingd` 并刷新 BLE 广播会话。
-  - 执行 macOS 系统大版本/小版本升级前，建议先从 `boot-args` 中临时移除 `-btleadv` 与 `-btleadvnodupfilter`。
-
----
-
-## 历史更新（`v0.2.0-alpha` – `v0.2.3-alpha`）
-
-### AMD `XHC1` USB 3.0 与蓝牙防掉线稳定性修复（`v0.2.3-alpha`）
-- **ThinkBook 16p G6 ADR 定制 USB 端口映射（`UTBMap.kext`）**：使用定制 `UTBMap.kext` 替换 `UTBDefault.kext`，精准映射 `XHC0 (15b6)`、`XHC1 (15b7)` 与 `XHC2 (15b8)`，并屏蔽异常的内置 `XHC1` 4 号口（`0x1da0:5511`）。
-- **禁用 AMD `XHC1` USB 3.0 UAS Streams**：在 `EFI/OC/config.plist` 的 `Kernel > Patch` 中新增 `IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`（`com.apple.iokit.IOUSBMassStorageDriver`）补丁，强制走稳定的 BOT（Bulk-Only Transport）协议，彻底解决 U 盘/移动硬盘高负载写入掉盘及连带共享 `XHC1` 控制器的 MT7925 蓝牙断连问题。
-
-### 0. 内屏原生 240 Hz + ProMotion（60–240 Hz VRR）eDP DSC 解锁（`v0.2.2-alpha`, `RembrandtGfx` `f7efed5`）
-- **解锁 eDP DSC 12 bpp**：修补苹果 `AmdDalServices`（`setupDsc` / `createStream` / `sendDscEnable`）中 3 处仅放行外接 DP（`0x20`）的硬编码判断，改为同时放行内置 eDP（`0x80`，`testb $0xa0`），使 AMD DC 原生 eDP DSC 链路在 HBR2 4-lane 下完整生效（可用 `-rmbno240` 关闭）。
-- **高刷 eDP 管线时钟自动提频**：当内置 eDP 像素时钟超过 `600 MHz`（165Hz / 240Hz）时，自动向 PMFW 申请最高 `1200 MHz` 的 `DISPCLK/DPPCLK`。
-- **实机验证真 240 Hz 与 ProMotion**：进系统后双击运行一次 **`Scripts/install-240hz-edid.command`**（输入登录密码并重启，支持 `--uninstall` 卸载），即可安装 `DisplayVendorID-e77/DisplayProductID-1659` 并在「系统设置 → 显示器」中完整显示 `60 / 120 / 165 / 240 Hz` 与 **ProMotion（60–240 Hz 自适应刷新率）**（`CVDisplayLink` 实测硬件 VSync `240.05 Hz`）。
-
-### 1. Raphael 610M 核显稳定性修复（`RembrandtGfx` `3d8fa05`）
-- **修复 `collect_stb` 持锁死循环导致的 40 秒灰屏/看门狗重启**：在 `probe.cpp` 中 hook `AMDRadeonX6000_AMDNavi23Hardware::collect_stb(AmdStbInfo*)` 直接返回 `false`，彻底消除读取 `0xecc182`/`0xecc183` 导致的 `WindowServer` 锁死。
-- **补齐 GC 10.3.6 黄金寄存器与 MMIO 防护**：补充 `SQG_CONFIG`、`SX_DEBUG_1` 黄金寄存器初始化（可用 `-rmbnogoldenguard` 关闭），并对 `0xFFFFFFFF` 异常读数加保护。
-- **降低后台轮询开销**：默认关闭每 5 秒一次的 VRAM 页表全量扫描（按需 `-rmbptperiodic` 开启），清理 SMU `DisallowGfxOff(0x17)` 逻辑并完善 DCN/DMUB/SMCA 诊断日志。
-- **同步实测稳定启动参数**：新增 `-rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -rmbsubmitscan` 与 `nvfbhotplugpoll=3`。
-
-### 2. 与 NullMoth 3.1（RTX 5060）双显卡深度共存
-- **AMD 610M 标记为低功耗核显（`isLowPower = true`）**：修补 `AMDRadeonX6000_AMDGraphicsAccelerator::populateAccelConfig`（`0x30804200 -> 0x30804600`，可用 `-rmbnoigpulowpower` 关闭），让系统与 Metal 应用正确区分 610M 核显与 RTX 5060 独显。
-- **RTX 5060 标记为可移除/外置 GPU（`isRemovable = true`）**：修补 `NVAccel::populateAccelConfig`（`0x30844300 -> 0x30846300`，可用 `-rmbnonvremovable` 关闭），现在可在访达中右键任意应用 → **显示简介** → 勾选 **“首选外部 GPU”**，将 Chrome、Steam、游戏或视频软件定向交给 8 GB 显存的 RTX 5060 渲染。
-- **适配 NullMoth 3.1 `nvcopy` BAR1 WC 写合并加速**：替换 `NVDisplayPipe::performTransaction` 的 8-bit BGRA 拷贝循环为 `movnti` 写合并加速（`sysctl debug.rmb_nvcopy = 4`，可用 `-rmbnonvcopy` 关闭）。
-- **NullMoth 热插拔自动布防**：监听 `NVRMNVDAFramebuffer` 发布并在启动完成后自动配置 `debug.nvaccelfb`、`debug.nvrmfb_agdc_k5`、`debug.nvrmfb_agdc`、`debug.nvaccel_iop`（可用 `-rmbnonvhotplug` 关闭）。
+1. **彻底修复 `MacBookPro16,1` 开机亮背光黑屏（`displaypolicyd` GMUX 绕过）**
+   - 在 `RembrandtGfx.kext`（`umdpatch.cpp`）新增运行时页面补丁，绕过 `/usr/libexec/displaypolicyd` 对 `MacBookPro16,1` 的 GMUX 板号匹配，彻底解决 `v0.3.1-alpha` 亮背光黑屏死等 `AppleMuxControl` 的严重 Bug，同时完整保留原生 **电池低电量模式** 与 **240 Hz ProMotion**（可用 `-rmbnodpdpatch` 关闭）。
+2. **彻底修复 2-CU 桌面无响应与图标显示 `?`（`GE_PC_ALLOC` Metal + OpenGL 双补丁）**
+   - 同时为 `AMDRadeonX6000MTLDriver` 与 `AMDRadeonX6000GLDriver` 打上 `GE_PC_ALLOC 0x3ff -> 0x7e` 补丁，解决 610M 2-CU 参数缓存过订阅导致的「打开系统设置卡死、图标显示 `?`、GPU VM Fault 循环」问题（可用 `-rmbnopcalloc7e` 关闭）。
+3. **新增「关于本机」原生双显卡同时显示 + 真实显卡型号名**
+   - 在 `EFI/OC/config.plist` 中将核显 `model` 修正为真实名称 **`AMD Radeon 610M`**；
+   - 在 `RembrandtGfx.kext`（`umdpatch.cpp`）新增零磁盘修改的 `cs_validate_page/range` 运行时补丁，放行 `System Information.app` 与 `AboutExtension.appex`（`SPInfoDisplayList`）对无屏显第二显卡的 GMUX/内建总线过滤，**无需修改任何系统文件**即可在「关于本机」与「系统设置 → 通用 → 关于本机」原生显示 **`AMD Radeon 610M 1 GB`** 与 **`NVIDIA GeForce RTX 5060 Laptop GPU 8 GB`**（可用 `-rmbnoaboutdualgpu` 关闭）。
+4. **移植 `alloclow / allocboth` 小显存回退机制并清理调试参数**
+   - 在 `probe.cpp` 中移植 `wzh4869` 的 `alloclow / allocboth` 显存回退逻辑（版本无关符号解析，支持低位 256 MB BAR0 + 高位全显存联合非连续分配），大幅减少 512 MB–1 GB 小显存下的分配失败与纹理换页（可用 `-rmbnoalloclow` 关闭）；
+   - 移除 `boot-args` 中的 `debug=0x100` 与 `-rmbsubmitscan`，并默认加入 **`-rmbnodisklog`** 关闭每 0.5 秒一次的内核磁盘 `fsync` 调试日志，降低日常后台抖动。
 
 ---
 
-## 已验证可用功能
+## 历史版本已集成的核心能力（`v0.2.0-alpha` – `v0.3.1-alpha`）
 
-- **AMD Radeon 610M（`1002:164e`, Rev `0xd8`, Raphael `gfx1036`, 2 CU）Metal 硬件加速**：
-  - macOS 26.7.4 (`25G422`) 正常进桌面（`2560 × 1600`, 30 位色深 ARGB2101010），Metal 加速正常（`102-RAPHAEL-008`，建议 BIOS 将 UMA 显存调至 `2 GB` 及以上）。
-- **DarkWake / 合盖 ~21 秒黑屏已修复**：
-  - `sleep.cpp` 内置 `clamshell-sleep` 阻断，消除开机 DarkWake 黑屏。
-- **NVIDIA RTX 5060 Laptop GPU（`10de:2d59`, `17aa:8036`）协同工作**：
-  - 双卡同时被 Metal 正确枚举（`610M: lowPower=true`，`RTX 5060: lowPower=false, removable=true`）；支持 NVDEC 视频硬解、按应用勾选“首选外部 GPU”，或执行 `defaults write -g GPUSelectionPolicy preferRemovable && defaults write com.apple.Metal deviceNameMatch "NVIDIA"` 全局将用户态 Metal 应用默认分流到 RTX 5060。
-- **内屏原生 240 Hz 高刷 + ProMotion（60–240 Hz VRR）+ MT7925 原生 Wi-Fi / iPhone 个人热点正常**：
-  - `RembrandtGfx.kext` 已修补苹果 `AmdDalServices`（`setupDsc` / `createStream` / `sendDscEnable`）对 `SIGNAL_TYPE_EDP (0x80)` 的 DSC 限制，并在 eDP 高像素时钟下向 PMFW 申请最高 `1200 MHz` `DISPCLK/DPPCLK`；
-  - 进桌面后双击运行一次 **`Scripts/install-240hz-edid.command`**（或手动将 `Scripts/DisplayVendorID-e77/DisplayProductID-1659` 复制到 `/Library/Displays/Contents/Resources/Overrides/DisplayVendorID-e77/`）并重启，即可在 610M 核显下永久解锁 `2560 × 1600 @ 60 / 120 / 165 / 240 Hz` 与 **ProMotion（60–240 Hz 自适应刷新率）**（`CVDisplayLink` 实测硬件 VSync `240.05 Hz`；加 `-rmbno240` 可关闭 eDP DSC 补丁）；
-  - 已同步升级 `WTLWireless.kext` 至 **v0.15.5** 并合入 Tahoe `25G422` + `0x37/0x31/0x167` 修复（[PR #15](https://github.com/watchthelight-labs/WTLWireless/pull/15)），iPhone 个人热点与常规 WPA2 Wi-Fi 均可正常连接。
+- **原生电池「低电量模式」（`MacBookPro16,1`）与真实 CPU 名称（`AMD Ryzen 9 8945HX`）**：`revpatch=sbvmm,cpuname`。
+- **MediaTek MT7925 原生双向隔空投送（AirDrop）**：集成 `WTLWireless.kext` v0.15.5 原生 `awdl0` 引擎（[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）与 `BTLEAdvFixup.kext`（[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）。升级 macOS 前请临时移除 `-btleadv -btleadvnodupfilter`；若偶发发现超时，在访达 → 隔空投送切一次「关闭 → 所有人」即可立即唤醒。
+- **内屏原生 240 Hz + ProMotion（60–240 Hz VRR）eDP DSC 解锁**：进桌面后双击运行一次 **`Scripts/install-240hz-edid.command`** 并重启即可解锁 `60 / 120 / 165 / 240 Hz` 与 ProMotion（加 `-rmbno240` 关闭）。
+- **AMD `XHC1` USB 3.0 与蓝牙防掉线**：定制 `UTBMap.kext` + 禁用 `XHC1` UAS Streams 内核补丁。
+- **`collect_stb` 40 秒 `WindowServer` 死锁灰屏修复** 与 **DarkWake ~21 秒黑屏修复**。
+- **NullMoth 3.1 / 3.4.1（RTX 5060）双显卡协同共存**：610M 标记 `isLowPower = true`，RTX 5060 标记 `isRemovable = true`（支持在访达「显示简介」勾选「首选外部 GPU」，或执行 `defaults write -g GPUSelectionPolicy preferRemovable && defaults write com.apple.Metal deviceNameMatch "NVIDIA"` 全局默认 Metal 分流至 RTX 5060）。
 
 ---
 
-## 已知问题与使用建议
+## 硬件限制与流畅度调优建议
 
-1. **610M 2 GB 显存高压易耗尽（`AMD ERROR! Failed to allocate`）**：
-   - 若把 `WindowServer`、Chrome（Skia/Dawn Metal）与动态壁纸全部堆在 2 GB 核显上，长时间运行可能耗尽显存并诱发 GFX 卡死 / 连续 GPU Reset。
-   - **推荐缓解方式**：在“应用程序”里右键 **Google Chrome** 等重度图形应用 → **显示简介** → 勾选 **“首选外部 GPU”**，将渲染和显存占用分流到 8 GB 的 RTX 5060 上。
-2. **内屏亮度最低全黑**：核显下将亮度调至最低仍会背光全黑。
-3. **休眠尚未恢复验证**：当前配置通过 `-rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep` 规避休眠路径，完整 S3/合盖休眠仍属实验状态。
+1. **BIOS UMA 显存与刷新率建议**：
+   - **16 GB 内存用户（兼顾 Windows 大型游戏）**：建议 BIOS 将核显显存设为 **`1 GB`**（保留 Windows 15 GB 内存），并在 macOS 中将刷新率设为 **`120 Hz`**、使用**静态壁纸**（动态壁纸会持续占用 610M 2-CU 与显存带宽）；
+   - **32 GB 内存用户**：可将 BIOS 核显显存设为 **`2 GB`**，多开窗口的动画流畅度会显著提升；
+   - **重度多开 / 追求 240 Hz 满血动画**：推荐直接使用 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支的 **BIOS 独显直连** 方案。
+2. **内屏亮度最低全黑**：核显通道将亮度拉至最低一格会熄灭背光，调高一格即恢复。
+3. **ACPI S3 休眠**：本机 BIOS 仅提供 Windows S0ix 现代待机，未暴露 macOS 所需 ACPI S3，请使用「关闭显示器（息屏）」代替系统休眠。
 
 ---
 
@@ -91,15 +93,15 @@
 
 - **`boot-args`**：
   ```text
-  -v debug=0x100 keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -rmbsubmitscan
+  -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -rmbnodisklog
   ```
 - **`Booter > Quirks > ResizeAppleGpuBars`**：`10`
-- **使用建议**：建议先部署到**外接测试 U 盘（`OC_USB`）**试用，保留内置硬盘上稳定的 `main` 分支（RTX 5060 独显直连）EFI 不动。
-- **驱动源码**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（`RembrandtGfx` 源码仓库）。
+- **驱动源码仓库**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（Tag: [`v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）。
 
 ---
 
 ## 致谢（Credits）
 
 - 上游核显驱动架构：[caoshiyuan0211-blip / winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh)（`RembrandtGfx`）
+- 2-CU `GE_PC_ALLOC` 与 `alloclow` 显存回退参考：RLuf 610M patches & `wzh4869/Radeon-680M-Hackintosh`
 - 其余平台组件与开源许可：见 `LICENSES/` 目录及 [`main` 分支文档](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/blob/main/README.zh-CN.md)。
