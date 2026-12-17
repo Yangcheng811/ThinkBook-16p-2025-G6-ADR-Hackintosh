@@ -71,7 +71,7 @@ Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael
 ## Previously Integrated Capabilities (`v0.2.0-alpha` – `v0.3.1-alpha`)
 
 - **Native Battery Low Power Mode (`MacBookPro16,1`) & Real CPU Name (`AMD Ryzen 9 8945HX`)**: `revpatch=sbvmm,cpuname`.
-- **Native Bidirectional MT7925 AirDrop**: `WTLWireless.kext` v0.15.5 native `awdl0` engine ([`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)) + `BTLEAdvFixup.kext` ([`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0). Temporarily remove `-btleadv -btleadvnodupfilter` before macOS updates; if discovery occasionally sleeps, toggle Finder → AirDrop **No One → Everyone**.
+- **Native Bidirectional MT7925 AirDrop**: `WTLWireless.kext` v0.15.5 native `awdl0` engine with 80 MHz VHT + 64-frame A-MPDU & `MtkStall` stability fixes ([`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)) + `BTLEAdvFixup.kext` v0.9.13 with cold-boot Random Static Address fix ([`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0). Temporarily remove `-btleadv -btleadvnodupfilter -btleadvlocalkeys` before macOS updates (do NOT enable `-btleadvirklist` on MT7925).
 - **Native 240 Hz + ProMotion (60–240 Hz VRR) via eDP DSC**: Run **`Scripts/install-240hz-edid.command`** once and reboot to unlock `60 / 120 / 165 / 240 Hz` + ProMotion (opt-out `-rmbno240`).
 - **AMD `XHC1` USB 3.0 & Bluetooth Stability**: Custom `UTBMap.kext` + UAS Streams disable kernel patch.
 - **`collect_stb` 40 s `WindowServer` Watchdog Fix** & **DarkWake ~21 s Black Screen Fix**.
@@ -94,7 +94,7 @@ Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael
 
 - **`boot-args`**:
   ```text
-  -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -rmbnodisklog
+  -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -btleadvlocalkeys -rmbnodisklog
   ```
 - **`Booter > Quirks > ResizeAppleGpuBars`**: `10`
 - **Driver Source Repository**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) (Tag: [`v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)).

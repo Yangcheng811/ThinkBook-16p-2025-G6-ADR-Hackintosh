@@ -71,7 +71,7 @@
 ## 历史版本已集成的核心能力（`v0.2.0-alpha` – `v0.3.1-alpha`）
 
 - **原生电池「低电量模式」（`MacBookPro16,1`）与真实 CPU 名称（`AMD Ryzen 9 8945HX`）**：`revpatch=sbvmm,cpuname`。
-- **MediaTek MT7925 原生双向隔空投送（AirDrop）**：集成 `WTLWireless.kext` v0.15.5 原生 `awdl0` 引擎（[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）与 `BTLEAdvFixup.kext`（[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）。升级 macOS 前请临时移除 `-btleadv -btleadvnodupfilter`；若偶发发现超时，在访达 → 隔空投送切一次「关闭 → 所有人」即可立即唤醒。
+- **MediaTek MT7925 原生高速双向隔空投送（AirDrop）**：集成 `WTLWireless.kext` v0.15.5 原生 `awdl0` 引擎（80 MHz VHT + 64 帧 A-MPDU 与 `MtkStall` 稳定性修复，[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）与 `BTLEAdvFixup.kext` v0.9.13（冷启动 Random Static Address 修复，[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）。升级 macOS 前请临时移除 `-btleadv -btleadvnodupfilter -btleadvlocalkeys`（MT7925 请勿启用 `-btleadvirklist`）。
 - **内屏原生 240 Hz + ProMotion（60–240 Hz VRR）eDP DSC 解锁**：进桌面后双击运行一次 **`Scripts/install-240hz-edid.command`** 并重启即可解锁 `60 / 120 / 165 / 240 Hz` 与 ProMotion（加 `-rmbno240` 关闭）。
 - **AMD `XHC1` USB 3.0 与蓝牙防掉线**：定制 `UTBMap.kext` + 禁用 `XHC1` UAS Streams 内核补丁。
 - **`collect_stb` 40 秒 `WindowServer` 死锁灰屏修复** 与 **DarkWake ~21 秒黑屏修复**。
@@ -94,7 +94,7 @@
 
 - **`boot-args`**：
   ```text
-  -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -rmbnodisklog
+  -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -btleadvlocalkeys -rmbnodisklog
   ```
 - **`Booter > Quirks > ResizeAppleGpuBars`**：`10`
 - **驱动源码仓库**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（Tag: [`v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）。
