@@ -73,8 +73,8 @@
 | **独立显卡** | NVIDIA GeForce RTX 5060 Laptop GPU (`10DE:2D59`, 8 GB) | 正常 | **Metal 3 硬件加速**（通过 NullMoth v3.0 驱动） |
 | **核显** | AMD Radeon 610M (`1002:164E`) | 已屏蔽（`main`） | `main` 分支通过 `DeviceProperties` 注入 `disable-gpu` 屏蔽；核显双卡正式版请见 [`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx) 分支（[`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)） |
 | **内置屏幕** | CSOT `MNG007DA6-2` (2560×1600, eDP, 独显直连) | 正常 | 亮度和 `F5`/`F6` 快捷键可用（见下方已知限制） |
-| **无线网卡** | MediaTek Wi-Fi 7 MT7925 (`14C3:7925`, `17AA:E0FF`) | 正常 | `WTLWireless.kext` v0.15.5 + `WTLWirelessNative.kext`（**26.7.4 原生 Wi-Fi、iPhone 个人热点及双向隔空投送 Beta**，[AWDL 源码](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)） |
-| **蓝牙** | MediaTek Bluetooth (`0489:E111`) | 正常 | `BlueToolFixup` v2.7.2 + `LegionBtFix` v0.3.0 + `BTLEAdvFixup`（[MT7925 BLE 广播适配](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）+ `WTLWirelessBt` v0.15.5 |
+| **无线网卡** | MediaTek Wi-Fi 7 MT7925 (`14C3:7925`, `17AA:E0FF`) | 正常 | `WTLWireless.kext` v0.15.5 + `WTLWirelessNative.kext`（**26.7.4 原生 Wi-Fi、iPhone 个人热点及 80 MHz VHT 双向隔空投送**，[AWDL 源码](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)） |
+| **蓝牙** | MediaTek Bluetooth (`0489:E111`) | 正常 | `BlueToolFixup` v2.7.2 + `LegionBtFix` v0.3.0 + `BTLEAdvFixup` v0.9.13（[MT7925 BLE 广播与冷启修复](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）+ `WTLWirelessBt` v0.15.5 |
 | **声卡** | Realtek ALC3287 / ALC257 (`10EC:0257`, `17AA:3E22`, AMD `1022:15E3`) | 正常 | **`SimpleHDA` v1.0.1 + `AppleALC` v1.9.9**（`layout-id = 18` + `nmxaudio=2`），内置双扬声器 & 3.5mm 耳机自动切换均正常 |
 | **HDMI/DP 音频** | NVIDIA High Definition Audio (`10DE:22EB`) | 正常 | `NMXAudio.kext`（`nmxaudio=2` 仅接管 NVIDIA HDMI/DP） |
 | **触控板** | I2C HID Touchpad (`SYNA2BA6`) | 正常 | `VoodooI2C` + `VoodooI2CHID` + `-vi2c-force-polling`（已剔除 `VoodooGPIOAMD` 防卡死） |
@@ -85,7 +85,7 @@
 
 ### 已知限制
 - **背光低亮度回绕**：NullMoth v3.0 在这块 eDP 面板（`DPCD 0x701=0x9b 0x702=0xa7`）上存在已知 Bug（[nvidia-macos-driver #556](https://github.com/nullmoth/nvidia-macos-driver/issues/556)），硬件亮度在 **25%–100%** 区间正常，低于 ~20% 时会发生寄存器位宽回绕跳回最亮。如需 0%–100% 全量程平滑调光，可在 `boot-args` 中加入 `nvfbedpbl=0` 并在 macOS 内使用开源的 **MonitorControl**（或 **BetterDisplay**）接管 `F5`/`F6`。
-- **隔空投送（AirDrop）/ 随航（Sidecar）**：**`v1.2.0` 已在 MT7925 + macOS 26.7.4 (`25G422`) 上正式集成原生双向隔空投送（Mac ↔ iPhone）**，实测稳定可用（传输速率约 1–2 MB/s）。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter`。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
+- **隔空投送（AirDrop）/ 随航（Sidecar）**：**已完整集成 MT7925 + macOS 26.7.4 (`25G429`) 原生双向隔空投送（Mac ↔ iPhone）**，支持 **80 MHz VHT + 64 帧 A-MPDU Block Ack 高速传输**，并已修复冷启动 BLE 广播与 `MtkStall` 误触发重载问题。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter -btleadvlocalkeys`（注意：MT7925 请勿启用 `-btleadvirklist`）。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
 - **睡眠唤醒**：本机 BIOS 仅支持 Windows 现代待机（**S0ix**），不支持 macOS 所需的传统 **ACPI S3** 系统级睡眠。经 `pmset sleepnow` 与 `pmset -g log` 实测核查，macOS 无法进入真正的系统级睡眠（日志无 `Entering Sleep` 记录，仅触发息屏 / `DarkWake to FullWake from Invalid`，风扇保持转动），同时上游 `WTLWireless` 目前也尚未实现 S3 唤醒恢复。仅息屏 / DarkWake 唤醒后 Wi-Fi 与蓝牙均保持正常可用；建议在 macOS 系统设置中关闭自动休眠，日常仅使用“关闭显示器（息屏）”。
 
 ---
@@ -117,9 +117,9 @@
 6. **解决 AMD `XHC1` USB 3.0 写入掉盘及连带蓝牙掉线（`v1.1.2`）**：
    - 用 ThinkBook 16p G6 ADR 定制 **`UTBMap.kext`** 替换 `UTBDefault.kext`，精准映射 `XHC0 (15b6)`、`XHC1 (15b7)`、`XHC2 (15b8)` 并屏蔽异常的内置 `XHC1` 4 号口（`0x1da0:5511`）；
    - 在 `Kernel > Patch` 中新增 **`IOUSBMassStorageInterfaceNub::CheckForAndEnableUAS`**（`com.apple.iokit.IOUSBMassStorageDriver`）内核补丁，禁用 AMD `XHC1` 上的 USB 3.0 UAS Streams 并强制走 BOT（Bulk-Only Transport）模式，彻底消除 U 盘/移动硬盘高负载写入断连及连带共享控制器上的 MT7925 蓝牙掉线。
-7. **启用 MediaTek MT7925 原生双向 AWDL / 隔空投送（`v1.2.0`）**：
-   - 升级 `WTLWireless.kext`，集成原生 `IO80211AWDLProtocol`（`awdl0`）与对齐对端 16 槽 EAW 信道表的 MT7925 离信道 ROC 引擎（[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）；
-   - 在 `LegionBtFix.kext` 之后加入 `BTLEAdvFixup.kext`（[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）并在 `boot-args` 启用 `-btleadv -btleadvnodupfilter`，解除 Tahoe `bluetoothd` 对第三方 MT7925 蓝牙（`0489:e111`）的 BLE 扩展广播限制；
+7. **启用 MediaTek MT7925 原生高速双向 AWDL / 隔空投送**：
+   - 升级 `WTLWireless.kext`，集成原生 `IO80211AWDLProtocol`（`awdl0`）、对齐对端 16 槽 EAW 信道表的 MT7925 离信道 ROC 引擎、**80 MHz VHT + 64 帧 RX/TX Block Ack**，并修复离信道 AWDL 帧误触发 `MtkStall` 重载及重载后 AWDL 状态残留问题（[`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)）；
+   - 在 `LegionBtFix.kext` 之后加入 `BTLEAdvFixup.kext` v0.9.13（基于上游 `v0.7.0-beta.4`，[`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0）并在 `boot-args` 启用 `-btleadv -btleadvnodupfilter -btleadvlocalkeys`，支持冷启动自动生成 Random Static Address（解决开机首次隔空投送 `STATUS 718` 搜不到设备，无需手动开关蓝牙）；
    - **隔空投送唤醒提示**：macOS 原生省电机制下，当附近 iPhone 息屏或退出分享页发送 BLE `GOODBYE` 后，`sharingd` 会自动停止 AirDrop Bonjour 服务。如偶发 iPhone 显示「未找到用户」或 Mac → iPhone 停在「正在等待」（`DNS Error: Refused`），无需重启，只需在 Mac 上打开 **访达 → 隔空投送**，将底部「允许这些人发现我」切一次 **「关闭 → 所有人」**（同时 iPhone 设为 **「所有人（10 分钟）」**）即可立刻唤醒 `sharingd` 并刷新 BLE 广播会话。
 8. **解锁原生电池「低电量模式」与「关于本机」真实 CPU 名称**：
    - 将 `PlatformInfo > Generic > SystemProductName` 切换为 macOS 26 Tahoe 原生支持的 16 英寸笔记本机型 **`MacBookPro16,1`**，解锁 **系统设置 → 电池** 中的原生 **低电量模式** 选项；
