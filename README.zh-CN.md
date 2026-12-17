@@ -80,7 +80,7 @@
 | **触控板** | I2C HID Touchpad (`SYNA2BA6`) | 正常 | `VoodooI2C` + `VoodooI2CHID` + `-vi2c-force-polling`（已剔除 `VoodooGPIOAMD` 防卡死） |
 | **键盘 & 快捷键** | PS/2 键盘 (`KBC8042`) + `F5`/`F6` 亮度键 + 4 档背光 / `F4` 静音键 | 正常 | `VoodooPS2Controller` v2.3.8（`ps2kbdonly=1 ps2rst=0`）+ `BrightnessKeys` v1.0.4 + `ThinkBookVPC` v1.3.0 + `SSDT-KBC0-MicMute.aml` |
 | **NVMe 固态** | UMIS 1 TB NVMe (`1CC4:6C14`) | 正常 | `NVMeFix.kext` v1.1.4 |
-| **电池与联想控制中心** | ACPI Battery + `VPC0` / `WMIU` / `EC0` | 正常 | `VirtualSMC` + `SMCBatteryManager` + **`ThinkBookVPC.kext`**（配合 [**ThinkBook Toolbox `v2.0.0-g6-adr`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v2.0.0-g6-adr) 支持性能模式、CPU/GPU 温度与双风扇转速、80% 养护充电、快充、USB 常供电、Fn 锁、4 档键盘背光及杜比扬声器调校） |
+| **电池与联想控制中心** | ACPI Battery + `VPC0` / `WMIU` / `EC0` | 正常 | `VirtualSMC` + `SMCBatteryManager` + **`ThinkBookVPC.kext`**（配合 [**ThinkBook Toolbox `v3.1.0`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.0) · [完整使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)，支持性能模式、CPU/GPU 温度与双风扇转速、80% 养护充电、杜比扬声器调校、G6 ADR 专属驱动状态页、SHA-256 安全自动更新 EFI 及 `-v` 啰嗦模式开关） |
 | **引导与安全启动** | OpenCore 1.0.9 + UEFI Secure Boot | 正常 | 图形化界面 `OpenCanopy`（`Acidanthera\GoldenGate`），**已实测支持开启 UEFI 安全启动**（自签名 `.efi` + 保留联想原厂密钥） |
 
 ### 已知限制
@@ -126,7 +126,7 @@
    - 将 `boot-args` 中的 `revpatch=sbvmm` 更新为 **`revpatch=sbvmm,cpuname`**，避免覆盖 NVRAM 中的 `cpuname` 补丁，使 `RestrictEvents.kext` 在 **关于本机** 中正确显示 **`AMD Ryzen 9 8945HX`**。
 9. **集成 macOS 版联想控制中心（ThinkBook Toolbox G6 ADR 适配）**：
    - 内置适配 AMD `EC0` 只读 ACPI 传感器回退（`CPUT`/`GPUT`/`FANS`/`FA2S`）的 **`ThinkBookVPC.kext`** 及适配 `\_SB.PCI0.LPC0.KBC0` 路径的 **`SSDT-KBC0-MicMute.aml`**；
-   - 配合独立发布的 [**ThinkBook Toolbox `v2.0.0-g6-adr`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v2.0.0-g6-adr)（基于 [`pandariayu/thinkbook-toolbox`](https://github.com/pandariayu/thinkbook-toolbox)，已向上游提交 [PR #1](https://github.com/pandariayu/thinkbook-toolbox/pull/1)），可直接在菜单栏切换电池节能 / 智能散热 / 极致性能（`DYTC v5`）、查看 CPU/GPU 温度与双风扇转速、开关 80% 电池养护充电 / 快充 / USB 常供电 / Fn 锁 / 4 档键盘背光，以及启用 CoreAudio Tap 杜比扬声器调校。
+   - 配合独立发布的 [**ThinkBook Toolbox `v3.1.0`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.0)（基于 [`pandariayu/thinkbook-toolbox`](https://github.com/pandariayu/thinkbook-toolbox)，已向上游提交 [PR #1](https://github.com/pandariayu/thinkbook-toolbox/pull/1)；详见[完整使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)），可直接在菜单栏切换电池节能 / 智能散热 / 极致性能（`DYTC v5`）、查看 CPU/GPU 温度与双风扇转速、开关 80% 电池养护充电 / 快充 / USB 常供电 / Fn 锁 / 4 档键盘背光、启用 CoreAudio Tap 杜比扬声器调校，并内置 G6 ADR 专属驱动状态诊断、支持在线/本地 SHA-256 严格校验与三码自动保留的 OpenCore EFI 自动更新器、全部历史版本更新日志窗口以及一键 `-v` 啰嗦模式启动开关。
 
 ---
 
