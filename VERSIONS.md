@@ -21,13 +21,13 @@
 - 集成 ThinkBook 16p 2025 G6 ADR 专用 **`ThinkBookVPC.kext` v1.3.0**，支持通过 AMD `EC0` ACPI 字段（`CPUT`/`GPUT`/`FANS`/`FA2S`）实时读取 CPU/GPU 温度与双风扇转速。
 - 完整支持 **DYTC v5** 性能模式切换（电池节能 / 智能散热 / 极致性能）、80% 电池养护模式、快速充电、USB 睡眠常供电、Fn 锁定与 4 档键盘背光控制。
 - 新增 **`SSDT-KBC0-MicMute.aml`**，映射 `\_SB.PCI0.LPC0.KBC0` 补全 F4 麦克风静音键及状态灯联动。
-- 配套发布原生菜单栏工具 **`ThinkBook Toolbox v2.0.0-g6-adr`**，支持实时温度/风扇监控、杜比风格扬声器均衡与快捷键控制。
+- 配套发布原生菜单栏工具 **`ThinkBook Toolbox v3.1.0`**，支持实时温度/风扇监控、杜比风格扬声器均衡、G6 ADR 专属驱动状态页、SHA-256 安全自动更新 EFI 及 `-v` 啰嗦模式开关。
 
 **English Changelog**:
 - Integrated **`ThinkBookVPC.kext` v1.3.0** ported for ThinkBook 16p 2025 G6 ADR, reading real-time CPU/GPU temperatures and dual-fan RPM via AMD `EC0` ACPI fields (`CPUT`/`GPUT`/`FANS`/`FA2S`).
 - Full support for **DYTC v5** power modes (Battery Saving / Intelligent Cooling / Extreme Performance), 80% battery conservation mode, rapid charge, always-on USB, Fn lock, and 4-level keyboard backlight.
 - Added **`SSDT-KBC0-MicMute.aml`** (`\_SB.PCI0.LPC0.KBC0`) for F4 microphone mute hotkey and LED synchronization.
-- Bundled with **`ThinkBook Toolbox v2.0.0-g6-adr`** for native menu bar controls, telemetry, and speaker DSP tuning.
+- Bundled with **`ThinkBook Toolbox v3.1.0`** for native menu bar controls, telemetry, speaker DSP tuning, tailored G6 ADR Drivers dashboard, safe SHA-256 OpenCore EFI auto-updater, and `-v` verbose boot toggle.
 
 ### `v1.2.1`
 <!-- tb-efi: tag=v1.2.1 channel=discrete prerelease=false deprecated=false published=2026-12-17T14:21:59+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.1.zip efi_sha256=6957a448123035c547198dca55afb0cd18b20a4c51a8d36183e7d9bdd6b7e31d -->
@@ -145,7 +145,7 @@
 **中文更新日志**：
 - 同步集成 **`ThinkBookVPC.kext` v1.3.0**（AMD `EC0` 温度/双风扇 + DYTC v5 性能模式 + 80% 电池养护/快充/USB 常供电/Fn 锁/背光控制）与 **`SSDT-KBC0-MicMute.aml`**。
 - 保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）与 NullMoth v3.4.1（RTX 5060）完整双显卡共存。
-- 配套发布 **`ThinkBook Toolbox v2.0.0-g6-adr`**。
+- 配套发布 **`ThinkBook Toolbox v3.1.0`**。
 
 **English Changelog**:
 - Synced **`ThinkBookVPC.kext` v1.3.0** (AMD `EC0` temperatures/fans, DYTC v5 power modes, 80% conservation, rapid charge, always-on USB, Fn lock, keyboard backlight) and **`SSDT-KBC0-MicMute.aml`**.
