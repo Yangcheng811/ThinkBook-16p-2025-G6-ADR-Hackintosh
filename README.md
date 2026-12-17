@@ -78,9 +78,9 @@
 | **Audio** | Realtek ALC3287 / ALC257 (`10EC:0257`, `17AA:3E22`, AMD `1022:15E3`) | Working | **`SimpleHDA` v1.0.3 + `AppleALC` v1.9.9** (`layout-id = 18` + `nmxaudio=2`), both internal stereo speakers & 3.5mm auto-switching work |
 | **HDMI/DP Audio** | NVIDIA High Definition Audio (`10DE:22EB`) | Working | `NMXAudio.kext` (`nmxaudio=2` restricts it to NVIDIA HDMI/DP only) |
 | **Touchpad** | I2C HID Touchpad (`SYNA2BA6`) | Working | `VoodooI2C` + `VoodooI2CHID` + `-vi2c-force-polling` (`VoodooGPIOAMD` stripped to prevent boot hang) |
-| **Keyboard & Hotkeys** | PS/2 Keyboard (`KBC8042`) + `F5`/`F6` Brightness Keys | Working | `VoodooPS2Controller` v2.3.8 (`ps2kbdonly=1 ps2rst=0`) + `BrightnessKeys` v1.0.4 |
+| **Keyboard & Hotkeys** | PS/2 Keyboard (`KBC8042`) + `F5`/`F6` Brightness + 4-level Backlight / `F4` Mic-Mute | Working | `VoodooPS2Controller` v2.3.8 (`ps2kbdonly=1 ps2rst=0`) + `BrightnessKeys` v1.0.4 + `ThinkBookVPC` v1.3.0 + `SSDT-KBC0-MicMute.aml` |
 | **NVMe SSD** | UMIS 1 TB NVMe (`1CC4:6C14`) | Working | `NVMeFix.kext` v1.1.4 |
-| **Battery** | ACPI Battery | Working | `VirtualSMC` + `SMCBatteryManager` |
+| **Battery & Lenovo Control** | ACPI Battery + `VPC0` / `WMIU` / `EC0` | Working | `VirtualSMC` + `SMCBatteryManager` + **`ThinkBookVPC.kext`** (pair with [**ThinkBook Toolbox `v2.0.0-g6-adr`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v2.0.0-g6-adr) for power modes, CPU/GPU temps & dual fan RPM, 80% conservation mode, rapid charge, always-on USB, Fn lock, 4-level kbd backlight, and Dolby speaker tuning) |
 | **Bootloader & Security** | OpenCore 1.0.9 + UEFI Secure Boot | Working | Graphical `OpenCanopy` (`Acidanthera\GoldenGate`); **UEFI Secure Boot verified** (`UEFISecureBootEnabled = 1`) with custom signed `.efi` + Lenovo factory keys |
 
 ### Known Limitations
@@ -124,6 +124,9 @@ If you are building a Hackintosh on a similar AMD Ryzen 9 8945HX (Dragon Range) 
 8. **Enable Native Battery Low Power Mode & Real CPU Name in About This Mac**:
    - Switched `PlatformInfo > Generic > SystemProductName` to **`MacBookPro16,1`** (native 16-inch MacBook Pro SMBIOS supported by macOS 26 Tahoe), unlocking the native **Low Power Mode** dropdown in **System Settings → Battery**;
    - Updated `boot-args` from `revpatch=sbvmm` to **`revpatch=sbvmm,cpuname`** so `RestrictEvents.kext` no longer overrides NVRAM's `cpuname` patch and displays the real **`AMD Ryzen 9 8945HX`** in **About This Mac**.
+9. **Integrated macOS Lenovo Vantage Replacement (`ThinkBook Toolbox` for G6 ADR)**:
+   - Bundled **`ThinkBookVPC.kext`** (with our read-only AMD `EC0` ACPI sensor fallback for `CPUT`/`GPUT`/`FANS`/`FA2S`) and **`SSDT-KBC0-MicMute.aml`** (for `\_SB.PCI0.LPC0.KBC0` F4 mic-mute remapping);
+   - Pair with our standalone [**ThinkBook Toolbox `v2.0.0-g6-adr`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v2.0.0-g6-adr) app (forked from [`pandariayu/thinkbook-toolbox`](https://github.com/pandariayu/thinkbook-toolbox), upstream [PR #1](https://github.com/pandariayu/thinkbook-toolbox/pull/1)) for `DYTC v5` power modes, live CPU/GPU temps & dual fan RPM, 80% battery conservation, rapid charge, always-on USB, Fn lock, 4-level keyboard backlight, and CoreAudio Tap Dolby speaker tuning.
 
 ---
 

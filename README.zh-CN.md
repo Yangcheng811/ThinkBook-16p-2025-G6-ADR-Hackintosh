@@ -78,9 +78,9 @@
 | **声卡** | Realtek ALC3287 / ALC257 (`10EC:0257`, `17AA:3E22`, AMD `1022:15E3`) | 正常 | **`SimpleHDA` v1.0.3 + `AppleALC` v1.9.9**（`layout-id = 18` + `nmxaudio=2`），内置双扬声器 & 3.5mm 耳机自动切换均正常 |
 | **HDMI/DP 音频** | NVIDIA High Definition Audio (`10DE:22EB`) | 正常 | `NMXAudio.kext`（`nmxaudio=2` 仅接管 NVIDIA HDMI/DP） |
 | **触控板** | I2C HID Touchpad (`SYNA2BA6`) | 正常 | `VoodooI2C` + `VoodooI2CHID` + `-vi2c-force-polling`（已剔除 `VoodooGPIOAMD` 防卡死） |
-| **键盘 & 快捷键** | PS/2 键盘 (`KBC8042`) + `F5`/`F6` 亮度键 | 正常 | `VoodooPS2Controller` v2.3.8（`ps2kbdonly=1 ps2rst=0`）+ `BrightnessKeys` v1.0.4 |
+| **键盘 & 快捷键** | PS/2 键盘 (`KBC8042`) + `F5`/`F6` 亮度键 + 4 档背光 / `F4` 静音键 | 正常 | `VoodooPS2Controller` v2.3.8（`ps2kbdonly=1 ps2rst=0`）+ `BrightnessKeys` v1.0.4 + `ThinkBookVPC` v1.3.0 + `SSDT-KBC0-MicMute.aml` |
 | **NVMe 固态** | UMIS 1 TB NVMe (`1CC4:6C14`) | 正常 | `NVMeFix.kext` v1.1.4 |
-| **电池显示** | ACPI Battery | 正常 | `VirtualSMC` + `SMCBatteryManager` |
+| **电池与联想控制中心** | ACPI Battery + `VPC0` / `WMIU` / `EC0` | 正常 | `VirtualSMC` + `SMCBatteryManager` + **`ThinkBookVPC.kext`**（配合 [**ThinkBook Toolbox `v2.0.0-g6-adr`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v2.0.0-g6-adr) 支持性能模式、CPU/GPU 温度与双风扇转速、80% 养护充电、快充、USB 常供电、Fn 锁、4 档键盘背光及杜比扬声器调校） |
 | **引导与安全启动** | OpenCore 1.0.9 + UEFI Secure Boot | 正常 | 图形化界面 `OpenCanopy`（`Acidanthera\GoldenGate`），**已实测支持开启 UEFI 安全启动**（自签名 `.efi` + 保留联想原厂密钥） |
 
 ### 已知限制
@@ -124,6 +124,9 @@
 8. **解锁原生电池「低电量模式」与「关于本机」真实 CPU 名称**：
    - 将 `PlatformInfo > Generic > SystemProductName` 切换为 macOS 26 Tahoe 原生支持的 16 英寸笔记本机型 **`MacBookPro16,1`**，解锁 **系统设置 → 电池** 中的原生 **低电量模式** 选项；
    - 将 `boot-args` 中的 `revpatch=sbvmm` 更新为 **`revpatch=sbvmm,cpuname`**，避免覆盖 NVRAM 中的 `cpuname` 补丁，使 `RestrictEvents.kext` 在 **关于本机** 中正确显示 **`AMD Ryzen 9 8945HX`**。
+9. **集成 macOS 版联想控制中心（ThinkBook Toolbox G6 ADR 适配）**：
+   - 内置适配 AMD `EC0` 只读 ACPI 传感器回退（`CPUT`/`GPUT`/`FANS`/`FA2S`）的 **`ThinkBookVPC.kext`** 及适配 `\_SB.PCI0.LPC0.KBC0` 路径的 **`SSDT-KBC0-MicMute.aml`**；
+   - 配合独立发布的 [**ThinkBook Toolbox `v2.0.0-g6-adr`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v2.0.0-g6-adr)（基于 [`pandariayu/thinkbook-toolbox`](https://github.com/pandariayu/thinkbook-toolbox)，已向上游提交 [PR #1](https://github.com/pandariayu/thinkbook-toolbox/pull/1)），可直接在菜单栏切换电池节能 / 智能散热 / 极致性能（`DYTC v5`）、查看 CPU/GPU 温度与双风扇转速、开关 80% 电池养护充电 / 快充 / USB 常供电 / Fn 锁 / 4 档键盘背光，以及启用 CoreAudio Tap 杜比扬声器调校。
 
 ---
 
