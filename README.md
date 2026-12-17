@@ -15,14 +15,14 @@
 ## Branches & Releases (Which Branch Should I Choose?)
 
 > [!TIP]
-> **AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch is Now Stable: [`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)** (Driver source: [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0))
+> **AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch Latest Stable: [`v1.0.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.1-igpu)** (Driver source: [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0))
 >
-> To run **AMD Radeon 610M + RTX 5060 Dual-GPU in BIOS Hybrid Mode**, switch to the **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the stable **[`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)** package.
+> To run **AMD Radeon 610M + RTX 5060 Dual-GPU in BIOS Hybrid Mode**, switch to the **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the stable **[`v1.0.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.1-igpu)** package.
 > *(Note: Older `v0.3.1-alpha` and `raphael-610m-gfx v0.1.0-alpha` contain severe bugs including `MacBookPro16,1` boot black screen and System Settings freezes — do not use them.)*
 
 | Aspect | **`main`** *(Default · dGPU-Direct Daily Driver)* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *(Hybrid Dual-GPU Stable)* |
 |---|---|---|
-| **Latest Stable Release** | [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0) | [`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu) |
+| **Latest Stable Release** | [`v1.2.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.1) | [`v1.0.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.1-igpu) |
 | **BIOS Graphics Mode** | **Discrete Graphics (dGPU Direct)** | **Hybrid Graphics (Switchable)** |
 | **Desktop & Animations** | **RTX 5060 (8 GB VRAM) drives `WindowServer` & all animations natively** | AMD 610M (2 CU / shared UMA) drives built-in eDP compositing; Metal compute & video decode offload to RTX 5060 |
 | **Heavy Multi-App Smoothness** | **Best** (silky 240 Hz even with dozens of windows & live wallpapers) | Smooth for light–medium workloads; **on 16 GB RAM + 1 GB UMA, heavy multi-window / live wallpapers can stutter on 2 CUs** (120 Hz + static wallpaper recommended) |
