@@ -10,6 +10,13 @@
 > 1. 本仓库中的 `PlatformInfo > Generic`（序列号 / MLB / UUID / ROM）已脱敏为占位符，**使用前必须自行生成三码**（机型 `MacBookPro16,1`）；**切勿直接使用全零 `SystemUUID`（`00000000-...`）启动，否则 macOS 26 会卡在开机阶段**。
 > 2. **AMD 平台严禁关闭 `Booter > Quirks > DisableVariableWrite = True`**（当开启 `DevirtualiseMmio` 或 `SetupVirtualMap` 时，macOS 直接写固件 NVRAM 可能导致部分 AMD 主板无法 POST）。
 
+> [!IMPORTANT]
+> **强烈推荐安装本机专属配套工具：[`ThinkBook Toolbox v3.1.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.0)**（[查看完整图文使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)）
+>
+> 本 EFI 已内置所需的 `ThinkBookVPC.kext` 与 `SSDT-KBC0-MicMute.aml`，**进入 macOS 后直接下载 `ThinkBookToolbox-3.1.0.dmg` 拖入“应用程序”即可使用**：
+> - **性能与散热控制**：切换电池节能 / 智能散热 / 极致性能（`DYTC v5`）、实时查看 CPU/GPU 温度与双风扇转速、80% 电池养护充电、快充、USB 常供电、Fn 锁定、4 档键盘背光及杜比扬声器调校；
+> - **G6 ADR 专属「驱动」与 EFI 自动更新中心**：实时诊断全部硬件驱动状态，支持**在线一键更新 / 回退全部历史版本 EFI**（含独显/核显分支切换、严格 SHA-256 校验、自动全量备份与 **SMBIOS 三码自动保留**），以及 **一键切换 `-v` 啰嗦模式启动**。
+
 ---
 
 ## 分支与发布版本（如何选择分支？）
@@ -197,13 +204,17 @@
 ---
 
 ### 六、装后优化（强烈推荐）
-1. **解决 Windows / macOS 双系统时间差 8 小时**：
+1. **安装本机配套控制中心 [`ThinkBook Toolbox v3.1.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.0)（强烈推荐）**：
+   - 本 EFI 已内置所需的 `ThinkBookVPC.kext` 与 `SSDT-KBC0-MicMute.aml`，**无需额外配置 EFI**，直接下载本仓库 Release 附带或独立发布的 **`ThinkBookToolbox-3.1.0.dmg`**，将 `ThinkBookToolbox.app` 拖入「应用程序」即可使用（首次打开若被拦截，右键 → 打开，或终端执行 `xattr -dr com.apple.quarantine "/Applications/ThinkBookToolbox.app"`）。
+   - 支持性能模式切换、CPU/GPU 温度与双风扇转速监控、80% 电池养护模式、杜比扬声器调校、全套驱动健康诊断，以及**带 SHA-256 校验与三码自动保留的一键 OpenCore EFI 自动更新**（详见[完整图文使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)）。
+2. **解决 Windows / macOS 双系统时间差 8 小时**：
    - 在 Windows 下右键**以管理员身份运行**本仓库的 `Scripts/Fix-Windows-UTC-Time.bat`（写入 `RealTimeIsUniversal = 1` 并立即联网同步）。
-2. **拔掉 U 盘直接双系统启动**：
+3. **拔掉 U 盘直接双系统启动**：
    - 将本 EFI 的 `EFI/OC` 目录复制到内置硬盘 ESP 分区的 `\EFI\OC`（**不要覆盖 `\EFI\Microsoft`**），通过 `bcdedit` 或主板 BIOS 新增指向 `\EFI\OC\OpenCore.efi` 的 UEFI 启动项并置顶即可。
-3. **可选：关闭开机跑码 `-v`（纯净苹果 Logo 启动）**：
-   - 一切稳定后，从 `NVRAM > Add > 7C436110-AB2A-4BBB-A880-FE41995C9F82 > boot-args` 中去掉 `-v` 并将 `Misc > Debug > Target` 设为 `3`。以后排障在 OpenCore 选 macOS 时按住 `Win + V`（`Cmd + V`）即可临时单次跑码。
-4. **可选：重新开启 UEFI 安全启动（已实测通过）**：
+4. **可选：关闭或切换开机跑码 `-v`（纯净苹果 Logo 启动）**：
+   - **推荐方式**：直接在 **ThinkBook Toolbox → 驱动（或 设置 → 通用）** 中一键开关 **「以 `-v` 啰嗦模式启动」**（自动备份并安全校验 `config.plist`，重启生效）。
+   - **手动方式**：从 `NVRAM > Add > 7C436110-AB2A-4BBB-A880-FE41995C9F82 > boot-args` 中去掉 `-v` 并将 `Misc > Debug > Target` 设为 `3`。以后排障在 OpenCore 选 macOS 时按住 `Win + V`（`Cmd + V`）也可临时单次跑码。
+5. **可选：重新开启 UEFI 安全启动（已实测通过）**：
    - 在 `config.plist` 中开启 `UEFI > Quirks > DisableSecurityPolicy = True`（`Misc > Security > SecureBootModel` 仍保持 `Disabled` 以兼容 NullMoth 驱动）；
    - 自签一张 RSA-2048 SHA-256 代码签名证书，对 `EFI/OC/` 下全部 6 个 `.efi`（`OpenCore.efi`、`HfsPlus.efi`、`OpenCanopy.efi`、`OpenRuntime.efi`、`ResetNvramEntry.efi`、`NullMothSafe.efi`）签名；
    - 在 BIOS 中进入 **Setup Mode**（清空密钥），在 Windows 下用 PowerShell 将联想原厂 `dbxDefault`、`dbDefault` + 自签证书追加写入 `db`，再写回原厂 `KEKDefault` 和 `PKDefault`，重启进 BIOS 打开 Secure Boot 即可双系统完美共存安全启动。
