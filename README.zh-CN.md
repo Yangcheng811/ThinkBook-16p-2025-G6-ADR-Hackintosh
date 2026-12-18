@@ -4,6 +4,10 @@
   <a href="README.md">English</a> | <b>简体中文</b>
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/%E5%8D%8F%E4%BD%9C%E5%BC%80%E5%8F%91-Google%20Antigravity%20(%E5%8F%8D%E9%87%8D%E5%8A%9B)-4285F4?logo=googlegemini&logoColor=white" alt="由 Google Antigravity（反重力）协作开发" />
+</p>
+
 适用于 **联想 ThinkBook 16p 2025（G6 ADR / 型号 `21U0`）** 的 **OpenCore 1.0.9** 黑苹果 EFI 与完整安装指南，基于 **NullMoth `1401` + `nvidia-macos-driver` v3.4.1** 驱动 **RTX 5060 Laptop GPU**（Metal 3 硬件加速），实测运行 **macOS 26.7.3 – 26.7.4 (Tahoe)**。
 
 > **免责声明与安全提示**
@@ -221,7 +225,13 @@
 
 ---
 
-## 致谢与许可（Credits & Licenses）
+## 贡献者与致谢（Contributors & Credits）
+
+### 项目贡献者
+- **[@Yangcheng811](https://github.com/Yangcheng811)** — 项目发起人、ThinkBook 16p 2025（G6 ADR / `21U0`）实机调试与维护
+- **Google Antigravity（Gemini 反重力）** — 深度协作完成 EFI 适配、ACPI/DSDT 补丁分析、驱动排障、发布流程与中英双语文档
+
+### 开源致谢与许可
 
 本配置站在众多开源黑苹果项目之上，特此致谢（相关组件原始许可证位于 `LICENSES/` 目录）：
 

@@ -4,6 +4,10 @@
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Co--built%20with-Google%20Antigravity%20(Gemini)-4285F4?logo=googlegemini&logoColor=white" alt="Co-built with Google Antigravity (Gemini)" />
+</p>
+
 **OpenCore 1.0.9** Hackintosh EFI and complete installation guide for the **Lenovo ThinkBook 16p 2025 (G6 ADR / Model `21U0`)**, powered by **NullMoth `1401` + `nvidia-macos-driver` v3.4.1** for **NVIDIA GeForce RTX 5060 Laptop GPU** Metal 3 acceleration, tested and verified on **macOS 26.7.3 – 26.7.4 (Tahoe)**.
 
 > **Disclaimer & Safety Notes**
@@ -220,7 +224,13 @@ Before the RTX 5060 driver is installed, macOS 26 cannot render the initial Setu
 
 ---
 
-## Credits & Licenses
+## Contributors & Credits
+
+### Project Contributors
+- **[@Yangcheng811](https://github.com/Yangcheng811)** — Project author, hardware testing & maintenance on Lenovo ThinkBook 16p 2025 (G6 ADR / `21U0`)
+- **Google Antigravity (Gemini)** — Co-developed EFI bring-up, ACPI/DSDT patching, driver troubleshooting, release automation & bilingual documentation
+
+### Open-Source Credits & Licenses
 
 This repository builds upon the amazing open-source Hackintosh community (original component licenses are included in `LICENSES/`):
 
