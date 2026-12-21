@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.2` / `v1.0.2-igpu`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.3` / `v1.0.3-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -11,10 +11,26 @@
 
 ## 独显直连分支（`main` — RTX 5060 Discrete Direct）
 
+### `v1.2.3`
+<!-- tb-efi: tag=v1.2.3 channel=discrete prerelease=false deprecated=false published=2026-12-21T08:48:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.3/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.3-EFI.zip efi_sha256=81ce57d26755a5a855db774531d62a38fd4ab17f8998d806ddce68c6c99905fe -->
+- **更新时间 / Published**: `2026-12-21 08:48 +08:00` · **最新正式版 / Latest**
+- **下载 / Download**: [GitHub Release (`v1.2.3`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.3) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.3)
+- **EFI Tree SHA-256**: `81ce57d26755a5a855db774531d62a38fd4ab17f8998d806ddce68c6c99905fe`
+
+**中文更新日志**：
+- 升级 **`ThinkBookVPC.kext` v1.5.0**：同步上游只读 ACPI 传感器（`ECSource = "acpi"`，仅读取 `CPUT`/`GPUT`/`FANS`/`FA2S`）并新增 `VPCMailbox` 只读事件位图支持，配合 **`ThinkBook Toolbox v3.1.1`** 在 G6 ADR 上**开箱即用 `Fn + Q` 循环切换性能模式**。
+- 更新 **`BTLEAdvFixup.kext` v0.9.13（`interruptPipes[16]` 修复版）**：支持同时追踪多条 USB 中断管道，防止次级 USB 客户端覆盖 `bluetoothd` 中断管道，提升接力、通用剪贴板与隔空投送稳定性。
+- 配套附带 **`ThinkBook Toolbox v3.1.1`**（新增 `Fn + Q`、出厂 X-Rite 色彩校准、10 分钟温控曲线、性能模式随充电器切换与 macOS 26 控制中心/快捷指令）。
+
+**English Changelog**:
+- Updated **`ThinkBookVPC.kext` v1.5.0**: strict read-only ACPI EC sensor fallback (`ECSource = "acpi"`, `CPUT`/`GPUT`/`FANS`/`FA2S` only) plus `VPCMailbox` event bit reading — enabling **out-of-the-box `Fn + Q` power mode cycling** on G6 ADR with **`ThinkBook Toolbox v3.1.1`**.
+- Updated **`BTLEAdvFixup.kext` v0.9.13 (`interruptPipes[16]` fix)**: tracks multiple target USB interrupt pipes simultaneously so secondary USB clients cannot clobber `bluetoothd`, improving Handoff, Universal Clipboard, and AirDrop reliability.
+- Bundled with **`ThinkBook Toolbox v3.1.1`** (out-of-the-box `Fn + Q`, factory X-Rite color calibration, 10-minute sensor charts, charger-aware power mode, and macOS 26 Control Center / Shortcuts).
+
 ### `v1.2.2`
-<!-- tb-efi: tag=v1.2.2 channel=discrete prerelease=false deprecated=false published=2026-12-17T21:50:28+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.2/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.2-EFI.zip efi_sha256=917a684cc725eb6e8df26208b1a3e718904db828d7186a3b568fa5b72798869e -->
-- **更新时间 / Published**: `2026-12-17 21:50 +08:00` · **最新正式版 / Latest**
-- **下载 / Download**: [GitHub Release (`v1.2.2`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.2) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.2)
+<!-- tb-efi: tag=v1.2.2 channel=discrete prerelease=false deprecated=false published=2026-12-17T21:50:28+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.2.zip efi_sha256=917a684cc725eb6e8df26208b1a3e718904db828d7186a3b568fa5b72798869e -->
+- **更新时间 / Published**: `2026-12-17 21:50 +08:00`
+- **下载 / Download**: [v1.2.2.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.2.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.2)
 - **EFI Tree SHA-256**: `917a684cc725eb6e8df26208b1a3e718904db828d7186a3b568fa5b72798869e`
 
 **中文更新日志**：
@@ -136,10 +152,26 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.0.3-igpu`
+<!-- tb-efi: tag=v1.0.3-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-21T08:48:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.3-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.3-igpu-EFI.zip efi_sha256=c30ea0ce6929c596e22c58eb28ebed5bf98d15841595c76c69ea60fd7b4b65c4 -->
+- **更新时间 / Published**: `2026-12-21 08:48 +08:00` · **最新核显双卡正式版 / Latest iGPU**
+- **下载 / Download**: [GitHub Release (`v1.0.3-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.3-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.3-igpu)
+- **EFI Tree SHA-256**: `c30ea0ce6929c596e22c58eb28ebed5bf98d15841595c76c69ea60fd7b4b65c4`
+
+**中文更新日志**：
+- 同步主分支升级 **`ThinkBookVPC.kext` v1.5.0**（只读 ACPI 传感器 + `VPCMailbox`，配合 **`ThinkBook Toolbox v3.1.1`** 开箱启用 **`Fn + Q`** 性能模式切换）。
+- 同步 **`BTLEAdvFixup.kext` v0.9.13（`interruptPipes[16]` 修复版）**，提升接力、通用剪贴板与隔空投送稳定性。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）与 NullMoth v3.4.1（RTX 5060）双显卡共存，配套附带 **`ThinkBook Toolbox v3.1.1`**。
+
+**English Changelog**:
+- Synced **`ThinkBookVPC.kext` v1.5.0** (`ECSource = "acpi"` + `VPCMailbox`, enabling out-of-the-box **`Fn + Q`** power mode cycling with **`ThinkBook Toolbox v3.1.1`**).
+- Synced **`BTLEAdvFixup.kext` v0.9.13 (`interruptPipes[16]` fix)** for improved Handoff, Universal Clipboard, and AirDrop stability.
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence; bundled with **`ThinkBook Toolbox v3.1.1`**.
+
 ### `v1.0.2-igpu`
-<!-- tb-efi: tag=v1.0.2-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-17T21:50:28+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.2-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.2-igpu-EFI.zip efi_sha256=fa1a578cb39b59758ea57035291627dbe9a8ee44c8c3b950659ce28be3024b19 -->
-- **更新时间 / Published**: `2026-12-17 21:50 +08:00` · **最新核显双卡正式版 / Latest iGPU**
-- **下载 / Download**: [GitHub Release (`v1.0.2-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.2-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.2-igpu)
+<!-- tb-efi: tag=v1.0.2-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-17T21:50:28+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.2-igpu.zip efi_sha256=fa1a578cb39b59758ea57035291627dbe9a8ee44c8c3b950659ce28be3024b19 -->
+- **更新时间 / Published**: `2026-12-17 21:50 +08:00`
+- **下载 / Download**: [v1.0.2-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.2-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.2-igpu)
 - **EFI Tree SHA-256**: `fa1a578cb39b59758ea57035291627dbe9a8ee44c8c3b950659ce28be3024b19`
 
 **中文更新日志**：
