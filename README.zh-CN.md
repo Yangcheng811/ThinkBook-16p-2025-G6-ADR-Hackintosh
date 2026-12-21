@@ -15,10 +15,10 @@
 > 2. **AMD 平台严禁关闭 `Booter > Quirks > DisableVariableWrite = True`**（当开启 `DevirtualiseMmio` 或 `SetupVirtualMap` 时，macOS 直接写固件 NVRAM 可能导致部分 AMD 主板无法 POST）。
 
 > [!IMPORTANT]
-> **强烈推荐安装本机专属配套工具：[`ThinkBook Toolbox v3.1.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.0)**（[查看完整图文使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)）
+> **强烈推荐安装本机专属配套工具：[`ThinkBook Toolbox v3.1.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.1)**（[查看完整图文使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)）
 >
-> 本 EFI 已内置所需的 `ThinkBookVPC.kext` 与 `SSDT-KBC0-MicMute.aml`，**进入 macOS 后直接下载 `ThinkBookToolbox-3.1.0.dmg` 拖入“应用程序”即可使用**：
-> - **性能与散热控制**：切换电池节能 / 智能散热 / 极致性能（`DYTC v5`）、实时查看 CPU/GPU 温度与双风扇转速、80% 电池养护充电、快充、USB 常供电、Fn 锁定、4 档键盘背光及杜比扬声器调校；
+> 本 EFI 已内置所需的 `ThinkBookVPC.kext` 与 `SSDT-KBC0-MicMute.aml`，**进入 macOS 后直接下载 `ThinkBookToolbox-3.1.1.dmg` 拖入“应用程序”即可使用**：
+> - **性能与散热控制**：切换电池节能 / 智能散热 / 极致性能（`DYTC v5`，搭配 `ThinkBookVPC 1.5.0` 开箱支持 `Fn + Q`）、实时查看 CPU/GPU 温度、双风扇转速与 10 分钟历史曲线、一键导入联想**出厂 X-Rite 色彩校准**、80% 电池养护充电、快充、USB 常供电、Fn 锁定、4 档键盘背光及杜比扬声器调校；
 > - **G6 ADR 专属「驱动」与 EFI 自动更新中心**：实时诊断全部硬件驱动状态，支持**在线一键更新 / 回退全部历史版本 EFI**（含独显/核显分支切换、严格 SHA-256 校验、自动全量备份与 **SMBIOS 三码自动保留**），以及 **一键切换 `-v` 啰嗦模式启动**。
 
 ---
@@ -208,8 +208,8 @@
 ---
 
 ### 六、装后优化（强烈推荐）
-1. **安装本机配套控制中心 [`ThinkBook Toolbox v3.1.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.0)（强烈推荐）**：
-   - 本 EFI 已内置所需的 `ThinkBookVPC.kext` 与 `SSDT-KBC0-MicMute.aml`，**无需额外配置 EFI**，直接下载本仓库 Release 附带或独立发布的 **`ThinkBookToolbox-3.1.0.dmg`**，将 `ThinkBookToolbox.app` 拖入「应用程序」即可使用（首次打开若被拦截，右键 → 打开，或终端执行 `xattr -dr com.apple.quarantine "/Applications/ThinkBookToolbox.app"`）。
+1. **安装本机配套控制中心 [`ThinkBook Toolbox v3.1.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.1)（强烈推荐）**：
+   - 本 EFI 已内置所需的 `ThinkBookVPC.kext` 与 `SSDT-KBC0-MicMute.aml`，**无需额外配置 EFI**，直接下载本仓库 Release 附带或独立发布的 **`ThinkBookToolbox-3.1.1.dmg`**，将 `ThinkBookToolbox.app` 拖入「应用程序」即可使用（首次打开若被拦截，右键 → 打开，或终端执行 `xattr -dr com.apple.quarantine "/Applications/ThinkBookToolbox.app"`）。
    - 支持性能模式切换、CPU/GPU 温度与双风扇转速监控、80% 电池养护模式、杜比扬声器调校、全套驱动健康诊断，以及**带 SHA-256 校验与三码自动保留的一键 OpenCore EFI 自动更新**（详见[完整图文使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)）。
 2. **解决 Windows / macOS 双系统时间差 8 小时**：
    - 在 Windows 下右键**以管理员身份运行**本仓库的 `Scripts/Fix-Windows-UTC-Time.bat`（写入 `RealTimeIsUniversal = 1` 并立即联网同步）。
