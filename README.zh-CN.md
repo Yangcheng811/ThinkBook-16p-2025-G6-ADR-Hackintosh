@@ -34,6 +34,7 @@
 | 对比维度 | **`main`** *（默认 · 独显直连主力版）* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *（核显双卡正式版）* |
 |---|---|---|
 | **最新正式版** | [`v1.2.3`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.3) | [`v1.0.3-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.3-igpu) |
+| **最新测试版（Beta）** | [`v1.2.4-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.4-beta) *（iPhone 即时热点 & MT7925 BLE 扫描修复）* | [`v1.0.4-igpu-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu-beta) *（同步最新无线与蓝牙修复）* |
 | **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
 | **桌面与系统动画** | **RTX 5060（8 GB 显存）全程原生接管 `WindowServer` 与全部动画** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
 | **多窗口与高刷体验** | **极佳**（240 Hz + 多开几十个窗口 + 动态壁纸全程丝滑） | 轻中度办公流畅；**16 GB 内存 + 1 GB UMA 下多开重度窗口或动态壁纸时 2-CU 动画会掉帧**（建议 120 Hz + 静态壁纸） |
@@ -96,7 +97,7 @@
 
 ### 已知限制
 - **背光低亮度回绕**：NullMoth v3.0 在这块 eDP 面板（`DPCD 0x701=0x9b 0x702=0xa7`）上存在已知 Bug（[nvidia-macos-driver #556](https://github.com/nullmoth/nvidia-macos-driver/issues/556)），硬件亮度在 **25%–100%** 区间正常，低于 ~20% 时会发生寄存器位宽回绕跳回最亮。如需 0%–100% 全量程平滑调光，可在 `boot-args` 中加入 `nvfbedpbl=0` 并在 macOS 内使用开源的 **MonitorControl**（或 **BetterDisplay**）接管 `F5`/`F6`。
-- **隔空投送（AirDrop）/ 随航（Sidecar）**：**已完整集成 MT7925 + macOS 26.7.4 (`25G429`) 原生双向隔空投送（Mac ↔ iPhone）**，支持 **80 MHz VHT + 64 帧 A-MPDU Block Ack 高速传输**，并已修复冷启动 BLE 广播与 `MtkStall` 误触发重载问题。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter -btleadvlocalkeys`（注意：MT7925 请勿启用 `-btleadvirklist`）。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
+- **隔空投送（AirDrop）/ 即时热点 / 随航（Sidecar）**：**已完整集成 MT7925 + macOS 26.7.4 (`25G429`) 原生双向隔空投送（Mac ↔ iPhone）**（80 MHz VHT + 64 帧 A-MPDU Block Ack）与 **iPhone 即时热点**（`v1.2.4-beta` / `v1.0.4-igpu-beta` 已修复 MT7925 `-btleadvirklist` BLE 扫描卡死及隐藏热点定向扫描；因 `WTLWireless` 目前仅支持 WPA2-PSK，使用 iPhone 个人热点时请在 iPhone 端保持**开启「最大兼容性」**）。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist`。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
 - **睡眠唤醒**：本机 BIOS 仅支持 Windows 现代待机（**S0ix**），不支持 macOS 所需的传统 **ACPI S3** 系统级睡眠。经 `pmset sleepnow` 与 `pmset -g log` 实测核查，macOS 无法进入真正的系统级睡眠（日志无 `Entering Sleep` 记录，仅触发息屏 / `DarkWake to FullWake from Invalid`，风扇保持转动），同时上游 `WTLWireless` 目前也尚未实现 S3 唤醒恢复。仅息屏 / DarkWake 唤醒后 Wi-Fi 与蓝牙均保持正常可用；建议在 macOS 系统设置中关闭自动休眠，日常仅使用“关闭显示器（息屏）”。
 
 ---

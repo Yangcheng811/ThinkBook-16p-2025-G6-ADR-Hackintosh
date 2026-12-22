@@ -11,6 +11,32 @@
 
 ## 独显直连分支（`main` — RTX 5060 Discrete Direct）
 
+### `v1.2.4-beta`
+<!-- tb-efi: tag=v1.2.4-beta channel=discrete prerelease=true deprecated=false published=2026-12-23T01:08:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.4-beta/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.4-beta-EFI.zip efi_sha256=61563a612584c14e7968462b5d3171c32b4c6981a6cd97a4d3ed4882525d6f6f -->
+- **更新时间 / Published**: `2026-12-23 01:08 +08:00` · **最新测试版 / Latest Beta**
+- **下载 / Download**: [GitHub Release (`v1.2.4-beta`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.4-beta) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.4-beta)
+- **EFI Tree SHA-256**: `61563a612584c14e7968462b5d3171c32b4c6981a6cd97a4d3ed4882525d6f6f`
+
+**中文更新日志**：
+- 升级 **`BTLEAdvFixup.kext` v0.9.13（MT7925 BLE 扫描防卡死 + `-btleadvirklist` 完整修复）**：为 MediaTek MT7925 实现符合蓝牙规范的 IRK 解析表扫描暂停/恢复与两阶段 LE Data Length 注入，彻底根除 `STATUS 712` BLE 扫描卡死问题；**`config.plist` 现已默认安全开启 `-btleadvirklist`**，持续稳定发现 iPhone 个人热点与接力设备。
+- 升级 **`WTLWireless.kext` v0.15.5（即时热点 + 扫描 + 死锁修复）**：
+  - 新增 `SCAN_SSID_LIST` 定向隐藏 SSID 与单信道快速扫描（一键蓝牙唤醒并秒扫 iPhone 即时热点）；
+  - 为 `CN` 地区放开 5 GHz UNII-3（ch 149–165）主动扫描，修复隐藏 Beacon 覆盖已探明 SSID 的问题；
+  - 修复 `SCAN_SSID_LIST` 误过滤周边可见 Wi-Fi 列表的问题，并新增过期/失效 BSSID 自动降权与 Auth/Assoc 超时即时淘汰（切换热点频段不再卡死在旧信道）；
+  - 修复 `IONetworkController::_cmdGate` 与 `coreLoop` 间的 ABBA 死锁（防止 `configd` 挂起）；
+  - **使用说明**：由于 `WTLWireless` 目前仅实现 WPA2-PSK（暂未支持 WPA3-SAE），连接 iPhone 个人热点时请在 iPhone 的「设置 → 个人热点」中保持**开启「最大兼容性」**。
+- 配套附带 **`ThinkBook Toolbox v3.1.1`**。
+
+**English Changelog**:
+- Updated **`BTLEAdvFixup.kext` v0.9.13 (MT7925 BLE scan-freeze fix & safe `-btleadvirklist`)**: implemented spec-compliant LE scan pause/resume around IRK resolving-list commands and 2-stage LE Data Length injection for MediaTek MT7925, eliminating `STATUS 712` BLE scan freezes; **`-btleadvirklist` is now safely enabled by default in `config.plist`** for persistent Instant Hotspot and Continuity discovery.
+- Updated **`WTLWireless.kext` v0.15.5 (Instant Hotspot, scan & deadlock fixes)**:
+  - Added `SCAN_SSID_LIST` directed hidden-SSID and single-channel fast scanning for iPhone Instant Hotspot wakeup;
+  - Enabled active scanning on 5 GHz UNII-3 (`ch 149–165`) for `CN` regulatory domain and preserved probed hidden SSIDs against subsequent hidden beacons;
+  - Fixed general Wi-Fi scans being filtered by `SCAN_SSID_LIST`, added stale-BSS score penalty, and immediate dead-BSSID eviction on Auth/Assoc timeout (smooth band switching);
+  - Fixed ABBA workloop deadlock between `IONetworkController::_cmdGate` and `coreLoop`;
+  - **Note**: `WTLWireless` currently supports WPA2-PSK (WPA3-SAE is not yet implemented); keep **Maximize Compatibility ON** in iPhone Personal Hotspot settings.
+- Bundled with **`ThinkBook Toolbox v3.1.1`**.
+
 ### `v1.2.3`
 <!-- tb-efi: tag=v1.2.3 channel=discrete prerelease=false deprecated=false published=2026-12-21T08:48:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.3/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.3-EFI.zip efi_sha256=81ce57d26755a5a855db774531d62a38fd4ab17f8998d806ddce68c6c99905fe -->
 - **更新时间 / Published**: `2026-12-21 08:48 +08:00` · **最新正式版 / Latest**
@@ -151,6 +177,24 @@
 ---
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
+
+### `v1.0.4-igpu-beta`
+<!-- tb-efi: tag=v1.0.4-igpu-beta channel=hybrid prerelease=true deprecated=false published=2026-12-23T01:08:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.4-igpu-beta/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.4-igpu-beta-EFI.zip efi_sha256=1a19b444d889fc85669961e9c3c64526beb82b7a742e433b627b3647322533ba -->
+- **更新时间 / Published**: `2026-12-23 01:08 +08:00` · **最新核显双卡测试版 / Latest iGPU Beta**
+- **下载 / Download**: [GitHub Release (`v1.0.4-igpu-beta`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu-beta) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.4-igpu-beta)
+- **EFI Tree SHA-256**: `1a19b444d889fc85669961e9c3c64526beb82b7a742e433b627b3647322533ba`
+
+**中文更新日志**：
+- 同步主分支 `v1.2.4-beta` 全部 MT7925 无线与蓝牙修复：
+  - **`BTLEAdvFixup.kext` v0.9.13**：修复 MT7925 开启 `-btleadvirklist` 后的 `STATUS 712` BLE 扫描卡死并在 `config.plist` 默认启用 `-btleadvirklist`，持续稳定发现 iPhone 个人热点与接力设备；
+  - **`WTLWireless.kext` v0.15.5**：新增 iPhone 即时热点定向扫描与单信道快扫、`CN` 地区 5 GHz UNII-3 主动扫描、周边网络列表过滤修复、失效 BSSID 自动淘汰及内核 ABBA 死锁修复（iPhone 个人热点需开启「最大兼容性」）。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）与 NullMoth v3.4.1（RTX 5060）双显卡共存，配套附带 **`ThinkBook Toolbox v3.1.1`**。
+
+**English Changelog**:
+- Synced all MT7925 Wi-Fi & Bluetooth fixes from `v1.2.4-beta`:
+  - **`BTLEAdvFixup.kext` v0.9.13**: fixes MT7925 `STATUS 712` BLE scan freezes with spec-compliant IRK scan pause/resume and enables `-btleadvirklist` by default in `config.plist`;
+  - **`WTLWireless.kext` v0.15.5**: adds Instant Hotspot directed SSID & single-channel scanning, `CN` 5 GHz UNII-3 active scan, general scan filter fix, stale/dead BSSID eviction, and workloop ABBA deadlock fix (keep iPhone Personal Hotspot **Maximize Compatibility ON**).
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence; bundled with **`ThinkBook Toolbox v3.1.1`**.
 
 ### `v1.0.3-igpu`
 <!-- tb-efi: tag=v1.0.3-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-21T08:48:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.3-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.3-igpu-EFI.zip efi_sha256=c30ea0ce6929c596e22c58eb28ebed5bf98d15841595c76c69ea60fd7b4b65c4 -->
