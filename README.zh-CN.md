@@ -26,15 +26,14 @@
 ## 分支与发布版本（如何选择分支？）
 
 > [!TIP]
-> **AMD Radeon 610M 核显 + RTX 5060 双显卡分支最新正式版 [`v1.0.3-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.3-igpu)**（驱动源码 [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）
+> **AMD Radeon 610M 核显 + RTX 5060 双显卡分支最新正式版 [`v1.0.4-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu)**（驱动源码 [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）
 >
-> 如需在 **BIOS 混合模式** 下使用 **AMD Radeon 610M + RTX 5060 双显卡协同**，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支并下载正式版 [`v1.0.3-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.3-igpu)。
+> 如需在 **BIOS 混合模式** 下使用 **AMD Radeon 610M + RTX 5060 双显卡协同**，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支并下载正式版 [`v1.0.4-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu)。
 > *（注：旧测试版 `v0.3.1-alpha` 与驱动源码 `v0.1.0-alpha` 存在 `MacBookPro16,1` 开机黑屏、系统设置卡死等严重 Bug，请勿再使用。）*
 
 | 对比维度 | **`main`** *（默认 · 独显直连主力版）* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *（核显双卡正式版）* |
 |---|---|---|
-| **最新正式版** | [`v1.2.3`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.3) | [`v1.0.3-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.3-igpu) |
-| **最新测试版（Beta）** | [`v1.2.4-beta2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.4-beta2) *（原生 WPA3-SAE + PMF，5 GHz 热点免开「最大兼容性」）* | [`v1.0.4-igpu-beta2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu-beta2) *（同步原生 WPA3-SAE 与 5 GHz 热点支持）* |
+| **最新正式版** | [`v1.2.4`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.4) *（原生 WPA3-SAE + 5 GHz 热点 + 冷启动秒连）* | [`v1.0.4-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu) *（同步原生 WPA3-SAE 与冷启动修复）* |
 | **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
 | **桌面与系统动画** | **RTX 5060（8 GB 显存）全程原生接管 `WindowServer` 与全部动画** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
 | **多窗口与高刷体验** | **极佳**（240 Hz + 多开几十个窗口 + 动态壁纸全程丝滑） | 轻中度办公流畅；**16 GB 内存 + 1 GB UMA 下多开重度窗口或动态壁纸时 2-CU 动画会掉帧**（建议 120 Hz + 静态壁纸） |
@@ -104,7 +103,7 @@
   killall VTDecoderXPCService 2>/dev/null || true
   ```
   执行后按 `Cmd+Q` 完全重启浏览器即可生效；也可直接在 **[`ThinkBook 16p G6 Toolbox v3.1.2+`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2) → 驱动** 页面一键检测并切换。*（提示：后续升级 NullMoth 驱动时安装脚本可能会覆盖 `/Library/GPUBundles/nvmtl/nvrm610.conf`，升级后请重新确认这两行是否保留。）*
-- **隔空投送（AirDrop）/ 即时热点 / 随航（Sidecar）**：**已完整集成 MT7925 + macOS 26.7.4 (`25G429`) 原生双向隔空投送（Mac ↔ iPhone）**（80 MHz VHT + 64 帧 A-MPDU Block Ack）与 **iPhone 即时热点**（`v1.2.4-beta2` / `v1.0.4-igpu-beta2` 已实现原生 **WPA3-SAE + PMF 802.11w**，**5 GHz 热点关闭「最大兼容性」也能直连**，同时修复 MT7925 `-btleadvirklist` BLE 扫描卡死）。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist`。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
+- **隔空投送（AirDrop）/ 即时热点 / 随航（Sidecar）**：**已完整集成 MT7925 + macOS 26.7.4 (`25G429`) 原生双向隔空投送（Mac ↔ iPhone）**（80 MHz VHT + 64 帧 A-MPDU Block Ack）与 **iPhone 即时热点**（`v1.2.4` / `v1.0.4-igpu` 正式版已实现原生 **WPA3-SAE + PMF 802.11w**，**5 GHz 热点关闭「最大兼容性」也能直连**，同时根治冷启动 112 秒扫描风暴与 MT7925 `-btleadvirklist` `STATUS 712` BLE 卡死）。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist`。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
 - **睡眠唤醒**：本机 BIOS 仅支持 Windows 现代待机（**S0ix**），不支持 macOS 所需的传统 **ACPI S3** 系统级睡眠。经 `pmset sleepnow` 与 `pmset -g log` 实测核查，macOS 无法进入真正的系统级睡眠（日志无 `Entering Sleep` 记录，仅触发息屏 / `DarkWake to FullWake from Invalid`，风扇保持转动），同时上游 `WTLWireless` 目前也尚未实现 S3 唤醒恢复。仅息屏 / DarkWake 唤醒后 Wi-Fi 与蓝牙均保持正常可用；建议在 macOS 系统设置中关闭自动休眠，日常仅使用“关闭显示器（息屏）”。
 
 ---
