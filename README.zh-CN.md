@@ -97,6 +97,13 @@
 
 ### 已知限制
 - **背光低亮度回绕**：NullMoth v3.0 在这块 eDP 面板（`DPCD 0x701=0x9b 0x702=0xa7`）上存在已知 Bug（[nvidia-macos-driver #556](https://github.com/nullmoth/nvidia-macos-driver/issues/556)），硬件亮度在 **25%–100%** 区间正常，低于 ~20% 时会发生寄存器位宽回绕跳回最亮。如需 0%–100% 全量程平滑调光，可在 `boot-args` 中加入 `nvfbedpbl=0` 并在 macOS 内使用开源的 **MonitorControl**（或 **BetterDisplay**）接管 `F5`/`F6`。
+- **RTX 5060 在线视频播放绿屏 / 间歇黑屏（NullMoth v3.4.1 / Blackwell NVDEC）**：在 Chrome 等浏览器播放部分在线视频（如 B 站 1080P 60 帧）时，Blackwell（`NVCFB0`）默认 `libnvdec_h264.dylib` 可能触发全屏深绿画面（上游已知问题 [nvidia-macos-driver #472](https://github.com/nullmoth/nvidia-macos-driver/issues/472) / [#519](https://github.com/nullmoth/nvidia-macos-driver/issues/519)），若仅开启 `NVMTL_NVENCVT=1` 则可能因 Blackwell NVDEC 超时重连出现间歇黑屏。**实机已验证修复方案**（无需改动 EFI，完整保留 Metal 渲染、240 Hz 显示与 NVENC 硬件编码，Ryzen 9 8945HX 16C/32T 软解 1080p60/4K 流畅）：
+  ```bash
+  sudo sed -i '' '/^NVMTL_NVENCVT=/d;/^NVMTL_NO_NVDEC/d' /Library/GPUBundles/nvmtl/nvrm610.conf
+  printf 'NVMTL_NO_NVDEC=1\nNVMTL_NO_NVDEC_HEVC=1\n' | sudo tee -a /Library/GPUBundles/nvmtl/nvrm610.conf
+  killall VTDecoderXPCService 2>/dev/null || true
+  ```
+  执行后按 `Cmd+Q` 完全重启浏览器即可生效。*（提示：后续升级 NullMoth 驱动时安装脚本可能会覆盖 `/Library/GPUBundles/nvmtl/nvrm610.conf`，升级后请重新确认这两行是否保留。）*
 - **隔空投送（AirDrop）/ 即时热点 / 随航（Sidecar）**：**已完整集成 MT7925 + macOS 26.7.4 (`25G429`) 原生双向隔空投送（Mac ↔ iPhone）**（80 MHz VHT + 64 帧 A-MPDU Block Ack）与 **iPhone 即时热点**（`v1.2.4-beta` / `v1.0.4-igpu-beta` 已修复 MT7925 `-btleadvirklist` BLE 扫描卡死及隐藏热点定向扫描；因 `WTLWireless` 目前仅支持 WPA2-PSK，使用 iPhone 个人热点时请在 iPhone 端保持**开启「最大兼容性」**）。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist`。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
 - **睡眠唤醒**：本机 BIOS 仅支持 Windows 现代待机（**S0ix**），不支持 macOS 所需的传统 **ACPI S3** 系统级睡眠。经 `pmset sleepnow` 与 `pmset -g log` 实测核查，macOS 无法进入真正的系统级睡眠（日志无 `Entering Sleep` 记录，仅触发息屏 / `DarkWake to FullWake from Invalid`，风扇保持转动），同时上游 `WTLWireless` 目前也尚未实现 S3 唤醒恢复。仅息屏 / DarkWake 唤醒后 Wi-Fi 与蓝牙均保持正常可用；建议在 macOS 系统设置中关闭自动休眠，日常仅使用“关闭显示器（息屏）”。
 
