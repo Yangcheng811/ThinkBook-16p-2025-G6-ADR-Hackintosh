@@ -1,42 +1,345 @@
-# 版本列表 / Version History
+# 版本列表与更新日志 / Version History & Changelogs
 
-本页归档 **ThinkBook 16p 2025 (G6 ADR) Hackintosh** 全部历史版本。GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**以保持整洁，所有历史版本均完整保留为 Git Tag，可随时浏览或一键下载。
+本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-> All historical versions are preserved as Git tags and listed below by branch/track. Only the latest stable release per branch is kept on the main [Releases page](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases).
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.3` / `v1.0.3-igpu`）以保持整洁。
+- 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
+
+> All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
 
 ---
 
 ## 独显直连分支（`main` — RTX 5060 Discrete Direct）
 
-### 正式版（Stable）
-- **[`v1.2.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.2)** *(2026-12-17 · 最新正式版 / Latest)* — 集成 ThinkBook 16p G6 ADR 专用 `ThinkBookVPC.kext`（AMD `EC0` 温度/双风扇 + 性能模式 + 80% 养护充电）与 `SSDT-KBC0-MicMute.aml`（F4 麦克风静音键），配合 `ThinkBook Toolbox v2.0.0-g6-adr`（[下载 Release](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.2)）
-- [`v1.2.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.1) *(2026-12-17)* — `WTLWireless` 80 MHz VHT + 64 帧 A-MPDU 高速隔空投送与 `MtkStall` 稳定性修复、`BTLEAdvFixup` v0.9.13 冷启动 BLE 广播修复、`SimpleHDA` v1.0.3（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.1) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.1.zip)）
-- [`v1.2.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.0) *(2026-12-09)* — 原生 MT7925 双向隔空投送、`MacBookPro16,1` 电池低电量模式、真实 CPU 名称（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.0.zip)）
-- [`v1.1.2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.1.2) *(2026-12-03)* — AMD `XHC1` USB 3.0 与蓝牙防掉线修复（`UTBMap.kext` + UAS 禁用）（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.2) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.1.2.zip)）
-- [`v1.1.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.1.1) *(2026-11-28)* — `WTLWireless` v0.15.5 与 macOS 26.7.4 iPhone 个人热点修复（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.1) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.1.1.zip)）
-- [`v1.1.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.1.0) *(2026-11-24)* — 适配 macOS 26.7.4 与 `SSDT-FixShutdown` 关机不断电修复（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.0) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.1.0.zip)）
-- [`v1.0.0`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.0) *(2026-11-21)* — OpenCore 1.0.9 首发稳定版（macOS 26.7.3 Tahoe）（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.0.zip)）
+### `v1.2.4-beta`
+<!-- tb-efi: tag=v1.2.4-beta channel=discrete prerelease=true deprecated=false published=2026-12-23T01:08:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.4-beta/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.4-beta-EFI.zip efi_sha256=61563a612584c14e7968462b5d3171c32b4c6981a6cd97a4d3ed4882525d6f6f -->
+- **更新时间 / Published**: `2026-12-23 01:08 +08:00` · **最新测试版 / Latest Beta**
+- **下载 / Download**: [GitHub Release (`v1.2.4-beta`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.4-beta) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.4-beta)
+- **EFI Tree SHA-256**: `61563a612584c14e7968462b5d3171c32b4c6981a6cd97a4d3ed4882525d6f6f`
 
-### 测试版（Beta）
-- [`v1.2.0-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.0-beta) *(2026-12-03)* — MT7925 原生双向隔空投送测试版（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-beta) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.0-beta.zip)）
+**中文更新日志**：
+- 升级 **`BTLEAdvFixup.kext` v0.9.13（MT7925 BLE 扫描防卡死 + `-btleadvirklist` 完整修复）**：为 MediaTek MT7925 实现符合蓝牙规范的 IRK 解析表扫描暂停/恢复与两阶段 LE Data Length 注入，彻底根除 `STATUS 712` BLE 扫描卡死问题；**`config.plist` 现已默认安全开启 `-btleadvirklist`**，持续稳定发现 iPhone 个人热点与接力设备。
+- 升级 **`WTLWireless.kext` v0.15.5（即时热点 + 扫描 + 死锁修复）**：
+  - 新增 `SCAN_SSID_LIST` 定向隐藏 SSID 与单信道快速扫描（一键蓝牙唤醒并秒扫 iPhone 即时热点）；
+  - 为 `CN` 地区放开 5 GHz UNII-3（ch 149–165）主动扫描，修复隐藏 Beacon 覆盖已探明 SSID 的问题；
+  - 修复 `SCAN_SSID_LIST` 误过滤周边可见 Wi-Fi 列表的问题，并新增过期/失效 BSSID 自动降权与 Auth/Assoc 超时即时淘汰（切换热点频段不再卡死在旧信道）；
+  - 修复 `IONetworkController::_cmdGate` 与 `coreLoop` 间的 ABBA 死锁（防止 `configd` 挂起）；
+  - **使用说明**：由于 `WTLWireless` 目前仅实现 WPA2-PSK（暂未支持 WPA3-SAE），连接 iPhone 个人热点时请在 iPhone 的「设置 → 个人热点」中保持**开启「最大兼容性」**。
+- 配套附带 **`ThinkBook 16p G6 Toolbox v3.1.2`**（已同步替换 Release 附件 DMG，新增 RTX 5060 在线视频绿屏一键修复开关）。
+
+**English Changelog**:
+- Updated **`BTLEAdvFixup.kext` v0.9.13 (MT7925 BLE scan-freeze fix & safe `-btleadvirklist`)**: implemented spec-compliant LE scan pause/resume around IRK resolving-list commands and 2-stage LE Data Length injection for MediaTek MT7925, eliminating `STATUS 712` BLE scan freezes; **`-btleadvirklist` is now safely enabled by default in `config.plist`** for persistent Instant Hotspot and Continuity discovery.
+- Updated **`WTLWireless.kext` v0.15.5 (Instant Hotspot, scan & deadlock fixes)**:
+  - Added `SCAN_SSID_LIST` directed hidden-SSID and single-channel fast scanning for iPhone Instant Hotspot wakeup;
+  - Enabled active scanning on 5 GHz UNII-3 (`ch 149–165`) for `CN` regulatory domain and preserved probed hidden SSIDs against subsequent hidden beacons;
+  - Fixed general Wi-Fi scans being filtered by `SCAN_SSID_LIST`, added stale-BSS score penalty, and immediate dead-BSSID eviction on Auth/Assoc timeout (smooth band switching);
+  - Fixed ABBA workloop deadlock between `IONetworkController::_cmdGate` and `coreLoop`;
+  - **Note**: `WTLWireless` currently supports WPA2-PSK (WPA3-SAE is not yet implemented); keep **Maximize Compatibility ON** in iPhone Personal Hotspot settings.
+- Bundled with **`ThinkBook 16p G6 Toolbox v3.1.2`** (updated Release DMG asset; adds one-click RTX 5060 video green-screen fix toggle).
+
+### `v1.2.3`
+<!-- tb-efi: tag=v1.2.3 channel=discrete prerelease=false deprecated=false published=2026-12-21T08:48:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.3/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.3-EFI.zip efi_sha256=81ce57d26755a5a855db774531d62a38fd4ab17f8998d806ddce68c6c99905fe -->
+- **更新时间 / Published**: `2026-12-21 08:48 +08:00` · **最新正式版 / Latest**
+- **下载 / Download**: [GitHub Release (`v1.2.3`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.3) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.3)
+- **EFI Tree SHA-256**: `81ce57d26755a5a855db774531d62a38fd4ab17f8998d806ddce68c6c99905fe`
+
+**中文更新日志**：
+- 升级 **`ThinkBookVPC.kext` v1.5.0**：同步上游只读 ACPI 传感器（`ECSource = "acpi"`，仅读取 `CPUT`/`GPUT`/`FANS`/`FA2S`）并新增 `VPCMailbox` 只读事件位图支持，配合 **`ThinkBook Toolbox v3.1.1`** 在 G6 ADR 上**开箱即用 `Fn + Q` 循环切换性能模式**。
+- 更新 **`BTLEAdvFixup.kext` v0.9.13（`interruptPipes[16]` 修复版）**：支持同时追踪多条 USB 中断管道，防止次级 USB 客户端覆盖 `bluetoothd` 中断管道，提升接力、通用剪贴板与隔空投送稳定性。
+- 配套附带 **`ThinkBook 16p G6 Toolbox v3.1.2`**（支持 `Fn + Q`、出厂 X-Rite 色彩校准、10 分钟温控曲线、性能模式随充电器切换、macOS 26 控制中心/快捷指令及 RTX 5060 视频绿屏一键修复）。
+
+**English Changelog**:
+- Updated **`ThinkBookVPC.kext` v1.5.0**: strict read-only ACPI EC sensor fallback (`ECSource = "acpi"`, `CPUT`/`GPUT`/`FANS`/`FA2S` only) plus `VPCMailbox` event bit reading — enabling **out-of-the-box `Fn + Q` power mode cycling** on G6 ADR with **`ThinkBook Toolbox v3.1.1`**.
+- Updated **`BTLEAdvFixup.kext` v0.9.13 (`interruptPipes[16]` fix)**: tracks multiple target USB interrupt pipes simultaneously so secondary USB clients cannot clobber `bluetoothd`, improving Handoff, Universal Clipboard, and AirDrop reliability.
+- Bundled with **`ThinkBook 16p G6 Toolbox v3.1.2`** (out-of-the-box `Fn + Q`, factory X-Rite color calibration, 10-minute sensor charts, charger-aware power mode, macOS 26 Control Center / Shortcuts, and one-click RTX 5060 video green-screen fix).
+
+### `v1.2.2`
+<!-- tb-efi: tag=v1.2.2 channel=discrete prerelease=false deprecated=false published=2026-12-17T21:50:28+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.2.zip efi_sha256=917a684cc725eb6e8df26208b1a3e718904db828d7186a3b568fa5b72798869e -->
+- **更新时间 / Published**: `2026-12-17 21:50 +08:00`
+- **下载 / Download**: [v1.2.2.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.2.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.2)
+- **EFI Tree SHA-256**: `917a684cc725eb6e8df26208b1a3e718904db828d7186a3b568fa5b72798869e`
+
+**中文更新日志**：
+- 集成 ThinkBook 16p 2025 G6 ADR 专用 **`ThinkBookVPC.kext` v1.3.0**，支持通过 AMD `EC0` ACPI 字段（`CPUT`/`GPUT`/`FANS`/`FA2S`）实时读取 CPU/GPU 温度与双风扇转速。
+- 完整支持 **DYTC v5** 性能模式切换（电池节能 / 智能散热 / 极致性能）、80% 电池养护模式、快速充电、USB 睡眠常供电、Fn 锁定与 4 档键盘背光控制。
+- 新增 **`SSDT-KBC0-MicMute.aml`**，映射 `\_SB.PCI0.LPC0.KBC0` 补全 F4 麦克风静音键及状态灯联动。
+- 配套发布原生菜单栏工具 **`ThinkBook Toolbox v3.1.0`**，支持实时温度/风扇监控、杜比风格扬声器均衡、G6 ADR 专属驱动状态页、SHA-256 安全自动更新 EFI 及 `-v` 啰嗦模式开关。
+
+**English Changelog**:
+- Integrated **`ThinkBookVPC.kext` v1.3.0** ported for ThinkBook 16p 2025 G6 ADR, reading real-time CPU/GPU temperatures and dual-fan RPM via AMD `EC0` ACPI fields (`CPUT`/`GPUT`/`FANS`/`FA2S`).
+- Full support for **DYTC v5** power modes (Battery Saving / Intelligent Cooling / Extreme Performance), 80% battery conservation mode, rapid charge, always-on USB, Fn lock, and 4-level keyboard backlight.
+- Added **`SSDT-KBC0-MicMute.aml`** (`\_SB.PCI0.LPC0.KBC0`) for F4 microphone mute hotkey and LED synchronization.
+- Bundled with **`ThinkBook Toolbox v3.1.0`** for native menu bar controls, telemetry, speaker DSP tuning, tailored G6 ADR Drivers dashboard, safe SHA-256 OpenCore EFI auto-updater, and `-v` verbose boot toggle.
+
+### `v1.2.1`
+<!-- tb-efi: tag=v1.2.1 channel=discrete prerelease=false deprecated=false published=2026-12-17T14:21:59+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.1.zip efi_sha256=6957a448123035c547198dca55afb0cd18b20a4c51a8d36183e7d9bdd6b7e31d -->
+- **更新时间 / Published**: `2026-12-17 14:21 +08:00`
+- **下载 / Download**: [v1.2.1.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.1.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.1)
+- **EFI Tree SHA-256**: `6957a448123035c547198dca55afb0cd18b20a4c51a8d36183e7d9bdd6b7e31d`
+
+**中文更新日志**：
+- 升级 **`WTLWireless` v0.15.5**（`tahoe-awdl-airdrop`）：开启 AWDL 80 MHz VHT 频宽与 64 帧 A-MPDU 聚合，隔空投送大文件传输速度大幅提升，并修复长时间使用后的 `MtkStall` 断流问题。
+- 升级 **`BTLEAdvFixup` v0.9.13**：修复冷启动蓝牙 BLE 广播初始化问题，提升隔空投送设备发现与接力稳定性。
+- 升级 **`SimpleHDA` v1.0.3**，提升 macOS Tahoe 音频引擎稳定性与中文本地化表现。
+- 同步全部核心 kext 至最新实机验证版本。
+
+**English Changelog**:
+- Updated **`WTLWireless` v0.15.5** (`tahoe-awdl-airdrop`): enabled 80 MHz VHT AWDL and 64-frame A-MPDU aggregation for high-speed AirDrop transfers, plus `MtkStall` stability fixes.
+- Updated **`BTLEAdvFixup` v0.9.13**: fixed cold-boot BLE advertising initialization for more reliable AirDrop discovery and Continuity.
+- Updated **`SimpleHDA` v1.0.3** for improved macOS Tahoe audio stability and localization.
+
+### `v1.2.0`
+<!-- tb-efi: tag=v1.2.0 channel=discrete prerelease=false deprecated=false published=2026-12-09T15:20:01+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.0.zip efi_sha256=07b00987b0fec6be5cf689f5b63f999e7c62d291c0cd71c8eb2865044d23a9e3 -->
+- **更新时间 / Published**: `2026-12-09 15:20 +08:00`
+- **下载 / Download**: [v1.2.0.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.0.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.0)
+- **EFI Tree SHA-256**: `07b00987b0fec6be5cf689f5b63f999e7c62d291c0cd71c8eb2865044d23a9e3`
+
+**中文更新日志**：
+- 正式转正 **MediaTek MT7925 原生双向隔空投送（AWDL）**，支持 iPhone/iPad/Mac 双向互传。
+- SMBIOS 切换至 **`MacBookPro16,1`**，解锁原生笔记本电池**低电量模式**与更贴合的电源管理策略。
+- 通过 `RestrictEvents` + `revpatch=sbvmm,cpuname` 在「关于本机」中正确显示真实处理器名称 **`AMD Ryzen 9 8945HX`**。
+
+**English Changelog**:
+- Promoted native bidirectional **MediaTek MT7925 AirDrop (AWDL)** to stable.
+- Switched SMBIOS to **`MacBookPro16,1`**, unlocking native macOS battery **Low Power Mode** and laptop power management.
+- Enabled real CPU branding (**`AMD Ryzen 9 8945HX`**) in About This Mac via `RestrictEvents` (`revpatch=sbvmm,cpuname`).
+
+### `v1.2.0-beta`
+<!-- tb-efi: tag=v1.2.0-beta channel=discrete prerelease=true deprecated=false published=2026-12-03T01:10:36+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.0-beta.zip efi_sha256=c2a4779ff7af6e43ed1ec83ea44c3ca14258cc73c3e6628d80f6f342eb70839d -->
+- **更新时间 / Published**: `2026-12-03 01:10 +08:00` · **测试版 / Beta**
+- **下载 / Download**: [v1.2.0-beta.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.0-beta.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.0-beta)
+- **EFI Tree SHA-256**: `c2a4779ff7af6e43ed1ec83ea44c3ca14258cc73c3e6628d80f6f342eb70839d`
+
+**中文更新日志**：
+- 首个 **MT7925 原生双向隔空投送（AWDL）** 公开测试版，集成 `WTLWireless` AWDL 实验性驱动与 `BTLEAdvFixup`。
+- 包含 `v1.1.2` 的全部 AMD `XHC1` USB 3.0 与蓝牙稳定性修复。
+
+**English Changelog**:
+- First public beta featuring native bidirectional **MT7925 AirDrop (AWDL)** via experimental `WTLWireless` and `BTLEAdvFixup`.
+- Includes all `v1.1.2` AMD `XHC1` USB 3.0 and Bluetooth stability fixes.
+
+### `v1.1.2`
+<!-- tb-efi: tag=v1.1.2 channel=discrete prerelease=false deprecated=false published=2026-12-03T00:59:18+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.1.2.zip efi_sha256=e13257c5ecd1ed3578aa8c3a63f371fb42de463fc401d14aece3237d8fd600d0 -->
+- **更新时间 / Published**: `2026-12-03 00:59 +08:00`
+- **下载 / Download**: [v1.1.2.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.1.2.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.1.2)
+- **EFI Tree SHA-256**: `e13257c5ecd1ed3578aa8c3a63f371fb42de463fc401d14aece3237d8fd600d0`
+
+**中文更新日志**：
+- 修复 AMD **`XHC1`** 控制器下 USB 3.0 外置设备与内置蓝牙偶发掉线/重置问题。
+- 完善 `UTBMap.kext` 端口定制并调整高速存储设备 UAS 策略，大幅提升 USB 外设与蓝牙长期运行稳定性。
+
+**English Changelog**:
+- Fixed intermittent USB 3.0 and internal Bluetooth disconnects/resets on the AMD **`XHC1`** controller.
+- Refined `UTBMap.kext` USB port mapping and UAS handling for improved long-term USB and Bluetooth stability.
+
+### `v1.1.1`
+<!-- tb-efi: tag=v1.1.1 channel=discrete prerelease=false deprecated=false published=2026-11-28T13:32:41+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.1.1.zip efi_sha256=0c0e51de8c2648676f68c11ed82aa5650993b1e9f6f6f18230d3047fb02933b0 -->
+- **更新时间 / Published**: `2026-11-28 13:32 +08:00`
+- **下载 / Download**: [v1.1.1.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.1.1.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.1.1)
+- **EFI Tree SHA-256**: `0c0e51de8c2648676f68c11ed82aa5650993b1e9f6f6f18230d3047fb02933b0`
+
+**中文更新日志**：
+- 升级 **`WTLWireless` 至 v0.15.5**，修复 macOS 26.7.4 (`25G422`) 环境下连接 iPhone 个人热点失败的问题。
+- 恢复并完善离线恢复辅助脚本。
+
+**English Changelog**:
+- Upgraded **`WTLWireless` to v0.15.5**, fixing iPhone Personal Hotspot connectivity on macOS 26.7.4 (`25G422`).
+- Restored helper recovery scripts.
+
+### `v1.1.0`
+<!-- tb-efi: tag=v1.1.0 channel=discrete prerelease=false deprecated=false published=2026-11-24T15:57:53+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.1.0.zip efi_sha256=2d33cd7003c8c3d182b8599f05bb20241a8eb441e9f2fb6d65d2fb54ea42f677 -->
+- **更新时间 / Published**: `2026-11-24 15:57 +08:00`
+- **下载 / Download**: [v1.1.0.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.1.0.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.1.0)
+- **EFI Tree SHA-256**: `2d33cd7003c8c3d182b8599f05bb20241a8eb441e9f2fb6d65d2fb54ea42f677`
+
+**中文更新日志**：
+- 适配 **macOS 26.7.4 Tahoe** 原生 Wi-Fi 无线栈（`WTLWireless.Native`）。
+- 新增 **`SSDT-FixShutdown.aml`** 修复关机后风扇不断电/重启问题，以及带 Darwin 系统判断的 **`SSDT-ALIBFix.aml`**（不影响 Windows 双系统）。
+
+**English Changelog**:
+- Added native Wi-Fi stack support (`WTLWireless.Native`) for **macOS 26.7.4 Tahoe**.
+- Added **`SSDT-FixShutdown.aml`** to fix shutdown power-off hangs and Darwin-guarded **`SSDT-ALIBFix.aml`** (safe for Windows dual-boot).
+
+### `v1.0.0`
+<!-- tb-efi: tag=v1.0.0 channel=discrete prerelease=false deprecated=false published=2026-11-21T22:22:11+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.0.zip efi_sha256=e8076ae2c62784dc245fd9dd28beba5677cc0e0cda4f95322bc02abe32d2b0e6 -->
+- **更新时间 / Published**: `2026-11-21 22:22 +08:00`
+- **下载 / Download**: [v1.0.0.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.0.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.0)
+- **EFI Tree SHA-256**: `e8076ae2c62784dc245fd9dd28beba5677cc0e0cda4f95322bc02abe32d2b0e6`
+
+**中文更新日志**：
+- **OpenCore 1.0.9** 首发稳定版（macOS 26.7.3 Tahoe）。
+- 完整支持 AMD Ryzen 9 8945HX、RTX 5060 Laptop（NullMoth 独显直连）、Realtek ALC3287/ALC257 声卡（`layout-id 18` + `SimpleHDA`）、I2C 触控板、亮度调节与电池电量显示。
+
+**English Changelog**:
+- Initial **OpenCore 1.0.9** stable release for macOS 26.7.3 Tahoe.
+- Full support for AMD Ryzen 9 8945HX, RTX 5060 Laptop (NullMoth Discrete-Direct), Realtek ALC3287/ALC257 audio (`layout-id 18` + `SimpleHDA`), I2C touchpad, brightness keys, and battery status.
 
 ---
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
-### 正式版（Stable）
-- **[`v1.0.2-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.2-igpu)** *(2026-12-17 · 最新正式版 / Latest iGPU)* — 同步集成 `ThinkBookVPC.kext`（AMD `EC0` 温度/双风扇 + 性能模式 + 80% 养护）与 `SSDT-KBC0-MicMute.aml`（[下载 Release](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.2-igpu)）
-- [`v1.0.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.1-igpu) *(2026-12-17)* — 同步 `WTLWireless` 80 MHz VHT AWDL 与 `MtkStall` 稳定性修复、`BTLEAdvFixup` v0.9.13 冷启动 BLE 广播修复、`SimpleHDA` v1.0.3（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.1-igpu) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.1-igpu.zip)）
-- [`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.0-igpu) *(2026-12-15)* — `displaypolicyd` GMUX 绕过修复黑屏、2-CU `GE_PC_ALLOC` 修复、`alloclow` 显存回退、关于本机原生双显卡显示（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.0-igpu.zip)）
+### `v1.0.4-igpu-beta`
+<!-- tb-efi: tag=v1.0.4-igpu-beta channel=hybrid prerelease=true deprecated=false published=2026-12-23T01:08:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.4-igpu-beta/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.4-igpu-beta-EFI.zip efi_sha256=1a19b444d889fc85669961e9c3c64526beb82b7a742e433b627b3647322533ba -->
+- **更新时间 / Published**: `2026-12-23 01:08 +08:00` · **最新核显双卡测试版 / Latest iGPU Beta**
+- **下载 / Download**: [GitHub Release (`v1.0.4-igpu-beta`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu-beta) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.4-igpu-beta)
+- **EFI Tree SHA-256**: `1a19b444d889fc85669961e9c3c64526beb82b7a742e433b627b3647322533ba`
 
-### 早期测试版（Alpha / 历史归档）
-- ~~[`v0.3.1-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.3.1-alpha)~~ *(2026-12-09)* — **⚠️ 已废弃 / 严重 Bug**：`MacBookPro16,1` 开机亮背光黑屏、打开系统设置卡死，请直接升级 [`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.1-alpha) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.3.1-alpha.zip)）
-- [`v0.3.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.3.0-alpha) *(2026-12-03)* — 核显分支集成 MT7925 原生双向隔空投送 Beta（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.3.0-alpha) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.3.0-alpha.zip)）
-- [`v0.2.3-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.2.3-alpha) *(2026-12-03)* — AMD `XHC1` USB 3.0 与蓝牙防掉线修复（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.3-alpha) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.3-alpha.zip)）
-- [`v0.2.2-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.2.2-alpha) *(2026-12-01)* — 解锁内屏 eDP DSC 240 Hz + ProMotion (60–240 Hz VRR)（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.2-alpha) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.2-alpha.zip)）
-- [`v0.2.1-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.2.1-alpha) *(2026-11-28)* — `WTLWireless` v0.15.5 热点修复与 120 Hz EDID 覆盖（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.1-alpha) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.1-alpha.zip)）
-- [`v0.2.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.2.0-alpha) *(2026-11-27)* — `collect_stb` 死锁修复与 NullMoth 3.1 双显卡共存（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.2.0-alpha) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.0-alpha.zip)）
-- [`v0.1.0-alpha`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.1.0-alpha) *(2026-11-25)* — 610M 核显与双显卡首发测试版（[Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v0.1.0-alpha) · [下载 ZIP](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.1.0-alpha.zip)）
+**中文更新日志**：
+- 同步主分支 `v1.2.4-beta` 全部 MT7925 无线与蓝牙修复：
+  - **`BTLEAdvFixup.kext` v0.9.13**：修复 MT7925 开启 `-btleadvirklist` 后的 `STATUS 712` BLE 扫描卡死并在 `config.plist` 默认启用 `-btleadvirklist`，持续稳定发现 iPhone 个人热点与接力设备；
+  - **`WTLWireless.kext` v0.15.5**：新增 iPhone 即时热点定向扫描与单信道快扫、`CN` 地区 5 GHz UNII-3 主动扫描、周边网络列表过滤修复、失效 BSSID 自动淘汰及内核 ABBA 死锁修复（iPhone 个人热点需开启「最大兼容性」）。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）与 NullMoth v3.4.1（RTX 5060）双显卡共存，配套附带 **`ThinkBook 16p G6 Toolbox v3.1.2`**。
+
+**English Changelog**:
+- Synced all MT7925 Wi-Fi & Bluetooth fixes from `v1.2.4-beta`:
+  - **`BTLEAdvFixup.kext` v0.9.13**: fixes MT7925 `STATUS 712` BLE scan freezes with spec-compliant IRK scan pause/resume and enables `-btleadvirklist` by default in `config.plist`;
+  - **`WTLWireless.kext` v0.15.5**: adds Instant Hotspot directed SSID & single-channel scanning, `CN` 5 GHz UNII-3 active scan, general scan filter fix, stale/dead BSSID eviction, and workloop ABBA deadlock fix (keep iPhone Personal Hotspot **Maximize Compatibility ON**).
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence; bundled with **`ThinkBook 16p G6 Toolbox v3.1.2`**.
+
+### `v1.0.3-igpu`
+<!-- tb-efi: tag=v1.0.3-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-21T08:48:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.3-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.3-igpu-EFI.zip efi_sha256=c30ea0ce6929c596e22c58eb28ebed5bf98d15841595c76c69ea60fd7b4b65c4 -->
+- **更新时间 / Published**: `2026-12-21 08:48 +08:00` · **最新核显双卡正式版 / Latest iGPU**
+- **下载 / Download**: [GitHub Release (`v1.0.3-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.3-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.3-igpu)
+- **EFI Tree SHA-256**: `c30ea0ce6929c596e22c58eb28ebed5bf98d15841595c76c69ea60fd7b4b65c4`
+
+**中文更新日志**：
+- 同步主分支升级 **`ThinkBookVPC.kext` v1.5.0**（只读 ACPI 传感器 + `VPCMailbox`，配合 **`ThinkBook Toolbox v3.1.1`** 开箱启用 **`Fn + Q`** 性能模式切换）。
+- 同步 **`BTLEAdvFixup.kext` v0.9.13（`interruptPipes[16]` 修复版）**，提升接力、通用剪贴板与隔空投送稳定性。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）与 NullMoth v3.4.1（RTX 5060）双显卡共存，配套附带 **`ThinkBook 16p G6 Toolbox v3.1.2`**。
+
+**English Changelog**:
+- Synced **`ThinkBookVPC.kext` v1.5.0** (`ECSource = "acpi"` + `VPCMailbox`, enabling out-of-the-box **`Fn + Q`** power mode cycling with **`ThinkBook Toolbox v3.1.1`**).
+- Synced **`BTLEAdvFixup.kext` v0.9.13 (`interruptPipes[16]` fix)** for improved Handoff, Universal Clipboard, and AirDrop stability.
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence; bundled with **`ThinkBook 16p G6 Toolbox v3.1.2`**.
+
+### `v1.0.2-igpu`
+<!-- tb-efi: tag=v1.0.2-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-17T21:50:28+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.2-igpu.zip efi_sha256=fa1a578cb39b59758ea57035291627dbe9a8ee44c8c3b950659ce28be3024b19 -->
+- **更新时间 / Published**: `2026-12-17 21:50 +08:00`
+- **下载 / Download**: [v1.0.2-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.2-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.2-igpu)
+- **EFI Tree SHA-256**: `fa1a578cb39b59758ea57035291627dbe9a8ee44c8c3b950659ce28be3024b19`
+
+**中文更新日志**：
+- 同步集成 **`ThinkBookVPC.kext` v1.3.0**（AMD `EC0` 温度/双风扇 + DYTC v5 性能模式 + 80% 电池养护/快充/USB 常供电/Fn 锁/背光控制）与 **`SSDT-KBC0-MicMute.aml`**。
+- 保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）与 NullMoth v3.4.1（RTX 5060）完整双显卡共存。
+- 配套发布 **`ThinkBook Toolbox v3.1.0`**。
+
+**English Changelog**:
+- Synced **`ThinkBookVPC.kext` v1.3.0** (AMD `EC0` temperatures/fans, DYTC v5 power modes, 80% conservation, rapid charge, always-on USB, Fn lock, keyboard backlight) and **`SSDT-KBC0-MicMute.aml`**.
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M 240Hz/ProMotion) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence.
+
+### `v1.0.1-igpu`
+<!-- tb-efi: tag=v1.0.1-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-17T14:22:50+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.1-igpu.zip efi_sha256=8f9d9b3b01638455cd9d177ae40e7e916574b0f517ba780e4dce3b24823ce3ab -->
+- **更新时间 / Published**: `2026-12-17 14:22 +08:00`
+- **下载 / Download**: [v1.0.1-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.1-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.1-igpu)
+- **EFI Tree SHA-256**: `8f9d9b3b01638455cd9d177ae40e7e916574b0f517ba780e4dce3b24823ce3ab`
+
+**中文更新日志**：
+- 同步主分支 **`WTLWireless` v0.15.5** 80 MHz VHT + 64 帧 A-MPDU 高速隔空投送与 `MtkStall` 稳定性修复。
+- 同步 **`BTLEAdvFixup` v0.9.13** 冷启动 BLE 广播修复与 **`SimpleHDA` v1.0.3**。
+
+**English Changelog**:
+- Synced **`WTLWireless` v0.15.5** 80 MHz VHT AWDL & `MtkStall` stability fixes from `main`.
+- Synced **`BTLEAdvFixup` v0.9.13** cold-boot BLE fix and **`SimpleHDA` v1.0.3**.
+
+### `v1.0.0-igpu`
+<!-- tb-efi: tag=v1.0.0-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-15T23:47:04+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.0-igpu.zip efi_sha256=2252a32b5f1e8f715a1006a915c3f1b6976cd1c254c454384dc165aa30f4e020 -->
+- **更新时间 / Published**: `2026-12-15 23:47 +08:00`
+- **下载 / Download**: [v1.0.0-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.0-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.0-igpu)
+- **EFI Tree SHA-256**: `2252a32b5f1e8f715a1006a915c3f1b6976cd1c254c454384dc165aa30f4e020`
+
+**中文更新日志**：
+- **Radeon 610M + RTX 5060 混合双显卡首个正式稳定版**。
+- 彻底修复 `MacBookPro16,1` 下 `displaypolicyd` GMUX 导致的开机亮背光黑屏与打开系统设置卡死问题。
+- 修复 2-CU 核显 `GE_PC_ALLOC` 死锁并实现 `alloclow` 显存回退机制，「关于本机」原生显示双显卡。
+
+**English Changelog**:
+- First **stable Radeon 610M + RTX 5060 Hybrid Dual-GPU** release.
+- Fixed `displaypolicyd` GMUX black-screen and System Settings hang under `MacBookPro16,1`.
+- Fixed 2-CU `GE_PC_ALLOC` hangs with `alloclow` VRAM fallback and native dual-GPU display in About This Mac.
+
+### `v0.3.1-alpha`
+<!-- tb-efi: tag=v0.3.1-alpha channel=hybrid prerelease=true deprecated=true published=2026-12-09T15:26:07+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.3.1-alpha.zip efi_sha256=7a6fc0d6c71cb2018bea652dac7af82cdab03c34624490f4358de6bef149730e -->
+- **更新时间 / Published**: `2026-12-09 15:26 +08:00` · **⚠️ 已废弃 / Deprecated Alpha**
+- **下载 / Download**: [v0.3.1-alpha.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.3.1-alpha.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.3.1-alpha)
+- **EFI Tree SHA-256**: `7a6fc0d6c71cb2018bea652dac7af82cdab03c34624490f4358de6bef149730e`
+
+**中文更新日志**：
+- **⚠️ 已废弃 / 严重 Bug**：切换 `MacBookPro16,1` 后触发 `displaypolicyd` GMUX 冲突，会导致开机亮背光黑屏与打开系统设置卡死，**请勿使用**，请直接升级 `v1.0.0-igpu` 或更新版本。
+
+**English Changelog**:
+- **⚠️ Deprecated / Severe Bug**: Switching to `MacBookPro16,1` triggered a `displaypolicyd` GMUX conflict causing backlight-on black screen and System Settings hangs. Do not use — upgrade to `v1.0.0-igpu` or newer.
+
+### `v0.3.0-alpha`
+<!-- tb-efi: tag=v0.3.0-alpha channel=hybrid prerelease=true deprecated=false published=2026-12-03T01:09:08+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.3.0-alpha.zip efi_sha256=c6dec0252e7dd98c67d195179ec52c694e08e310f26147a37f3f193b73141d86 -->
+- **更新时间 / Published**: `2026-12-03 01:09 +08:00` · **测试版 / Alpha**
+- **下载 / Download**: [v0.3.0-alpha.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.3.0-alpha.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.3.0-alpha)
+- **EFI Tree SHA-256**: `c6dec0252e7dd98c67d195179ec52c694e08e310f26147a37f3f193b73141d86`
+
+**中文更新日志**：
+- 核显分支集成 **MT7925 原生双向隔空投送（Beta）**，与 610M 240Hz/ProMotion 共存。
+
+**English Changelog**:
+- Integrated native bidirectional **MT7925 AirDrop (Beta)** into the Radeon 610M 240Hz/ProMotion hybrid branch.
+
+### `v0.2.3-alpha`
+<!-- tb-efi: tag=v0.2.3-alpha channel=hybrid prerelease=true deprecated=false published=2026-12-03T00:58:20+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.3-alpha.zip efi_sha256=85b8dc156622502f226c1d103c2eaa693b86279c7ca842246cf7c9127a72899d -->
+- **更新时间 / Published**: `2026-12-03 00:58 +08:00` · **测试版 / Alpha**
+- **下载 / Download**: [v0.2.3-alpha.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.3-alpha.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.2.3-alpha)
+- **EFI Tree SHA-256**: `85b8dc156622502f226c1d103c2eaa693b86279c7ca842246cf7c9127a72899d`
+
+**中文更新日志**：
+- 同步主分支 `v1.1.2` 的 AMD **`XHC1`** USB 3.0 与蓝牙防掉线修复。
+
+**English Changelog**:
+- Synced AMD **`XHC1`** USB 3.0 and Bluetooth stability fixes from `v1.1.2`.
+
+### `v0.2.2-alpha`
+<!-- tb-efi: tag=v0.2.2-alpha channel=hybrid prerelease=true deprecated=false published=2026-12-01T16:51:23+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.2-alpha.zip efi_sha256=10140ad5df456db3d746da0a55d902e5abd95736deb7b7474103c66243be358e -->
+- **更新时间 / Published**: `2026-12-01 16:51 +08:00` · **测试版 / Alpha**
+- **下载 / Download**: [v0.2.2-alpha.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.2-alpha.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.2.2-alpha)
+- **EFI Tree SHA-256**: `10140ad5df456db3d746da0a55d902e5abd95736deb7b7474103c66243be358e`
+
+**中文更新日志**：
+- 在 `RembrandtGfx` 中实现内屏 **eDP DSC 240 Hz + ProMotion（60–240 Hz 自适应刷新率 VRR）**。
+
+**English Changelog**:
+- Unlocked internal eDP **DSC 240 Hz + ProMotion (60–240 Hz VRR)** in `RembrandtGfx`.
+
+### `v0.2.1-alpha`
+<!-- tb-efi: tag=v0.2.1-alpha channel=hybrid prerelease=true deprecated=false published=2026-11-28T13:34:12+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.1-alpha.zip efi_sha256=f29982d88c28bc9904874268d8bc0fa4dc1bcfdd390392f250a31463c26e3dda -->
+- **更新时间 / Published**: `2026-11-28 13:34 +08:00` · **测试版 / Alpha**
+- **下载 / Download**: [v0.2.1-alpha.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.1-alpha.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.2.1-alpha)
+- **EFI Tree SHA-256**: `f29982d88c28bc9904874268d8bc0fa4dc1bcfdd390392f250a31463c26e3dda`
+
+**中文更新日志**：
+- 同步 `WTLWireless` v0.15.5 iPhone 个人热点修复，并为内屏添加 120 Hz eDP EDID 覆盖。
+
+**English Changelog**:
+- Synced `WTLWireless` v0.15.5 iPhone hotspot fix and added 120 Hz eDP EDID override.
+
+### `v0.2.0-alpha`
+<!-- tb-efi: tag=v0.2.0-alpha channel=hybrid prerelease=true deprecated=false published=2026-11-27T12:30:57+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.0-alpha.zip efi_sha256=5bd231b0588504c8a8afa9302a6f86510198d59569cd6fac3c8637aa7016b666 -->
+- **更新时间 / Published**: `2026-11-27 12:30 +08:00` · **测试版 / Alpha**
+- **下载 / Download**: [v0.2.0-alpha.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.2.0-alpha.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.2.0-alpha)
+- **EFI Tree SHA-256**: `5bd231b0588504c8a8afa9302a6f86510198d59569cd6fac3c8637aa7016b666`
+
+**中文更新日志**：
+- 修复 `RembrandtGfx` 中的 `collect_stb` 死锁，并实现与 NullMoth 3.1（RTX 5060）双显卡稳定共存。
+
+**English Changelog**:
+- Fixed `collect_stb` deadlock in `RembrandtGfx` and achieved stable dual-GPU coexistence with NullMoth 3.1 (RTX 5060).
+
+### `v0.1.0-alpha`
+<!-- tb-efi: tag=v0.1.0-alpha channel=hybrid prerelease=true deprecated=false published=2026-11-25T23:35:25+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.1.0-alpha.zip efi_sha256=660e4ce092664b64f35748f76c48a1f07a2a4a59dd33308fbf4246bce9e7f255 -->
+- **更新时间 / Published**: `2026-11-25 23:35 +08:00` · **测试版 / Alpha**
+- **下载 / Download**: [v0.1.0-alpha.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v0.1.0-alpha.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v0.1.0-alpha)
+- **EFI Tree SHA-256**: `660e4ce092664b64f35748f76c48a1f07a2a4a59dd33308fbf4246bce9e7f255`
+
+**中文更新日志**：
+- Radeon 610M 核显（`RembrandtGfx`）与双显卡架构首发实验版。
+
+**English Changelog**:
+- Initial experimental release for Radeon 610M iGPU (`RembrandtGfx`) and hybrid dual-GPU architecture.
 
 ---
 
