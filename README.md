@@ -15,11 +15,11 @@
 > 2. **NEVER disable `Booter > Quirks > DisableVariableWrite = True` on this AMD platform** while `DevirtualiseMmio` or `SetupVirtualMap` is enabled — direct macOS NVRAM writes can cause certain AMD motherboards to fail POST.
 
 > [!IMPORTANT]
-> **Highly Recommended Companion App: [`ThinkBook Toolbox v3.1.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.1)** ([Complete User Guide](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.en.md))
+> **Highly Recommended Companion App: [`ThinkBook 16p G6 Toolbox v3.1.2`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2)** ([Complete User Guide](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.en.md))
 >
-> Both `ThinkBookVPC.kext` and `SSDT-KBC0-MicMute.aml` are already bundled in this EFI — **simply download `ThinkBookToolbox-3.1.1.dmg` and drag the app to Applications**:
+> Both `ThinkBookVPC.kext` and `SSDT-KBC0-MicMute.aml` are already bundled in this EFI — **simply download `ThinkBookToolbox-3.1.2.dmg` and drag the app to Applications**:
 > - **Power, Thermal & Hardware Controls**: Switch Battery Saving / Intelligent Cooling / Extreme Performance (`DYTC v5` + `Fn + Q` with `ThinkBookVPC 1.5.0`), view live CPU/GPU temperatures, dual-fan RPM & 10-minute history charts, import Lenovo's **factory X-Rite color calibration**, toggle 80% battery conservation, rapid charge, always-on USB, Fn lock, 4-level keyboard backlight, and Dolby-style speaker tuning.
-> - **Tailored G6 ADR Drivers & Safe EFI Auto-Updater**: Live driver diagnostics, **one-click online/local OpenCore EFI upgrades & rollbacks** (branch switching, strict SHA-256 verification, full backup, and automatic **SMBIOS preservation**), plus a **one-click `-v` verbose boot toggle**.
+> - **Tailored G6 ADR Drivers & Safe EFI Auto-Updater**: Live driver diagnostics, **one-click RTX 5060 online video green-screen fix** (safely manages NullMoth `nvrm610.conf`), **one-click online/local OpenCore EFI upgrades & rollbacks** (branch switching, strict SHA-256 verification, full backup, and automatic **SMBIOS preservation**), plus a **one-click `-v` verbose boot toggle**.
 
 ---
 
@@ -92,7 +92,7 @@
 | **Touchpad** | I2C HID Touchpad (`SYNA2BA6`) | Working | `VoodooI2C` + `VoodooI2CHID` + `-vi2c-force-polling` (`VoodooGPIOAMD` stripped to prevent boot hang) |
 | **Keyboard & Hotkeys** | PS/2 Keyboard (`KBC8042`) + `F5`/`F6` Brightness + 4-level Backlight / `F4` Mic-Mute | Working | `VoodooPS2Controller` v2.3.8 (`ps2kbdonly=1 ps2rst=0`) + `BrightnessKeys` v1.0.4 + `ThinkBookVPC` v1.3.0 + `SSDT-KBC0-MicMute.aml` |
 | **NVMe SSD** | UMIS 1 TB NVMe (`1CC4:6C14`) | Working | `NVMeFix.kext` v1.1.4 |
-| **Battery & Lenovo Control** | ACPI Battery + `VPC0` / `WMIU` / `EC0` | Working | `VirtualSMC` + `SMCBatteryManager` + **`ThinkBookVPC.kext`** (pair with [**ThinkBook Toolbox `v3.1.0`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.0) — [Full Guide](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.en.md) — for power modes, CPU/GPU temps & dual fan RPM, 80% conservation mode, Dolby speaker tuning, tailored G6 ADR Drivers dashboard, safe SHA-256 OpenCore EFI auto-updater, and `-v` verbose boot toggle) |
+| **Battery & Lenovo Control** | ACPI Battery + `VPC0` / `WMIU` / `EC0` | Working | `VirtualSMC` + `SMCBatteryManager` + **`ThinkBookVPC.kext`** (pair with [**ThinkBook 16p G6 Toolbox `v3.1.2`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2) — [Full Guide](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.en.md) — for power modes, CPU/GPU temps & dual fan RPM, 80% conservation mode, Dolby speaker tuning, tailored G6 ADR Drivers dashboard, one-click RTX 5060 green-screen fix, safe SHA-256 OpenCore EFI auto-updater, and `-v` verbose boot toggle) |
 | **Bootloader & Security** | OpenCore 1.0.9 + UEFI Secure Boot | Working | Graphical `OpenCanopy` (`Acidanthera\GoldenGate`); **UEFI Secure Boot verified** (`UEFISecureBootEnabled = 1`) with custom signed `.efi` + Lenovo factory keys |
 
 ### Known Limitations
@@ -103,7 +103,7 @@
   printf 'NVMTL_NO_NVDEC=1\nNVMTL_NO_NVDEC_HEVC=1\n' | sudo tee -a /Library/GPUBundles/nvmtl/nvrm610.conf
   killall VTDecoderXPCService 2>/dev/null || true
   ```
-  Quit (`Cmd+Q`) and reopen your browser afterward. *(Note: Future NullMoth driver upgrades may overwrite `/Library/GPUBundles/nvmtl/nvrm610.conf`; re-verify these two lines after upgrading.)*
+  Quit (`Cmd+Q`) and reopen your browser afterward — or toggle this directly with one click inside **[`ThinkBook 16p G6 Toolbox v3.1.2+`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2) → Drivers**. *(Note: Future NullMoth driver upgrades may overwrite `/Library/GPUBundles/nvmtl/nvrm610.conf`; re-verify these two lines after upgrading.)*
 - **AirDrop / Instant Hotspot / Sidecar**: **Native bidirectional AirDrop (Mac ↔ iPhone)** (80 MHz VHT + 64-frame A-MPDU Block Ack) and **iPhone Instant Hotspot** are integrated on MT7925 + macOS 26.7.4 (`25G429`) (`v1.2.4-beta` / `v1.0.4-igpu-beta` fix MT7925 `-btleadvirklist` BLE scan freezes and hidden-SSID hotspot scanning; since `WTLWireless` currently supports WPA2-PSK only, keep **Maximize Compatibility ON** on iPhone Personal Hotspot). Temporarily remove `-btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist` from `boot-args` before macOS system updates. Sidecar remains unsupported; for large multi-GB LAN transfers, **LocalSend** is still recommended.
 - **Sleep / Wake**: This laptop's BIOS only supports Windows Modern Standby (**S0ix**) and does not expose legacy **ACPI S3** sleep required by macOS. Verified via `pmset sleepnow` and `pmset -g log`, macOS cannot enter true system sleep (no `Entering Sleep` entry — only display sleep / `DarkWake to FullWake from Invalid` with fans spinning), and upstream `WTLWireless` does not yet implement S3 sleep/wake recovery either. Wi-Fi and Bluetooth remain working after display sleep / DarkWake; disabling automatic system sleep in macOS System Settings and using **Display Sleep only** is recommended.
 
@@ -216,9 +216,9 @@ Before the RTX 5060 driver is installed, macOS 26 cannot render the initial Setu
 ---
 
 ### 6. Post-Install Polish (Recommended)
-1. **Install Companion Control Center — [`ThinkBook Toolbox v3.1.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.1) (Highly Recommended)**:
-   - Both `ThinkBookVPC.kext` and `SSDT-KBC0-MicMute.aml` are already enabled in this EFI — **no extra EFI setup needed**. Download **`ThinkBookToolbox-3.1.1.dmg`** from our Release assets and drag `ThinkBookToolbox.app` into **Applications** (if Gatekeeper blocks first launch, right-click → Open, or run `xattr -dr com.apple.quarantine "/Applications/ThinkBookToolbox.app"`).
-   - Unlocks `DYTC v5` power modes, live CPU/GPU temperatures & dual-fan RPM, 80% battery conservation, Dolby speaker tuning, tailored G6 ADR driver diagnostics, and **one-click SHA-256 verified OpenCore EFI auto-updates with automatic SMBIOS preservation** (see [Complete User Guide](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.en.md)).
+1. **Install Companion Control Center — [`ThinkBook 16p G6 Toolbox v3.1.2`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2) (Highly Recommended)**:
+   - Both `ThinkBookVPC.kext` and `SSDT-KBC0-MicMute.aml` are already enabled in this EFI — **no extra EFI setup needed**. Download **`ThinkBookToolbox-3.1.2.dmg`** from our Release assets and drag `ThinkBookToolbox.app` into **Applications** (if Gatekeeper blocks first launch, right-click → Open, or run `xattr -dr com.apple.quarantine "/Applications/ThinkBookToolbox.app"`).
+   - Unlocks `DYTC v5` power modes, live CPU/GPU temperatures & dual-fan RPM, 80% battery conservation, Dolby speaker tuning, tailored G6 ADR driver diagnostics, one-click RTX 5060 video green-screen fix, and **one-click SHA-256 verified OpenCore EFI auto-updates with automatic SMBIOS preservation** (see [Complete User Guide](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.en.md)).
 2. **Fix 8-Hour Dual-Boot Time Drift (Windows vs macOS)**:
    - Right-click **`Scripts/Fix-Windows-UTC-Time.bat`** in Windows → **Run as Administrator** (sets `RealTimeIsUniversal = 1` and forces an NTP resync).
 3. **Boot Directly from Internal SSD (No USB Needed)**:
