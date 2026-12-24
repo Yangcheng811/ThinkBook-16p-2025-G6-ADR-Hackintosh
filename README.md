@@ -87,6 +87,13 @@ Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael
    - **Heavy multitasking / full 240 Hz animations**: Use the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) **Discrete-Direct** branch instead.
 2. **Minimum Brightness Black Screen**: Setting internal panel brightness to the absolute minimum turns the backlight off; increase by one notch to restore.
 3. **ACPI S3 Sleep**: This laptop's BIOS only exposes Windows S0ix Modern Standby (no ACPI S3); use **Display Sleep only**.
+4. **RTX 5060 Online Video Green Screen / Intermittent Blackouts (NullMoth v3.4.1 / Blackwell NVDEC)**: If certain online streams (e.g., 1080p60 on Bilibili in Chrome) show a solid dark-green frame ([nvidia-macos-driver #472](https://github.com/nullmoth/nvidia-macos-driver/issues/472) / [#519](https://github.com/nullmoth/nvidia-macos-driver/issues/519)), or exhibit periodic blackouts with `NVMTL_NVENCVT=1`, run the following to disable NVDEC hardware decode (no EFI changes needed; keeps Metal rendering, 240 Hz display, and NVENC encoding intact while falling back to smooth Apple software decoding on the 16C/32T Ryzen 9 8945HX):
+   ```bash
+   sudo sed -i '' '/^NVMTL_NVENCVT=/d;/^NVMTL_NO_NVDEC/d' /Library/GPUBundles/nvmtl/nvrm610.conf
+   printf 'NVMTL_NO_NVDEC=1\nNVMTL_NO_NVDEC_HEVC=1\n' | sudo tee -a /Library/GPUBundles/nvmtl/nvrm610.conf
+   killall VTDecoderXPCService 2>/dev/null || true
+   ```
+   Quit (`Cmd+Q`) and reopen your browser afterward. *(Future NullMoth driver upgrades may overwrite `/Library/GPUBundles/nvmtl/nvrm610.conf`; re-verify after upgrading.)*
 
 ---
 

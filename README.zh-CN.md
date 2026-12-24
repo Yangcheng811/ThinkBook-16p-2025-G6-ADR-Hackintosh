@@ -87,6 +87,13 @@
    - **重度多开 / 追求 240 Hz 满血动画**：推荐直接使用 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支的 **BIOS 独显直连** 方案。
 2. **内屏亮度最低全黑**：核显通道将亮度拉至最低一格会熄灭背光，调高一格即恢复。
 3. **ACPI S3 休眠**：本机 BIOS 仅提供 Windows S0ix 现代待机，未暴露 macOS 所需 ACPI S3，请使用「关闭显示器（息屏）」代替系统休眠。
+4. **RTX 5060 在线视频播放绿屏 / 间歇黑屏（NullMoth v3.4.1 / Blackwell NVDEC）**：若在 Chrome 等浏览器播放部分在线视频（如 B 站 1080P 60 帧）时出现全屏深绿（[nvidia-macos-driver #472](https://github.com/nullmoth/nvidia-macos-driver/issues/472) / [#519](https://github.com/nullmoth/nvidia-macos-driver/issues/519)），或在开启 `NVMTL_NVENCVT=1` 后出现间歇黑屏，可执行以下命令禁用 NVDEC 硬解（无需改动 EFI，完整保留 Metal 渲染、240 Hz 显示与 NVENC 编码，Ryzen 9 8945HX 16C/32T 软解流畅）：
+   ```bash
+   sudo sed -i '' '/^NVMTL_NVENCVT=/d;/^NVMTL_NO_NVDEC/d' /Library/GPUBundles/nvmtl/nvrm610.conf
+   printf 'NVMTL_NO_NVDEC=1\nNVMTL_NO_NVDEC_HEVC=1\n' | sudo tee -a /Library/GPUBundles/nvmtl/nvrm610.conf
+   killall VTDecoderXPCService 2>/dev/null || true
+   ```
+   执行后按 `Cmd+Q` 完全重启浏览器即可生效。*（升级 NullMoth 驱动时可能覆盖 `/Library/GPUBundles/nvmtl/nvrm610.conf`，升级后需重新确认。）*
 
 ---
 
