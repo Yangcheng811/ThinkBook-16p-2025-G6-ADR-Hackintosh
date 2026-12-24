@@ -143,9 +143,9 @@
 8. **解锁原生电池「低电量模式」与「关于本机」真实 CPU 名称**：
    - 将 `PlatformInfo > Generic > SystemProductName` 切换为 macOS 26 Tahoe 原生支持的 16 英寸笔记本机型 **`MacBookPro16,1`**，解锁 **系统设置 → 电池** 中的原生 **低电量模式** 选项；
    - 将 `boot-args` 中的 `revpatch=sbvmm` 更新为 **`revpatch=sbvmm,cpuname`**，避免覆盖 NVRAM 中的 `cpuname` 补丁，使 `RestrictEvents.kext` 在 **关于本机** 中正确显示 **`AMD Ryzen 9 8945HX`**。
-9. **集成 macOS 版联想控制中心（ThinkBook Toolbox G6 ADR 适配）**：
+9. **集成 macOS 版联想控制中心（ThinkBook 16p G6 Toolbox 适配）**：
    - 内置适配 AMD `EC0` 只读 ACPI 传感器回退（`CPUT`/`GPUT`/`FANS`/`FA2S`）的 **`ThinkBookVPC.kext`** 及适配 `\_SB.PCI0.LPC0.KBC0` 路径的 **`SSDT-KBC0-MicMute.aml`**；
-   - 配合独立发布的 [**ThinkBook Toolbox `v3.1.0`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.0)（基于 [`pandariayu/thinkbook-toolbox`](https://github.com/pandariayu/thinkbook-toolbox)，已向上游提交 [PR #1](https://github.com/pandariayu/thinkbook-toolbox/pull/1)；详见[完整使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)），可直接在菜单栏切换电池节能 / 智能散热 / 极致性能（`DYTC v5`）、查看 CPU/GPU 温度与双风扇转速、开关 80% 电池养护充电 / 快充 / USB 常供电 / Fn 锁 / 4 档键盘背光、启用 CoreAudio Tap 杜比扬声器调校，并内置 G6 ADR 专属驱动状态诊断、支持在线/本地 SHA-256 严格校验与三码自动保留的 OpenCore EFI 自动更新器、全部历史版本更新日志窗口以及一键 `-v` 啰嗦模式启动开关。
+   - 配合独立发布的 [**ThinkBook 16p G6 Toolbox `v3.1.2`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2)（基于 [`pandariayu/thinkbook-toolbox`](https://github.com/pandariayu/thinkbook-toolbox)，已向上游提交 [PR #1](https://github.com/pandariayu/thinkbook-toolbox/pull/1)；详见[完整使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)），可直接在菜单栏切换电池节能 / 智能散热 / 极致性能（`DYTC v5`）、查看 CPU/GPU 温度与双风扇转速、开关 80% 电池养护充电 / 快充 / USB 常供电 / Fn 锁 / 4 档键盘背光、启用 CoreAudio Tap 杜比扬声器调校，并内置 G6 ADR 专属驱动状态诊断、RTX 5060 视频绿屏一键修复、支持在线/本地 SHA-256 严格校验与三码自动保留的 OpenCore EFI 自动更新器、全部历史版本更新日志窗口以及一键 `-v` 啰嗦模式启动开关。
 
 ---
 
@@ -224,7 +224,7 @@
 3. **拔掉 U 盘直接双系统启动**：
    - 将本 EFI 的 `EFI/OC` 目录复制到内置硬盘 ESP 分区的 `\EFI\OC`（**不要覆盖 `\EFI\Microsoft`**），通过 `bcdedit` 或主板 BIOS 新增指向 `\EFI\OC\OpenCore.efi` 的 UEFI 启动项并置顶即可。
 4. **可选：关闭或切换开机跑码 `-v`（纯净苹果 Logo 启动）**：
-   - **推荐方式**：直接在 **ThinkBook Toolbox → 驱动（或 设置 → 通用）** 中一键开关 **「以 `-v` 啰嗦模式启动」**（自动备份并安全校验 `config.plist`，重启生效）。
+   - **推荐方式**：直接在 **ThinkBook 16p G6 Toolbox → 驱动（或 设置 → 通用）** 中一键开关 **「以 `-v` 啰嗦模式启动」**（自动备份并安全校验 `config.plist`，重启生效）。
    - **手动方式**：从 `NVRAM > Add > 7C436110-AB2A-4BBB-A880-FE41995C9F82 > boot-args` 中去掉 `-v` 并将 `Misc > Debug > Target` 设为 `3`。以后排障在 OpenCore 选 macOS 时按住 `Win + V`（`Cmd + V`）也可临时单次跑码。
 5. **可选：重新开启 UEFI 安全启动（已实测通过）**：
    - 在 `config.plist` 中开启 `UEFI > Quirks > DisableSecurityPolicy = True`（`Misc > Security > SecureBootModel` 仍保持 `Disabled` 以兼容 NullMoth 驱动）；

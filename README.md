@@ -143,9 +143,9 @@ If you are building a Hackintosh on a similar AMD Ryzen 9 8945HX (Dragon Range) 
 8. **Enable Native Battery Low Power Mode & Real CPU Name in About This Mac**:
    - Switched `PlatformInfo > Generic > SystemProductName` to **`MacBookPro16,1`** (native 16-inch MacBook Pro SMBIOS supported by macOS 26 Tahoe), unlocking the native **Low Power Mode** dropdown in **System Settings → Battery**;
    - Updated `boot-args` from `revpatch=sbvmm` to **`revpatch=sbvmm,cpuname`** so `RestrictEvents.kext` no longer overrides NVRAM's `cpuname` patch and displays the real **`AMD Ryzen 9 8945HX`** in **About This Mac**.
-9. **Integrated macOS Lenovo Vantage Replacement (`ThinkBook Toolbox` for G6 ADR)**:
+9. **Integrated macOS Lenovo Vantage Replacement (`ThinkBook 16p G6 Toolbox`)**:
    - Bundled **`ThinkBookVPC.kext`** (with our read-only AMD `EC0` ACPI sensor fallback for `CPUT`/`GPUT`/`FANS`/`FA2S`) and **`SSDT-KBC0-MicMute.aml`** (for `\_SB.PCI0.LPC0.KBC0` F4 mic-mute remapping);
-   - Pair with our standalone [**ThinkBook Toolbox `v3.1.0`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.0) app (forked from [`pandariayu/thinkbook-toolbox`](https://github.com/pandariayu/thinkbook-toolbox), upstream [PR #1](https://github.com/pandariayu/thinkbook-toolbox/pull/1); see [Complete User Guide](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.en.md)) for `DYTC v5` power modes, live CPU/GPU temps & dual fan RPM, 80% battery conservation, rapid charge, always-on USB, Fn lock, 4-level keyboard backlight, CoreAudio Tap Dolby speaker tuning, tailored G6 ADR Drivers diagnostics, safe SHA-256 verified OpenCore EFI auto-updates/rollbacks (preserving SMBIOS), and a one-click `-v` verbose boot toggle.
+   - Pair with our standalone [**ThinkBook 16p G6 Toolbox `v3.1.2`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2) app (forked from [`pandariayu/thinkbook-toolbox`](https://github.com/pandariayu/thinkbook-toolbox), upstream [PR #1](https://github.com/pandariayu/thinkbook-toolbox/pull/1); see [Complete User Guide](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.en.md)) for `DYTC v5` power modes, live CPU/GPU temps & dual fan RPM, 80% battery conservation, rapid charge, always-on USB, Fn lock, 4-level keyboard backlight, CoreAudio Tap Dolby speaker tuning, tailored G6 ADR Drivers diagnostics, one-click RTX 5060 video green-screen fix, safe SHA-256 verified OpenCore EFI auto-updates/rollbacks (preserving SMBIOS), and a one-click `-v` verbose boot toggle.
 
 ---
 
@@ -224,7 +224,7 @@ Before the RTX 5060 driver is installed, macOS 26 cannot render the initial Setu
 3. **Boot Directly from Internal SSD (No USB Needed)**:
    - Copy `EFI/OC` into your internal NVMe ESP at `\EFI\OC` (**do NOT overwrite `\EFI\Microsoft`**), then register `\EFI\OC\OpenCore.efi` as the first UEFI boot entry via `bcdedit` or BIOS.
 4. **Optional — Clean Apple Logo Boot (Toggle Verbose `-v`)**:
-   - **Recommended**: Toggle **Verbose boot (`-v`)** with one click inside **ThinkBook Toolbox → Drivers** (or **Settings → General**) — automatically backs up and validates `config.plist`, taking effect on next reboot.
+   - **Recommended**: Toggle **Verbose boot (`-v`)** with one click inside **ThinkBook 16p G6 Toolbox → Drivers** (or **Settings → General**) — automatically backs up and validates `config.plist`, taking effect on next reboot.
    - **Manual**: Remove `-v` from `NVRAM > Add > 7C436110-AB2A-4BBB-A880-FE41995C9F82 > boot-args` and set `Misc > Debug > Target = 3`. You can still hold `Win + V` (`Cmd + V`) after selecting macOS in OpenCore for one-time verbose logging.
 5. **Optional — Re-Enable UEFI Secure Boot (Verified Working)**:
    - Set `UEFI > Quirks > DisableSecurityPolicy = True` in `config.plist` (keeps `Misc > Security > SecureBootModel = Disabled` for NullMoth's unsigned kexts, while allowing Apple's `boot.efi` to pass firmware verification);

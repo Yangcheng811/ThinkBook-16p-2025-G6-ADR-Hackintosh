@@ -25,7 +25,7 @@
   - 修复 `SCAN_SSID_LIST` 误过滤周边可见 Wi-Fi 列表的问题，并新增过期/失效 BSSID 自动降权与 Auth/Assoc 超时即时淘汰（切换热点频段不再卡死在旧信道）；
   - 修复 `IONetworkController::_cmdGate` 与 `coreLoop` 间的 ABBA 死锁（防止 `configd` 挂起）；
   - **使用说明**：由于 `WTLWireless` 目前仅实现 WPA2-PSK（暂未支持 WPA3-SAE），连接 iPhone 个人热点时请在 iPhone 的「设置 → 个人热点」中保持**开启「最大兼容性」**。
-- 配套附带 **`ThinkBook Toolbox v3.1.1`**。
+- 配套附带 **`ThinkBook 16p G6 Toolbox v3.1.2`**（已同步替换 Release 附件 DMG，新增 RTX 5060 在线视频绿屏一键修复开关）。
 
 **English Changelog**:
 - Updated **`BTLEAdvFixup.kext` v0.9.13 (MT7925 BLE scan-freeze fix & safe `-btleadvirklist`)**: implemented spec-compliant LE scan pause/resume around IRK resolving-list commands and 2-stage LE Data Length injection for MediaTek MT7925, eliminating `STATUS 712` BLE scan freezes; **`-btleadvirklist` is now safely enabled by default in `config.plist`** for persistent Instant Hotspot and Continuity discovery.
@@ -35,7 +35,7 @@
   - Fixed general Wi-Fi scans being filtered by `SCAN_SSID_LIST`, added stale-BSS score penalty, and immediate dead-BSSID eviction on Auth/Assoc timeout (smooth band switching);
   - Fixed ABBA workloop deadlock between `IONetworkController::_cmdGate` and `coreLoop`;
   - **Note**: `WTLWireless` currently supports WPA2-PSK (WPA3-SAE is not yet implemented); keep **Maximize Compatibility ON** in iPhone Personal Hotspot settings.
-- Bundled with **`ThinkBook Toolbox v3.1.1`**.
+- Bundled with **`ThinkBook 16p G6 Toolbox v3.1.2`** (updated Release DMG asset; adds one-click RTX 5060 video green-screen fix toggle).
 
 ### `v1.2.3`
 <!-- tb-efi: tag=v1.2.3 channel=discrete prerelease=false deprecated=false published=2026-12-21T08:48:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.3/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.3-EFI.zip efi_sha256=81ce57d26755a5a855db774531d62a38fd4ab17f8998d806ddce68c6c99905fe -->
@@ -46,12 +46,12 @@
 **中文更新日志**：
 - 升级 **`ThinkBookVPC.kext` v1.5.0**：同步上游只读 ACPI 传感器（`ECSource = "acpi"`，仅读取 `CPUT`/`GPUT`/`FANS`/`FA2S`）并新增 `VPCMailbox` 只读事件位图支持，配合 **`ThinkBook Toolbox v3.1.1`** 在 G6 ADR 上**开箱即用 `Fn + Q` 循环切换性能模式**。
 - 更新 **`BTLEAdvFixup.kext` v0.9.13（`interruptPipes[16]` 修复版）**：支持同时追踪多条 USB 中断管道，防止次级 USB 客户端覆盖 `bluetoothd` 中断管道，提升接力、通用剪贴板与隔空投送稳定性。
-- 配套附带 **`ThinkBook Toolbox v3.1.1`**（新增 `Fn + Q`、出厂 X-Rite 色彩校准、10 分钟温控曲线、性能模式随充电器切换与 macOS 26 控制中心/快捷指令）。
+- 配套附带 **`ThinkBook 16p G6 Toolbox v3.1.2`**（支持 `Fn + Q`、出厂 X-Rite 色彩校准、10 分钟温控曲线、性能模式随充电器切换、macOS 26 控制中心/快捷指令及 RTX 5060 视频绿屏一键修复）。
 
 **English Changelog**:
 - Updated **`ThinkBookVPC.kext` v1.5.0**: strict read-only ACPI EC sensor fallback (`ECSource = "acpi"`, `CPUT`/`GPUT`/`FANS`/`FA2S` only) plus `VPCMailbox` event bit reading — enabling **out-of-the-box `Fn + Q` power mode cycling** on G6 ADR with **`ThinkBook Toolbox v3.1.1`**.
 - Updated **`BTLEAdvFixup.kext` v0.9.13 (`interruptPipes[16]` fix)**: tracks multiple target USB interrupt pipes simultaneously so secondary USB clients cannot clobber `bluetoothd`, improving Handoff, Universal Clipboard, and AirDrop reliability.
-- Bundled with **`ThinkBook Toolbox v3.1.1`** (out-of-the-box `Fn + Q`, factory X-Rite color calibration, 10-minute sensor charts, charger-aware power mode, and macOS 26 Control Center / Shortcuts).
+- Bundled with **`ThinkBook 16p G6 Toolbox v3.1.2`** (out-of-the-box `Fn + Q`, factory X-Rite color calibration, 10-minute sensor charts, charger-aware power mode, macOS 26 Control Center / Shortcuts, and one-click RTX 5060 video green-screen fix).
 
 ### `v1.2.2`
 <!-- tb-efi: tag=v1.2.2 channel=discrete prerelease=false deprecated=false published=2026-12-17T21:50:28+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.2.zip efi_sha256=917a684cc725eb6e8df26208b1a3e718904db828d7186a3b568fa5b72798869e -->
@@ -188,13 +188,13 @@
 - 同步主分支 `v1.2.4-beta` 全部 MT7925 无线与蓝牙修复：
   - **`BTLEAdvFixup.kext` v0.9.13**：修复 MT7925 开启 `-btleadvirklist` 后的 `STATUS 712` BLE 扫描卡死并在 `config.plist` 默认启用 `-btleadvirklist`，持续稳定发现 iPhone 个人热点与接力设备；
   - **`WTLWireless.kext` v0.15.5**：新增 iPhone 即时热点定向扫描与单信道快扫、`CN` 地区 5 GHz UNII-3 主动扫描、周边网络列表过滤修复、失效 BSSID 自动淘汰及内核 ABBA 死锁修复（iPhone 个人热点需开启「最大兼容性」）。
-- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）与 NullMoth v3.4.1（RTX 5060）双显卡共存，配套附带 **`ThinkBook Toolbox v3.1.1`**。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）与 NullMoth v3.4.1（RTX 5060）双显卡共存，配套附带 **`ThinkBook 16p G6 Toolbox v3.1.2`**。
 
 **English Changelog**:
 - Synced all MT7925 Wi-Fi & Bluetooth fixes from `v1.2.4-beta`:
   - **`BTLEAdvFixup.kext` v0.9.13**: fixes MT7925 `STATUS 712` BLE scan freezes with spec-compliant IRK scan pause/resume and enables `-btleadvirklist` by default in `config.plist`;
   - **`WTLWireless.kext` v0.15.5**: adds Instant Hotspot directed SSID & single-channel scanning, `CN` 5 GHz UNII-3 active scan, general scan filter fix, stale/dead BSSID eviction, and workloop ABBA deadlock fix (keep iPhone Personal Hotspot **Maximize Compatibility ON**).
-- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence; bundled with **`ThinkBook Toolbox v3.1.1`**.
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence; bundled with **`ThinkBook 16p G6 Toolbox v3.1.2`**.
 
 ### `v1.0.3-igpu`
 <!-- tb-efi: tag=v1.0.3-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-21T08:48:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.3-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.3-igpu-EFI.zip efi_sha256=c30ea0ce6929c596e22c58eb28ebed5bf98d15841595c76c69ea60fd7b4b65c4 -->
@@ -205,12 +205,12 @@
 **中文更新日志**：
 - 同步主分支升级 **`ThinkBookVPC.kext` v1.5.0**（只读 ACPI 传感器 + `VPCMailbox`，配合 **`ThinkBook Toolbox v3.1.1`** 开箱启用 **`Fn + Q`** 性能模式切换）。
 - 同步 **`BTLEAdvFixup.kext` v0.9.13（`interruptPipes[16]` 修复版）**，提升接力、通用剪贴板与隔空投送稳定性。
-- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）与 NullMoth v3.4.1（RTX 5060）双显卡共存，配套附带 **`ThinkBook Toolbox v3.1.1`**。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）与 NullMoth v3.4.1（RTX 5060）双显卡共存，配套附带 **`ThinkBook 16p G6 Toolbox v3.1.2`**。
 
 **English Changelog**:
 - Synced **`ThinkBookVPC.kext` v1.5.0** (`ECSource = "acpi"` + `VPCMailbox`, enabling out-of-the-box **`Fn + Q`** power mode cycling with **`ThinkBook Toolbox v3.1.1`**).
 - Synced **`BTLEAdvFixup.kext` v0.9.13 (`interruptPipes[16]` fix)** for improved Handoff, Universal Clipboard, and AirDrop stability.
-- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence; bundled with **`ThinkBook Toolbox v3.1.1`**.
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence; bundled with **`ThinkBook 16p G6 Toolbox v3.1.2`**.
 
 ### `v1.0.2-igpu`
 <!-- tb-efi: tag=v1.0.2-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-17T21:50:28+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.2-igpu.zip efi_sha256=fa1a578cb39b59758ea57035291627dbe9a8ee44c8c3b950659ce28be3024b19 -->
