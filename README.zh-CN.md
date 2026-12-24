@@ -15,11 +15,11 @@
 > 2. **AMD 平台严禁关闭 `Booter > Quirks > DisableVariableWrite = True`**（当开启 `DevirtualiseMmio` 或 `SetupVirtualMap` 时，macOS 直接写固件 NVRAM 可能导致部分 AMD 主板无法 POST）。
 
 > [!IMPORTANT]
-> **强烈推荐安装本机专属配套工具：[`ThinkBook 16p G6 Toolbox v3.1.2`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2)**（[查看完整图文使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)）
+> **强烈推荐安装本机专属配套工具：[`ThinkBook 16p G6 Toolbox v3.1.3`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.3)**（[查看完整图文使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)）
 >
-> 本 EFI 已内置所需的 `ThinkBookVPC.kext` 与 `SSDT-KBC0-MicMute.aml`，**进入 macOS 后直接下载 `ThinkBookToolbox-3.1.2.dmg` 拖入“应用程序”即可使用**：
+> 本 EFI 已内置所需的 `ThinkBookVPC.kext` 与 `SSDT-KBC0-MicMute.aml`，**进入 macOS 后直接下载 `ThinkBookToolbox-3.1.3.dmg` 拖入“应用程序”即可使用**：
 > - **性能与散热控制**：切换电池节能 / 智能散热 / 极致性能（`DYTC v5`，搭配 `ThinkBookVPC 1.5.0` 开箱支持 `Fn + Q`）、实时查看 CPU/GPU 温度、双风扇转速与 10 分钟历史曲线、一键导入联想**出厂 X-Rite 色彩校准**、80% 电池养护充电、快充、USB 常供电、Fn 锁定、4 档键盘背光及杜比扬声器调校；
-> - **G6 ADR 专属「驱动」与 EFI 自动更新中心**：实时诊断全部硬件驱动状态，内置 **RTX 5060 在线视频绿屏一键修复开关**（自动安全管理 NullMoth `nvrm610.conf`）、**在线一键更新 / 回退全部历史版本 EFI**（含独显/核显分支切换、严格 SHA-256 校验、自动全量备份与 **SMBIOS 三码自动保留**），以及 **一键切换 `-v` 啰嗦模式启动**。
+> - **G6 ADR 专属「驱动」与 EFI 自动更新中心**：实时诊断全部硬件驱动状态，内置 **RTX 5060 在线视频绿屏一键修复开关**（自动安全管理 NullMoth `nvrm610.conf`）、**App / OpenCore EFI 双通道「接收 Beta 版本更新」开关**、**在线一键更新 / 回退全部历史版本 EFI**（含独显/核显分支切换、严格 SHA-256 校验、自动全量备份与 **SMBIOS 三码自动保留**），以及 **一键切换 `-v` 啰嗦模式启动**。
 
 ---
 
@@ -34,7 +34,7 @@
 | 对比维度 | **`main`** *（默认 · 独显直连主力版）* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *（核显双卡正式版）* |
 |---|---|---|
 | **最新正式版** | [`v1.2.3`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.3) | [`v1.0.3-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.3-igpu) |
-| **最新测试版（Beta）** | [`v1.2.4-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.4-beta) *（iPhone 即时热点 & MT7925 BLE 扫描修复）* | [`v1.0.4-igpu-beta`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu-beta) *（同步最新无线与蓝牙修复）* |
+| **最新测试版（Beta）** | [`v1.2.4-beta2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.4-beta2) *（原生 WPA3-SAE + PMF，5 GHz 热点免开「最大兼容性」）* | [`v1.0.4-igpu-beta2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu-beta2) *（同步原生 WPA3-SAE 与 5 GHz 热点支持）* |
 | **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
 | **桌面与系统动画** | **RTX 5060（8 GB 显存）全程原生接管 `WindowServer` 与全部动画** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
 | **多窗口与高刷体验** | **极佳**（240 Hz + 多开几十个窗口 + 动态壁纸全程丝滑） | 轻中度办公流畅；**16 GB 内存 + 1 GB UMA 下多开重度窗口或动态壁纸时 2-CU 动画会掉帧**（建议 120 Hz + 静态壁纸） |
@@ -92,7 +92,7 @@
 | **触控板** | I2C HID Touchpad (`SYNA2BA6`) | 正常 | `VoodooI2C` + `VoodooI2CHID` + `-vi2c-force-polling`（已剔除 `VoodooGPIOAMD` 防卡死） |
 | **键盘 & 快捷键** | PS/2 键盘 (`KBC8042`) + `F5`/`F6` 亮度键 + 4 档背光 / `F4` 静音键 | 正常 | `VoodooPS2Controller` v2.3.8（`ps2kbdonly=1 ps2rst=0`）+ `BrightnessKeys` v1.0.4 + `ThinkBookVPC` v1.3.0 + `SSDT-KBC0-MicMute.aml` |
 | **NVMe 固态** | UMIS 1 TB NVMe (`1CC4:6C14`) | 正常 | `NVMeFix.kext` v1.1.4 |
-| **电池与联想控制中心** | ACPI Battery + `VPC0` / `WMIU` / `EC0` | 正常 | `VirtualSMC` + `SMCBatteryManager` + **`ThinkBookVPC.kext`**（配合 [**ThinkBook 16p G6 Toolbox `v3.1.2`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2) · [完整使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)，支持性能模式、CPU/GPU 温度与双风扇转速、80% 养护充电、杜比扬声器调校、G6 ADR 专属驱动状态页、RTX 5060 视频绿屏一键修复、SHA-256 安全自动更新 EFI 及 `-v` 啰嗦模式开关） |
+| **电池与联想控制中心** | ACPI Battery + `VPC0` / `WMIU` / `EC0` | 正常 | `VirtualSMC` + `SMCBatteryManager` + **`ThinkBookVPC.kext`**（配合 [**ThinkBook 16p G6 Toolbox `v3.1.3`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.3) · [完整使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)，支持性能模式、CPU/GPU 温度与双风扇转速、80% 养护充电、杜比扬声器调校、G6 ADR 专属驱动状态页、RTX 5060 视频绿屏一键修复、Beta 更新通道、SHA-256 安全自动更新 EFI 及 `-v` 啰嗦模式开关） |
 | **引导与安全启动** | OpenCore 1.0.9 + UEFI Secure Boot | 正常 | 图形化界面 `OpenCanopy`（`Acidanthera\GoldenGate`），**已实测支持开启 UEFI 安全启动**（自签名 `.efi` + 保留联想原厂密钥） |
 
 ### 已知限制
@@ -104,7 +104,7 @@
   killall VTDecoderXPCService 2>/dev/null || true
   ```
   执行后按 `Cmd+Q` 完全重启浏览器即可生效；也可直接在 **[`ThinkBook 16p G6 Toolbox v3.1.2+`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2) → 驱动** 页面一键检测并切换。*（提示：后续升级 NullMoth 驱动时安装脚本可能会覆盖 `/Library/GPUBundles/nvmtl/nvrm610.conf`，升级后请重新确认这两行是否保留。）*
-- **隔空投送（AirDrop）/ 即时热点 / 随航（Sidecar）**：**已完整集成 MT7925 + macOS 26.7.4 (`25G429`) 原生双向隔空投送（Mac ↔ iPhone）**（80 MHz VHT + 64 帧 A-MPDU Block Ack）与 **iPhone 即时热点**（`v1.2.4-beta` / `v1.0.4-igpu-beta` 已修复 MT7925 `-btleadvirklist` BLE 扫描卡死及隐藏热点定向扫描；因 `WTLWireless` 目前仅支持 WPA2-PSK，使用 iPhone 个人热点时请在 iPhone 端保持**开启「最大兼容性」**）。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist`。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
+- **隔空投送（AirDrop）/ 即时热点 / 随航（Sidecar）**：**已完整集成 MT7925 + macOS 26.7.4 (`25G429`) 原生双向隔空投送（Mac ↔ iPhone）**（80 MHz VHT + 64 帧 A-MPDU Block Ack）与 **iPhone 即时热点**（`v1.2.4-beta2` / `v1.0.4-igpu-beta2` 已实现原生 **WPA3-SAE + PMF 802.11w**，**5 GHz 热点关闭「最大兼容性」也能直连**，同时修复 MT7925 `-btleadvirklist` BLE 扫描卡死）。升级 macOS 系统前建议先从 `boot-args` 临时移除 `-btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist`。随航暂未支持，超大文件互传仍可配合开源的 **LocalSend**。
 - **睡眠唤醒**：本机 BIOS 仅支持 Windows 现代待机（**S0ix**），不支持 macOS 所需的传统 **ACPI S3** 系统级睡眠。经 `pmset sleepnow` 与 `pmset -g log` 实测核查，macOS 无法进入真正的系统级睡眠（日志无 `Entering Sleep` 记录，仅触发息屏 / `DarkWake to FullWake from Invalid`，风扇保持转动），同时上游 `WTLWireless` 目前也尚未实现 S3 唤醒恢复。仅息屏 / DarkWake 唤醒后 Wi-Fi 与蓝牙均保持正常可用；建议在 macOS 系统设置中关闭自动休眠，日常仅使用“关闭显示器（息屏）”。
 
 ---
@@ -145,7 +145,7 @@
    - 将 `boot-args` 中的 `revpatch=sbvmm` 更新为 **`revpatch=sbvmm,cpuname`**，避免覆盖 NVRAM 中的 `cpuname` 补丁，使 `RestrictEvents.kext` 在 **关于本机** 中正确显示 **`AMD Ryzen 9 8945HX`**。
 9. **集成 macOS 版联想控制中心（ThinkBook 16p G6 Toolbox 适配）**：
    - 内置适配 AMD `EC0` 只读 ACPI 传感器回退（`CPUT`/`GPUT`/`FANS`/`FA2S`）的 **`ThinkBookVPC.kext`** 及适配 `\_SB.PCI0.LPC0.KBC0` 路径的 **`SSDT-KBC0-MicMute.aml`**；
-   - 配合独立发布的 [**ThinkBook 16p G6 Toolbox `v3.1.2`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2)（基于 [`pandariayu/thinkbook-toolbox`](https://github.com/pandariayu/thinkbook-toolbox)，已向上游提交 [PR #1](https://github.com/pandariayu/thinkbook-toolbox/pull/1)；详见[完整使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)），可直接在菜单栏切换电池节能 / 智能散热 / 极致性能（`DYTC v5`）、查看 CPU/GPU 温度与双风扇转速、开关 80% 电池养护充电 / 快充 / USB 常供电 / Fn 锁 / 4 档键盘背光、启用 CoreAudio Tap 杜比扬声器调校，并内置 G6 ADR 专属驱动状态诊断、RTX 5060 视频绿屏一键修复、支持在线/本地 SHA-256 严格校验与三码自动保留的 OpenCore EFI 自动更新器、全部历史版本更新日志窗口以及一键 `-v` 啰嗦模式启动开关。
+   - 配合独立发布的 [**ThinkBook 16p G6 Toolbox `v3.1.3`**](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.3)（基于 [`pandariayu/thinkbook-toolbox`](https://github.com/pandariayu/thinkbook-toolbox)，已向上游提交 [PR #1](https://github.com/pandariayu/thinkbook-toolbox/pull/1)；详见[完整使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)），可直接在菜单栏切换电池节能 / 智能散热 / 极致性能（`DYTC v5`）、查看 CPU/GPU 温度与双风扇转速、开关 80% 电池养护充电 / 快充 / USB 常供电 / Fn 锁 / 4 档键盘背光、启用 CoreAudio Tap 杜比扬声器调校，并内置 G6 ADR 专属驱动状态诊断、RTX 5060 视频绿屏一键修复、App/EFI Beta 更新通道、支持在线/本地 SHA-256 严格校验与三码自动保留的 OpenCore EFI 自动更新器、全部历史版本更新日志窗口以及一键 `-v` 啰嗦模式启动开关。
 
 ---
 
@@ -216,8 +216,8 @@
 ---
 
 ### 六、装后优化（强烈推荐）
-1. **安装本机配套控制中心 [`ThinkBook 16p G6 Toolbox v3.1.2`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2)（强烈推荐）**：
-   - 本 EFI 已内置所需的 `ThinkBookVPC.kext` 与 `SSDT-KBC0-MicMute.aml`，**无需额外配置 EFI**，直接下载本仓库 Release 附带或独立发布的 **`ThinkBookToolbox-3.1.2.dmg`**，将 `ThinkBookToolbox.app` 拖入「应用程序」即可使用（首次打开若被拦截，右键 → 打开，或终端执行 `xattr -dr com.apple.quarantine "/Applications/ThinkBookToolbox.app"`）。
+1. **安装本机配套控制中心 [`ThinkBook 16p G6 Toolbox v3.1.3`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.3)（强烈推荐）**：
+   - 本 EFI 已内置所需的 `ThinkBookVPC.kext` 与 `SSDT-KBC0-MicMute.aml`，**无需额外配置 EFI**，直接下载本仓库 Release 附带或独立发布的 **`ThinkBookToolbox-3.1.3.dmg`**，将 `ThinkBookToolbox.app` 拖入「应用程序」即可使用（首次打开若被拦截，右键 → 打开，或终端执行 `xattr -dr com.apple.quarantine "/Applications/ThinkBookToolbox.app"`）。
    - 支持性能模式切换、CPU/GPU 温度与双风扇转速监控、80% 电池养护模式、杜比扬声器调校、全套驱动健康诊断、RTX 5060 视频绿屏一键修复，以及**带 SHA-256 校验与三码自动保留的一键 OpenCore EFI 自动更新**（详见[完整图文使用教程](https://github.com/Yangcheng811/thinkbook-toolbox/blob/thinkbook-16p-2025-g6-adr/README.md)）。
 2. **解决 Windows / macOS 双系统时间差 8 小时**：
    - 在 Windows 下右键**以管理员身份运行**本仓库的 `Scripts/Fix-Windows-UTC-Time.bat`（写入 `RealTimeIsUniversal = 1` 并立即联网同步）。
