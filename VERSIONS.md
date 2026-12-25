@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.6` / `v1.0.6-igpu`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.6.1` / `v1.0.6.1-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook 16p G6 Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook 16p G6 Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -11,10 +11,30 @@
 
 ## 独显直连分支（`main` — RTX 5060 Discrete Direct）
 
+### `v1.2.6.1`
+<!-- tb-efi: tag=v1.2.6.1 channel=discrete prerelease=false deprecated=false published=2026-12-26T02:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.6.1/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.6.1-EFI.zip efi_sha256=c0562b974aa9312ff280a488446ea124d65d2fcac165dda772e7929cfbeb718b -->
+- **更新时间 / Published**: `2026-12-26 02:18 +08:00` · **最新正式版 / Latest**
+- **下载 / Download**: [GitHub Release (`v1.2.6.1`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.6.1) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.6.1)
+- **EFI Tree SHA-256**: `c0562b974aa9312ff280a488446ea124d65d2fcac165dda772e7929cfbeb718b`
+
+**中文更新日志**：
+- **升级 `WTLWireless.kext`（`tahoe-awdl-airdrop@08a7f78`）— 新增纯 RAM 独立蓝牙 MAC 偏移（`-mtkbtaltmac`），与 `MtkBtReset.efi` 联动彻底根治双系统 AirPods / 蓝牙密钥互踢**：
+  - **问题根治**：登录 iCloud 的 AirPods 每次跨 macOS 重启连接时，Apple `cloudpaird` MagicPairing 会主动轮换经典蓝牙 `LinkKey`，导致双系统共用同一蓝牙 MAC 时 Windows 端必掉配对。现 `WTLWirelessBt` 在 `WMT FUNC_CTRL 1` 之后通过 MediaTek 标准纯内存命令 **Vendor HCI `0xFC1A`** 将 macOS 蓝牙 MAC 尾字节 `+1`（如 `...:50` → `...:51`，穿透 `bluetoothd` 的 `HCI_Reset`、**绝不写 eFuse/OTP**）；
+  - **完美双系统闭环**：配合 `v1.2.6` 新增的 `MtkBtReset.efi`，重启进 Windows 时硬件自动复位恢复原厂 MAC `...:50`，进 macOS 时自动使用 `...:51`——AirPods 4 及所有蓝牙键鼠把 Windows 与 macOS 视为两台独立主机，**连续双向热重启双方均免重配秒连出声，永久互不干扰**；
+  - **配置说明**：`config.plist` 默认启用 `-mtkbtaltmac`（另支持 `mtkbtaltmac=<1..255>` 指定偏移；无需双系统隔离时移除该参数或设 `mtkbtaltmac=0` 即可一键还原原厂 MAC）；首次升级后，macOS 下原有非 iCloud 蓝牙外设重配一次即可（AirPods 会通过 iCloud 自动直连）。
+- 完整保留 `v1.2.6` 全部特性（`MtkBtReset.efi` 双向热重启蓝牙根治、AWDL 组播加固、26.7.5+ Darwin 25 泛化 ABI、原生 WPA3-SAE 5 GHz 热点、冷启动 AWDL/BLE 修复），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.5`**。
+
+**English Changelog**:
+- **Updated `WTLWireless.kext` (`tahoe-awdl-airdrop@08a7f78`) — Pure-RAM Bluetooth `BD_ADDR` Offset (`-mtkbtaltmac`), Eliminating Dual-Boot AirPods & Bluetooth Pairing Collisions Alongside `MtkBtReset.efi`**:
+  - **Root Cause Solved**: Across macOS reboots, Apple's `cloudpaird` MagicPairing rotates Classic Bluetooth `LinkKey`s for iCloud AirPods, breaking Windows pairing whenever both OSes share the same Bluetooth MAC. `WTLWirelessBt` now uses MediaTek's RAM-only **Vendor HCI `0xFC1A`** after `WMT FUNC_CTRL 1` to offset the macOS Bluetooth MAC LSB by `+1` (e.g., `...:50` → `...:51`, persisting through `bluetoothd`'s `HCI_Reset` with **zero eFuse/OTP writes**);
+  - **Seamless Dual-Boot Loop**: Paired with `MtkBtReset.efi`, rebooting into Windows cleanly restores the factory hardware MAC (`...:50`), while macOS uses `...:51`—AirPods 4 and Bluetooth peripherals treat Windows and macOS as two independent hosts with **zero re-pairing across continuous bidirectional warm reboots**;
+  - **Notes**: Enabled by default via `-mtkbtaltmac` in `boot-args` (also supports `mtkbtaltmac=<1..255>`; remove or set `mtkbtaltmac=0` to revert to stock MAC). On first upgrade, re-pair existing non-iCloud macOS Bluetooth peripherals once (iCloud AirPods connect automatically).
+- Includes all `v1.2.6` features (`MtkBtReset.efi` warm-reboot BT fix, AWDL multicast hardening, 26.7.5+ Darwin 25 ABI, native WPA3-SAE 5 GHz hotspot) and bundles **`ThinkBook 16p G6 Toolbox v3.1.5`**.
+
 ### `v1.2.6`
-<!-- tb-efi: tag=v1.2.6 channel=discrete prerelease=false deprecated=false published=2026-12-26T01:45:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.6/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.6-EFI.zip efi_sha256=34d8e5ee5f75214bba14a88f371b0792342ea66db49bd77ddc89670431bd21f0 -->
-- **更新时间 / Published**: `2026-12-26 01:45 +08:00` · **最新正式版 / Latest**
-- **下载 / Download**: [GitHub Release (`v1.2.6`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.6) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.6)
+<!-- tb-efi: tag=v1.2.6 channel=discrete prerelease=false deprecated=false published=2026-12-26T01:45:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.6.zip efi_sha256=34d8e5ee5f75214bba14a88f371b0792342ea66db49bd77ddc89670431bd21f0 -->
+- **更新时间 / Published**: `2026-12-26 01:45 +08:00`
+- **下载 / Download**: [v1.2.6.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.6.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.6)
 - **EFI Tree SHA-256**: `34d8e5ee5f75214bba14a88f371b0792342ea66db49bd77ddc89670431bd21f0`
 
 **中文更新日志**：
@@ -288,10 +308,24 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.0.6.1-igpu`
+<!-- tb-efi: tag=v1.0.6.1-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T02:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.6.1-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.6.1-igpu-EFI.zip efi_sha256=b74dd4b4785e7fc23d32ed0942fdeb45bc00e8fdf30c819f1d3318c9f42941dc -->
+- **更新时间 / Published**: `2026-12-26 02:18 +08:00` · **最新核显双卡正式版 / Latest iGPU**
+- **下载 / Download**: [GitHub Release (`v1.0.6.1-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.6.1-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.6.1-igpu)
+- **EFI Tree SHA-256**: `b74dd4b4785e7fc23d32ed0942fdeb45bc00e8fdf30c819f1d3318c9f42941dc`
+
+**中文更新日志**：
+- **同步主分支 `v1.2.6.1` 升级 `WTLWireless.kext`（`tahoe-awdl-airdrop@08a7f78`）并默认启用 `-mtkbtaltmac`**：通过 MediaTek 纯内存 Vendor HCI `0xFC1A` 将 macOS 蓝牙 MAC 尾字节 `+1`（不写 eFuse），配合 `MtkBtReset.efi` 在重启进 Windows 时自动恢复原厂 MAC，**彻底实现 Windows ↔ macOS 双系统蓝牙 MAC 隔离，根治 AirPods iCloud MagicPairing 跨重启密钥互踢与普通蓝牙外设双系统免重配**（无需隔离可随时移除 `-mtkbtaltmac` 或设 `mtkbtaltmac=0`；首次升级后非 iCloud macOS 蓝牙外设重配一次即可）。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）+ NullMoth v3.4.1（RTX 5060）双显卡共存、`MtkBtReset.efi` 双向热重启蓝牙根治、`v1.2.5.1` AWDL 组播加固、面向 26.7.5+ 的 Darwin 25 泛化 ABI、原生 WPA3-SAE 5 GHz 热点、`ThinkBookVPC` v1.5.0（`Fn + Q`）与 **`ThinkBook 16p G6 Toolbox v3.1.5`**。
+
+**English Changelog**:
+- **Synced `WTLWireless.kext` (`tahoe-awdl-airdrop@08a7f78`) & `-mtkbtaltmac` from `v1.2.6.1`**: uses MediaTek's RAM-only Vendor HCI `0xFC1A` (zero eFuse writes) to offset the macOS Bluetooth MAC LSB by `+1`, pairing with `MtkBtReset.efi` (which restores factory MAC on Windows reboot) for **permanent dual-boot Bluetooth MAC isolation—eliminating AirPods iCloud MagicPairing collisions and dual-boot peripheral re-pairing** (opt out anytime by removing `-mtkbtaltmac` or setting `mtkbtaltmac=0`; re-pair existing non-iCloud macOS peripherals once).
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M 240 Hz / ProMotion) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence, `MtkBtReset.efi`, AWDL multicast hardening, future-proof Darwin 25 Wi-Fi ABI for 26.7.5+, native WPA3-SAE 5 GHz hotspot, `ThinkBookVPC` v1.5.0 (`Fn + Q`), and bundled **`ThinkBook 16p G6 Toolbox v3.1.5`**.
+
 ### `v1.0.6-igpu`
-<!-- tb-efi: tag=v1.0.6-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T01:45:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.6-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.6-igpu-EFI.zip efi_sha256=26ac029cd1f34147611662d2dd043ac353c6f1879c4ca494778f519aa74664c6 -->
-- **更新时间 / Published**: `2026-12-26 01:45 +08:00` · **最新核显双卡正式版 / Latest iGPU**
-- **下载 / Download**: [GitHub Release (`v1.0.6-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.6-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.6-igpu)
+<!-- tb-efi: tag=v1.0.6-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T01:45:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.6-igpu.zip efi_sha256=26ac029cd1f34147611662d2dd043ac353c6f1879c4ca494778f519aa74664c6 -->
+- **更新时间 / Published**: `2026-12-26 01:45 +08:00`
+- **下载 / Download**: [v1.0.6-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.6-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.6-igpu)
 - **EFI Tree SHA-256**: `26ac029cd1f34147611662d2dd043ac353c6f1879c4ca494778f519aa74664c6`
 
 **中文更新日志**：

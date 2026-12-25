@@ -1,16 +1,16 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M Dual-GPU Stable (`RembrandtGfx`, `v1.0.6-igpu`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M Dual-GPU Stable (`RembrandtGfx`, `v1.0.6.1-igpu`)
 
 <p align="center">
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 > [!CAUTION]
-> **Severe Bugs in Previous `v0.3.1-alpha` (and `raphael-610m-gfx` `v0.1.0-alpha`) — Please Upgrade to `v1.0.6-igpu`!**
+> **Severe Bugs in Previous `v0.3.1-alpha` (and `raphael-610m-gfx` `v0.1.0-alpha`) — Please Upgrade to `v1.0.6.1-igpu`!**
 > `v0.3.1-alpha` lacked the `displaypolicyd` GMUX bypass for `MacBookPro16,1` (causing a **backlight-on black screen at boot**), as well as the 2-CU `GE_PC_ALLOC` Metal/OpenGL fix and `alloclow` VRAM fallback (causing System Settings freezes and `?` icons). All of these severe bugs are fixed starting in `v1.0.0-igpu` (`RembrandtGfx v1.0.0`).
 
-> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Stable Release `v1.0.6-igpu`)**
+> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Stable Release `v1.0.6.1-igpu`)**
 > - This branch provides the **stable OpenCore 1.0.9 EFI for BIOS Hybrid Graphics Mode** on the **Lenovo ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)**, driving the **AMD Radeon 610M (`1002:164e`) iGPU** via our custom-ported **`RembrandtGfx.kext` `v1.0.0`** ([source: `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)) alongside **NullMoth 3.1 / 3.4.1** for the **NVIDIA GeForce RTX 5060 Laptop GPU**.
-> - Looking for **RTX 5060 Discrete-Direct mode (full dGPU-driven 240 Hz desktop animations & rendering)**? Switch to the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) branch (latest stable [`v1.2.6`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.6)).
+> - Looking for **RTX 5060 Discrete-Direct mode (full dGPU-driven 240 Hz desktop animations & rendering)**? Switch to the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) branch (latest stable [`v1.2.6.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.6.1)).
 > - **SMBIOS Sanitized**: `PlatformInfo > Generic` contains placeholder values — **generate your own `MacBookPro16,1` SMBIOS before booting** (**do NOT boot with the all-zero `SystemUUID`, or macOS 26 Tahoe will stall during boot**).
 > - **Version History**: Only the latest stable release per branch is kept on GitHub Releases. Browse or download all historical versions in **[Version History (`VERSIONS.md`)](VERSIONS.md)**.
 
@@ -20,7 +20,7 @@
 
 > **Key macOS Architecture Fact**: macOS `WindowServer` (all desktop animations, Mission Control, Dock, Liquid Glass blur) **always runs on the GPU physically wired to the built-in display** — macOS cannot offload `WindowServer` compositing to a headless dGPU in Hybrid mode. Choose the branch that matches your workflow:
 
-| Aspect | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) (`v1.2.6` · **dGPU-Direct Daily Driver**) | **`igpu-610m-rembrandtgfx`** (`v1.0.6-igpu` · **Hybrid Dual-GPU Stable**) |
+| Aspect | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) (`v1.2.6.1` · **dGPU-Direct Daily Driver**) | **`igpu-610m-rembrandtgfx`** (`v1.0.6.1-igpu` · **Hybrid Dual-GPU Stable**) |
 |---|---|---|
 | **BIOS Graphics Mode** | **Discrete Graphics (dGPU Direct)** | **Hybrid Graphics (Switchable)** |
 | **Desktop & Animations** | **RTX 5060 (8 GB VRAM) drives `WindowServer` & all animations natively** | AMD 610M (2 CU / shared UMA) drives built-in eDP compositing; Metal compute & video decode offload to RTX 5060 |
@@ -73,7 +73,7 @@ Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael
 - **Native Battery Low Power Mode (`MacBookPro16,1`) & Real CPU Name (`AMD Ryzen 9 8945HX`)**: `revpatch=sbvmm,cpuname`.
 - **Native Bidirectional MT7925 AirDrop**: `WTLWireless.kext` v0.15.5 native `awdl0` engine with 80 MHz VHT + 64-frame A-MPDU & `MtkStall` stability fixes ([`Yangcheng811/WTLWireless@tahoe-awdl-airdrop`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)) + `BTLEAdvFixup.kext` v0.9.13 with cold-boot Random Static Address fix ([`Yangcheng811/ForbiddenItlwm@mt7925-btleadv`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv), GPL-3.0). Temporarily remove `-btleadv -btleadvnodupfilter -btleadvlocalkeys` before macOS updates (do NOT enable `-btleadvirklist` on MT7925).
 - **Native 240 Hz + ProMotion (60–240 Hz VRR) via eDP DSC**: Run **`Scripts/install-240hz-edid.command`** once and reboot to unlock `60 / 120 / 165 / 240 Hz` + ProMotion (opt-out `-rmbno240`).
-- **AMD `XHC1` USB 3.0 & Bidirectional Warm-Reboot Bluetooth Stability**: Bundled OpenCore UEFI pre-boot driver **`MtkBtReset.efi`** (source in `Scripts/MtkBtReset/`, eliminating Windows ↔ macOS warm-reboot MT7925 Bluetooth dropouts / Code 43 / EP0 deadlocks) + custom `UTBMap.kext` + UAS Streams disable kernel patch.
+- **AMD `XHC1` USB 3.0 & Seamless Dual-Boot Bluetooth**: Bundled OpenCore UEFI pre-boot driver **`MtkBtReset.efi`** (source in `Scripts/MtkBtReset/`, eliminating Windows ↔ macOS warm-reboot MT7925 Bluetooth dropouts / Code 43 / EP0 deadlocks) + `WTLWirelessBt` **`-mtkbtaltmac`** RAM-only MAC isolation (eliminating AirPods iCloud MagicPairing dual-boot collisions) + custom `UTBMap.kext` + UAS Streams disable kernel patch.
 - **`collect_stb` 40 s `WindowServer` Watchdog Fix** & **DarkWake ~21 s Black Screen Fix**.
 - **NullMoth 3.1 / 3.4.1 Dual-GPU Coexistence**: 610M marked `isLowPower = true`, RTX 5060 marked `isRemovable = true` (supports Finder's *"Prefer External GPU"* checkbox or global Metal offload via `defaults write -g GPUSelectionPolicy preferRemovable && defaults write com.apple.Metal deviceNameMatch "NVIDIA"`).
 
