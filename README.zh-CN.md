@@ -26,14 +26,14 @@
 ## 分支与发布版本（如何选择分支？）
 
 > [!TIP]
-> **AMD Radeon 610M 核显 + RTX 5060 双显卡分支最新正式版 [`v1.0.5-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.5-igpu)**（驱动源码 [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）
+> **AMD Radeon 610M 核显 + RTX 5060 双显卡分支最新正式版 [`v1.0.5.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.5.1-igpu)**（驱动源码 [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）
 >
-> 如需在 **BIOS 混合模式** 下使用 **AMD Radeon 610M + RTX 5060 双显卡协同**，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支并下载正式版 [`v1.0.5-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.5-igpu)。
+> 如需在 **BIOS 混合模式** 下使用 **AMD Radeon 610M + RTX 5060 双显卡协同**，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支并下载正式版 [`v1.0.5.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.5.1-igpu)。
 > *（注：旧测试版 `v0.3.1-alpha` 与驱动源码 `v0.1.0-alpha` 存在 `MacBookPro16,1` 开机黑屏、系统设置卡死等严重 Bug，请勿再使用。）*
 
 | 对比维度 | **`main`** *（默认 · 独显直连主力版）* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *（核显双卡正式版）* |
 |---|---|---|
-| **最新正式版** | [`v1.2.5`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.5) *（适配 26.7.5+ · 解除 XNU 白名单 + 原生 WPA3-SAE 热点）* | [`v1.0.5-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.5-igpu) *（同步适配 26.7.5+ 与全套无线升级）* |
+| **最新正式版** | [`v1.2.5.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.5.1) *（AWDL 组播加固 + 26.7.5+ 泛化 ABI + 原生 WPA3-SAE 热点）* | [`v1.0.5.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.5.1-igpu) *（同步 AWDL 组播加固与 26.7.5+ 无线升级）* |
 | **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
 | **桌面与系统动画** | **RTX 5060（8 GB 显存）全程原生接管 `WindowServer` 与全部动画** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
 | **多窗口与高刷体验** | **极佳**（240 Hz + 多开几十个窗口 + 动态壁纸全程丝滑） | 轻中度办公流畅；**16 GB 内存 + 1 GB UMA 下多开重度窗口或动态壁纸时 2-CU 动画会掉帧**（建议 120 Hz + 静态壁纸） |
