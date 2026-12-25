@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Co--built%20with-Google%20Antigravity%20(Gemini)-4285F4?logo=googlegemini&logoColor=white" alt="Co-built with Google Antigravity (Gemini)" />
 </p>
 
-**OpenCore 1.0.9** Hackintosh EFI and complete installation guide for the **Lenovo ThinkBook 16p 2025 (G6 ADR / Model `21U0`)**, powered by **NullMoth `1401` + `nvidia-macos-driver` v3.4.1** for **NVIDIA GeForce RTX 5060 Laptop GPU** Metal 3 acceleration, tested and verified on **macOS 26.7.3 – 26.7.4 (Tahoe)**.
+**OpenCore 1.0.9** Hackintosh EFI and complete installation guide for the **Lenovo ThinkBook 16p 2025 (G6 ADR / Model `21U0`)**, powered by **NullMoth `1401` + `nvidia-macos-driver` v3.4.1** for **NVIDIA GeForce RTX 5060 Laptop GPU** Metal 3 acceleration, tested and verified on **macOS 26.7.3 – 26.7.5 (Tahoe)**.
 
 > **Disclaimer & Safety Notes**
 > 1. `PlatformInfo > Generic` (Serial Number / MLB / UUID / ROM) in this repository is sanitized with placeholders. **You MUST generate your own SMBIOS (`MacBookPro16,1`) before booting — do NOT boot with the all-zero `SystemUUID` (`00000000-...`), or macOS 26 Tahoe will stall during boot.**
@@ -26,14 +26,14 @@
 ## Branches & Releases (Which Branch Should I Choose?)
 
 > [!TIP]
-> **AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch Latest Stable: [`v1.0.4-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu)** (Driver source: [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0))
+> **AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch Latest Stable: [`v1.0.5-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.5-igpu)** (Driver source: [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0))
 >
-> To run **AMD Radeon 610M + RTX 5060 Dual-GPU in BIOS Hybrid Mode**, switch to the **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the stable **[`v1.0.4-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu)** package.
+> To run **AMD Radeon 610M + RTX 5060 Dual-GPU in BIOS Hybrid Mode**, switch to the **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the stable **[`v1.0.5-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.5-igpu)** package.
 > *(Note: Older `v0.3.1-alpha` and `raphael-610m-gfx v0.1.0-alpha` contain severe bugs including `MacBookPro16,1` boot black screen and System Settings freezes — do not use them.)*
 
 | Aspect | **`main`** *(Default · dGPU-Direct Daily Driver)* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *(Hybrid Dual-GPU Stable)* |
 |---|---|---|
-| **Latest Stable Release** | [`v1.2.4`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.4) *(Native WPA3-SAE + 5 GHz Hotspot + Cold-Boot Fix)* | [`v1.0.4-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.4-igpu) *(Synced WPA3-SAE & Cold-Boot Fix)* |
+| **Latest Stable Release** | [`v1.2.5`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.5) *(macOS 26.7.5+ Future-Proof ABI + Native WPA3-SAE Hotspot)* | [`v1.0.5-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.5-igpu) *(Synced 26.7.5+ & Full Wireless Stack)* |
 | **BIOS Graphics Mode** | **Discrete Graphics (dGPU Direct)** | **Hybrid Graphics (Switchable)** |
 | **Desktop & Animations** | **RTX 5060 (8 GB VRAM) drives `WindowServer` & all animations natively** | AMD 610M (2 CU / shared UMA) drives built-in eDP compositing; Metal compute & video decode offload to RTX 5060 |
 | **Heavy Multi-App Smoothness** | **Best** (silky 240 Hz even with dozens of windows & live wallpapers) | Smooth for light–medium workloads; **on 16 GB RAM + 1 GB UMA, heavy multi-window / live wallpapers can stutter on 2 CUs** (120 Hz + static wallpaper recommended) |
@@ -103,7 +103,7 @@
   killall VTDecoderXPCService 2>/dev/null || true
   ```
   Quit (`Cmd+Q`) and reopen your browser afterward — or toggle this directly with one click inside **[`ThinkBook 16p G6 Toolbox v3.1.2+`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2) → Drivers**. *(Note: Future NullMoth driver upgrades may overwrite `/Library/GPUBundles/nvmtl/nvrm610.conf`; re-verify these two lines after upgrading.)*
-- **AirDrop / Instant Hotspot / Sidecar**: **Native bidirectional AirDrop (Mac ↔ iPhone)** (80 MHz VHT + 64-frame A-MPDU Block Ack) and **iPhone Instant Hotspot** are integrated on MT7925 + macOS 26.7.4 (`25G429`) (`v1.2.4` / `v1.0.4-igpu` stable implement native **WPA3-SAE + PMF 802.11w**, unlocking **5 GHz iPhone Personal Hotspot even with Maximize Compatibility OFF**, and eliminate cold-boot AWDL scan starvation and MT7925 `-btleadvirklist` `STATUS 712` BLE freezes). Temporarily remove `-btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist` from `boot-args` before macOS system updates. Sidecar remains unsupported; for large multi-GB LAN transfers, **LocalSend** is still recommended.
+- **AirDrop / Instant Hotspot / Sidecar**: **Native bidirectional AirDrop (Mac ↔ iPhone)** (80 MHz VHT + 64-frame A-MPDU Block Ack) and **iPhone Instant Hotspot** are integrated on MT7925 + macOS 26.7.3 – 26.7.5 (`25G450`) (`v1.2.5` / `v1.0.5-igpu` replace exact-XNU allow-listing with live Darwin 25 class-size verification for future 26.x security updates, alongside native **WPA3-SAE + PMF 802.11w** 5 GHz hotspot with Maximize Compatibility OFF and cold-boot AWDL/BLE fixes). Temporarily remove `-btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist` from `boot-args` before macOS system updates. Sidecar remains unsupported; for large multi-GB LAN transfers, **LocalSend** is still recommended.
 - **Sleep / Wake**: This laptop's BIOS only supports Windows Modern Standby (**S0ix**) and does not expose legacy **ACPI S3** sleep required by macOS. Verified via `pmset sleepnow` and `pmset -g log`, macOS cannot enter true system sleep (no `Entering Sleep` entry — only display sleep / `DarkWake to FullWake from Invalid` with fans spinning), and upstream `WTLWireless` does not yet implement S3 sleep/wake recovery either. Wi-Fi and Bluetooth remain working after display sleep / DarkWake; disabling automatic system sleep in macOS System Settings and using **Display Sleep only** is recommended.
 
 ---
