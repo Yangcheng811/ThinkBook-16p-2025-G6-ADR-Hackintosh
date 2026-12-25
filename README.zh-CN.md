@@ -93,7 +93,7 @@
    printf 'NVMTL_NO_NVDEC=1\nNVMTL_NO_NVDEC_HEVC=1\n' | sudo tee -a /Library/GPUBundles/nvmtl/nvrm610.conf
    killall VTDecoderXPCService 2>/dev/null || true
    ```
-   执行后按 `Cmd+Q` 完全重启浏览器即可生效；也可直接在 **[`ThinkBook 16p G6 Toolbox v3.1.2+`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2) → 驱动** 页面一键检测并切换。*（升级 NullMoth 驱动时可能覆盖 `/Library/GPUBundles/nvmtl/nvrm610.conf`，升级后需重新确认。）*
+   执行后按 `Cmd+Q` 完全重启浏览器即可生效；也可直接在 **[`ThinkBook 16p G6 Toolbox v3.1.4`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.4) → 驱动** 页面一键检测并切换*（同步内置 OpenCore 开机主题管理器、GPL-3.0 [橘雪莉主题](https://github.com/Yangcheng811/Tachibana-Sherry-OpenCore-Theme)、EFI 自动更新器与 `-v` 开关）*。*（升级 NullMoth 驱动时可能覆盖 `/Library/GPUBundles/nvmtl/nvrm610.conf`，升级后需重新确认。）*
 
 ---
 

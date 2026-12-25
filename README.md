@@ -93,7 +93,7 @@ Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael
    printf 'NVMTL_NO_NVDEC=1\nNVMTL_NO_NVDEC_HEVC=1\n' | sudo tee -a /Library/GPUBundles/nvmtl/nvrm610.conf
    killall VTDecoderXPCService 2>/dev/null || true
    ```
-   Quit (`Cmd+Q`) and reopen your browser afterward — or toggle this with one click inside **[`ThinkBook 16p G6 Toolbox v3.1.2+`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.2) → Drivers**. *(Future NullMoth driver upgrades may overwrite `/Library/GPUBundles/nvmtl/nvrm610.conf`; re-verify after upgrading.)*
+   Quit (`Cmd+Q`) and reopen your browser afterward — or toggle this with one click inside **[`ThinkBook 16p G6 Toolbox v3.1.4`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.4) → Drivers** *(also includes OpenCore Boot Theme Manager with the GPL-3.0 [Tachibana Sherry Theme](https://github.com/Yangcheng811/Tachibana-Sherry-OpenCore-Theme), safe EFI auto-updater, and `-v` toggle)*. *(Future NullMoth driver upgrades may overwrite `/Library/GPUBundles/nvmtl/nvrm610.conf`; re-verify after upgrading.)*
 
 ---
 
