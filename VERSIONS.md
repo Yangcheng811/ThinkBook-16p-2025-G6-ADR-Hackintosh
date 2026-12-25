@@ -22,14 +22,14 @@
   - 组播帧（如 `ff02::fb` mDNS 发现公告）不再走无保护直发快路径，新增 **`26 ms` ROC 尾段保护**，禁止无 MAC ACK 的组播帧落入 `+16 ms` post-EAW 尾部（iPhone 已切离 149 信道）或未锁定时序的 2.4 GHz 扫描槽，同时遇队头延后自动轮转、零单播阻塞；
   - 将单槽重试升级为 **4 槽 `+12 ms` 重试环**，统一覆盖 ROC 起点、ROC 中段与同信道 149（连接 5 GHz 热点时）peer EAW 对齐窗口，显著提升 iPhone 首次发现 Mac 隔空投送命中率；
   - 新增 `MtkAwdlMcast` IORegistry 遥测（`tx / retry / defer`），macOS 26.7.5 (`25G450`) 冷重启实测 `ackerr 0`、`drop 0`、双向隔空投送秒连成功。
-- 完整保留 `v1.2.5` 全部特性（解除精确 XNU 白名单面向 26.7.5+、原生 WPA3-SAE 5 GHz 热点、冷启动 AWDL/BLE 修复），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.3.1`**。
+- 完整保留 `v1.2.5` 全部特性（解除精确 XNU 白名单面向 26.7.5+、原生 WPA3-SAE 5 GHz 热点、冷启动 AWDL/BLE 修复），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.4`**（新增 OpenCore 开机引导主题管理器与内置 GPL-3.0 橘雪莉主题、修复 `-v` 开关双根因与 EFI 挂载刷新/防消失）。
 
 **English Changelog**:
 - **Updated `WTLWireless.kext` (`tahoe-awdl-airdrop@153e241`) — AWDL Multicast TX Reliability Hardening (`MtkAwdlMcast`)**:
   - Routed multicast frames (e.g., `ff02::fb` mDNS discovery responses) out of the unguarded fast path with a **`26 ms` ROC tail-guard**, preventing no-ACK multicast frames from landing in the `+16 ms` post-EAW tail (after iPhone leaves ch 149) or unlocked 2.4 GHz scan slots while rotating deferred heads to avoid blocking unicast TX;
   - Upgraded the 1-slot retry to a **4-slot `+12 ms` retry ring** covering ROC entry, mid-ROC, and home-channel ch 149 peer EAW alignment (e.g., while on 5 GHz hotspot), markedly improving first-try iPhone AirDrop discovery;
   - Added `MtkAwdlMcast` IORegistry telemetry (`tx / retry / defer`); verified on macOS 26.7.5 (`25G450`) cold boot with `ackerr 0`, `drop 0`, and instant bidirectional AirDrop.
-- Includes all `v1.2.5` features (future-proof Darwin 25 Wi-Fi ABI for 26.7.5+, native WPA3-SAE 5 GHz hotspot, cold-boot AWDL/BLE fixes) and bundles **`ThinkBook 16p G6 Toolbox v3.1.3.1`**.
+- Includes all `v1.2.5` features (future-proof Darwin 25 Wi-Fi ABI for 26.7.5+, native WPA3-SAE 5 GHz hotspot, cold-boot AWDL/BLE fixes) and bundles **`ThinkBook 16p G6 Toolbox v3.1.4`** (adds OpenCore boot theme manager with bundled GPL-3.0 Tachibana Sherry theme, fixes `-v` toggle detection/NVRAM Delete, live EFI mount refresh & window focus).
 
 ### `v1.2.5`
 <!-- tb-efi: tag=v1.2.5 channel=discrete prerelease=false deprecated=false published=2026-12-25T09:00:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.5.zip efi_sha256=c9551a5119845bde6781c9d9bc6f857c3322637b1a8211dac3b4da8bda99d18f -->
@@ -274,11 +274,11 @@
 
 **中文更新日志**：
 - **同步主分支 `v1.2.5.1` 升级 `WTLWireless.kext`（`tahoe-awdl-airdrop@153e241`）**：新增 `26 ms` ROC 尾段保护与 4 槽 `+12 ms` 组播重试环（`MtkAwdlMcast`），防止无 ACK 的 mDNS 组播公告（`ff02::fb`）在 post-EAW 尾部丢失，显著提升 iPhone 首次隔空投送发现命中率（无需修改 `config.plist`）。
-- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）+ NullMoth v3.4.1（RTX 5060）双显卡共存、`v1.2.5` 面向 26.7.5+ 的 Darwin 25 泛化 ABI 校验、原生 WPA3-SAE 5 GHz 热点、冷启动 AWDL/BLE 修复、`ThinkBookVPC` v1.5.0（`Fn + Q`）与 **`ThinkBook 16p G6 Toolbox v3.1.3.1`**。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）+ NullMoth v3.4.1（RTX 5060）双显卡共存、`v1.2.5` 面向 26.7.5+ 的 Darwin 25 泛化 ABI 校验、原生 WPA3-SAE 5 GHz 热点、冷启动 AWDL/BLE 修复、`ThinkBookVPC` v1.5.0（`Fn + Q`）与 **`ThinkBook 16p G6 Toolbox v3.1.4`**。
 
 **English Changelog**:
 - **Synced `WTLWireless.kext` (`tahoe-awdl-airdrop@153e241`) from `v1.2.5.1`**: adds `26 ms` ROC tail-guard and 4-slot `+12 ms` multicast retry ring (`MtkAwdlMcast`), preventing no-ACK mDNS discovery frames (`ff02::fb`) from dropping in the post-EAW tail for reliable first-try iPhone AirDrop discovery (no `config.plist` edits needed).
-- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M 240 Hz / ProMotion) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence, future-proof Darwin 25 Wi-Fi ABI for 26.7.5+, native WPA3-SAE 5 GHz hotspot & cold-boot fixes, `ThinkBookVPC` v1.5.0 (`Fn + Q`), and bundled **`ThinkBook 16p G6 Toolbox v3.1.3.1`**.
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M 240 Hz / ProMotion) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence, future-proof Darwin 25 Wi-Fi ABI for 26.7.5+, native WPA3-SAE 5 GHz hotspot & cold-boot fixes, `ThinkBookVPC` v1.5.0 (`Fn + Q`), and bundled **`ThinkBook 16p G6 Toolbox v3.1.4`**.
 
 ### `v1.0.5-igpu`
 <!-- tb-efi: tag=v1.0.5-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-25T09:00:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.5-igpu.zip efi_sha256=864c1520f060abfc277eed2cd8b278b4bf8ca31d8c571ce872e7500f2d5d0724 -->
