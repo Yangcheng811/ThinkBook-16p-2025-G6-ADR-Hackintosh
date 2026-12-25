@@ -4256,6 +4256,20 @@
 				<key>Path</key>
 				<string>ResetNvramEntry.efi</string>
 			</dict>
+			<dict>
+				<key>Arguments</key>
+				<string></string>
+				<key>Comment</key>
+				<string>MT7925 USB BT CONNV3 pre-boot reset</string>
+				<key>Enabled</key>
+				<true/>
+				<key>HideVerbose</key>
+				<false/>
+				<key>LoadEarly</key>
+				<false/>
+				<key>Path</key>
+				<string>MtkBtReset.efi</string>
+			</dict>
 		</array>
 		<key>Input</key>
 		<dict>

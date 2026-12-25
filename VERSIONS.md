@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.5.1` / `v1.0.5.1-igpu`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.6` / `v1.0.6-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook 16p G6 Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook 16p G6 Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -11,10 +11,32 @@
 
 ## 独显直连分支（`main` — RTX 5060 Discrete Direct）
 
+### `v1.2.6`
+<!-- tb-efi: tag=v1.2.6 channel=discrete prerelease=false deprecated=false published=2026-12-26T01:45:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.6/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.6-EFI.zip efi_sha256=34d8e5ee5f75214bba14a88f371b0792342ea66db49bd77ddc89670431bd21f0 -->
+- **更新时间 / Published**: `2026-12-26 01:45 +08:00` · **最新正式版 / Latest**
+- **下载 / Download**: [GitHub Release (`v1.2.6`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.6) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.6)
+- **EFI Tree SHA-256**: `34d8e5ee5f75214bba14a88f371b0792342ea66db49bd77ddc89670431bd21f0`
+
+**中文更新日志**：
+- **重大底层突破：新增自研 OpenCore UEFI 预引导驱动 `MtkBtReset.efi`（28 KB，源码见 `Scripts/MtkBtReset/`），彻底根治 Windows ↔ macOS 双向热重启 MT7925 蓝牙掉驱动 / 死锁**：
+  - **根因解决**：双系统热重启时主板不对 M.2 无线网卡断电，MT7925 (`0489:E111`) 蓝牙 RAM 残留上一系统的固件与运行态，导致 Windows → macOS 热重启触发混合固件 EP0 硬死锁（`WMT FUNC_CTRL 1` 超时）、macOS → Windows 热重启触发设备管理器 **Code 43 / Code 10** 黄色叹号，此前必须彻底关机冷启断电才能恢复；
+  - **双向通杀机制**：在 OpenCore `EFI/OC/Drivers/` 阶段（无论启动 macOS 还是 Windows 前），通过 `EFI_USB_IO_PROTOCOL` 对 `0489:E111` 执行 Linux `btmtk.c` 同源 CONNV3 蓝牙子系统硬件软复位（`0x18011100` / `0x70028610` / `0x70002510`）+ `UsbPortReset()`，仅复位蓝牙子系统、零影响 PCIe Wi-Fi 7 (`14C3:7925`) 与同 Hub 外设；
+  - **安全与零闪存磨损**：全程 500 ms 严格控制传输超时保护，诊断日志写入纯内存易失 UEFI 变量（`4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102:mtkbt-reset-log`，非 NV，完全兼容 `DisableVariableWrite = True`）；
+  - **实机验证**：`macOS → 热重启 → Windows → 热重启 → macOS` 实测 UEFI 首轮 0 ms 捕获并清除 Windows 残留态，`WTLWirelessBt` 完整重载 `3/3` 段固件（`MtkBtSectionsSkipped = 0`, `0 dropped`），蓝牙与 Wi-Fi 7 全部秒就绪；*(若已开启 UEFI 安全启动，请同步自签新增的 `EFI/OC/Drivers/MtkBtReset.efi`)*。
+- 完整保留 `v1.2.5.1` 全部特性（AWDL 组播发送加固、26.7.5+ Darwin 25 泛化 ABI、原生 WPA3-SAE 5 GHz 热点、冷启动 AWDL/BLE 修复），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.5`**（内置跨平台 OpenCanopy Theme Studio 主题工坊）。
+
+**English Changelog**:
+- **Major Bootloader Breakthrough: Added OpenCore UEFI Pre-Boot Driver `MtkBtReset.efi` (28 KB, full source in `Scripts/MtkBtReset/`), Eliminating Bidirectional Windows ↔ macOS Warm-Reboot MT7925 Bluetooth Dropouts & Deadlocks**:
+  - **Root Cause Fixed**: Warm reboots leave M.2 rail power on, so MT7925 (`0489:E111`) retains previous-OS Bluetooth firmware/state in RAM—causing Windows → macOS warm reboots to lock up EP0 on mixed firmware (`WMT FUNC_CTRL 1` timeout) and macOS → Windows warm reboots to fail with Device Manager **Code 43 / Code 10**, previously requiring a full power-off cold boot;
+  - **Bidirectional Fix**: Loaded via `EFI/OC/Drivers/MtkBtReset.efi` before either macOS or Windows boots, performs a Linux `btmtk.c`-equivalent CONNV3 Bluetooth-only subsystem reset (`0x18011100` / `0x70028610` / `0x70002510`) + `UsbPortReset()`, restoring the controller to a clean ROM bootloader state without touching PCIe Wi-Fi 7 (`14C3:7925`) or sibling USB devices;
+  - **Safe & Zero Flash Wear**: Protected by strict 500 ms USB transfer timeouts; writes diagnostics to a volatile RAM-only UEFI variable (`4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102:mtkbt-reset-log`, non-NV, fully compatible with `DisableVariableWrite = True`);
+  - **Hardware-Verified**: Across full `macOS → warm reboot → Windows → warm reboot → macOS` cycles, UEFI cleared residual Windows state in 0 ms and `WTLWirelessBt` cleanly loaded `3/3` sections (`MtkBtSectionsSkipped = 0`, `0 dropped`); *(if using UEFI Secure Boot, sign the newly added `EFI/OC/Drivers/MtkBtReset.efi` as well)*.
+- Includes all `v1.2.5.1` features (AWDL multicast hardening, future-proof Darwin 25 Wi-Fi ABI for 26.7.5+, native WPA3-SAE 5 GHz hotspot, cold-boot AWDL/BLE fixes) and bundles **`ThinkBook 16p G6 Toolbox v3.1.5`** (with embedded OpenCanopy Theme Studio).
+
 ### `v1.2.5.1`
-<!-- tb-efi: tag=v1.2.5.1 channel=discrete prerelease=false deprecated=false published=2026-12-25T09:38:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.5.1/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.5.1-EFI.zip efi_sha256=2aba75fcedb6407e96880529100fe676e4f88cc4710fc8f0b9ba20f40c236a5e -->
-- **更新时间 / Published**: `2026-12-25 09:38 +08:00` · **最新正式版 / Latest**
-- **下载 / Download**: [GitHub Release (`v1.2.5.1`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.5.1) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.5.1)
+<!-- tb-efi: tag=v1.2.5.1 channel=discrete prerelease=false deprecated=false published=2026-12-25T09:38:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.5.1.zip efi_sha256=2aba75fcedb6407e96880529100fe676e4f88cc4710fc8f0b9ba20f40c236a5e -->
+- **更新时间 / Published**: `2026-12-25 09:38 +08:00`
+- **下载 / Download**: [v1.2.5.1.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.5.1.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.5.1)
 - **EFI Tree SHA-256**: `2aba75fcedb6407e96880529100fe676e4f88cc4710fc8f0b9ba20f40c236a5e`
 
 **中文更新日志**：
@@ -266,10 +288,24 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.0.6-igpu`
+<!-- tb-efi: tag=v1.0.6-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T01:45:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.6-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.6-igpu-EFI.zip efi_sha256=26ac029cd1f34147611662d2dd043ac353c6f1879c4ca494778f519aa74664c6 -->
+- **更新时间 / Published**: `2026-12-26 01:45 +08:00` · **最新核显双卡正式版 / Latest iGPU**
+- **下载 / Download**: [GitHub Release (`v1.0.6-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.6-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.6-igpu)
+- **EFI Tree SHA-256**: `26ac029cd1f34147611662d2dd043ac353c6f1879c4ca494778f519aa74664c6`
+
+**中文更新日志**：
+- **同步主分支 `v1.2.6` 新增自研 OpenCore UEFI 预引导驱动 `MtkBtReset.efi`（28 KB，源码见 `Scripts/MtkBtReset/`）**：在每次经 OpenCore 启动 macOS 或 Windows 前，对 MediaTek MT7925 (`0489:E111`) 执行 CONNV3 蓝牙子系统硬件软复位 + `UsbPortReset()`，**彻底根治 Windows ↔ macOS 双向热重启蓝牙掉驱动 / Windows Code 43 黄色叹号 / macOS EP0 死锁**（无需冷关机，纯易失内存日志零闪存写入，零影响 Wi-Fi 7 与同 Hub USB 外设；若启用 UEFI 安全启动请一并自签 `MtkBtReset.efi`）。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）+ NullMoth v3.4.1（RTX 5060）双显卡共存、`v1.2.5.1` AWDL 组播发送加固、面向 26.7.5+ 的 Darwin 25 泛化 ABI 校验、原生 WPA3-SAE 5 GHz 热点、冷启动 AWDL/BLE 修复、`ThinkBookVPC` v1.5.0（`Fn + Q`）与 **`ThinkBook 16p G6 Toolbox v3.1.5`**。
+
+**English Changelog**:
+- **Synced OpenCore UEFI Pre-Boot Driver `MtkBtReset.efi` (28 KB, full source in `Scripts/MtkBtReset/`) from `v1.2.6`**: performs a CONNV3 Bluetooth-only hardware subsystem reset + `UsbPortReset()` on MediaTek MT7925 (`0489:E111`) before either macOS or Windows boots, **eliminating bidirectional Windows ↔ macOS warm-reboot Bluetooth dropouts, Windows Code 43/10 errors, and macOS EP0 deadlocks** (no cold power-off needed, volatile RAM-only diagnostics with zero flash wear, zero Wi-Fi 7 / USB regression; sign `MtkBtReset.efi` too if using UEFI Secure Boot).
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M 240 Hz / ProMotion) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence, `v1.2.5.1` AWDL multicast hardening, future-proof Darwin 25 Wi-Fi ABI for 26.7.5+, native WPA3-SAE 5 GHz hotspot & cold-boot fixes, `ThinkBookVPC` v1.5.0 (`Fn + Q`), and bundled **`ThinkBook 16p G6 Toolbox v3.1.5`**.
+
 ### `v1.0.5.1-igpu`
-<!-- tb-efi: tag=v1.0.5.1-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-25T09:38:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.5.1-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.5.1-igpu-EFI.zip efi_sha256=5bbf248f0debad4b6fec45e49d6e5c6ed0189ef743391c989fe15f1318dbb61e -->
-- **更新时间 / Published**: `2026-12-25 09:38 +08:00` · **最新核显双卡正式版 / Latest iGPU**
-- **下载 / Download**: [GitHub Release (`v1.0.5.1-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.5.1-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.5.1-igpu)
+<!-- tb-efi: tag=v1.0.5.1-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-25T09:38:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.5.1-igpu.zip efi_sha256=5bbf248f0debad4b6fec45e49d6e5c6ed0189ef743391c989fe15f1318dbb61e -->
+- **更新时间 / Published**: `2026-12-25 09:38 +08:00`
+- **下载 / Download**: [v1.0.5.1-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.5.1-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.5.1-igpu)
 - **EFI Tree SHA-256**: `5bbf248f0debad4b6fec45e49d6e5c6ed0189ef743391c989fe15f1318dbb61e`
 
 **中文更新日志**：
