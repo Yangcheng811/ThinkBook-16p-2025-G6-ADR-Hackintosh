@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.6.1` / `v1.0.6.1-igpu`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.7` / `v1.0.7-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook 16p G6 Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook 16p G6 Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -11,10 +11,40 @@
 
 ## 独显直连分支（`main` — RTX 5060 Discrete Direct）
 
+### `v1.2.7`
+<!-- tb-efi: tag=v1.2.7 channel=discrete prerelease=false deprecated=false published=2026-12-26T14:16:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.7/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.7-EFI.zip efi_sha256=cbe8c04e74ac2bae5e891ee630eea4b2b6f4c450b4d2b7392565881eb5e853a4 -->
+- **更新时间 / Published**: `2026-12-26 14:16 +08:00` · **最新正式版 / Latest**
+- **下载 / Download**: [GitHub Release (`v1.2.7`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.7) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.7)
+- **EFI Tree SHA-256**: `cbe8c04e74ac2bae5e891ee630eea4b2b6f4c450b4d2b7392565881eb5e853a4`
+
+**中文更新日志**：
+- **重大里程碑：升级 `WTLWireless.kext`（`tahoe-awdl-airdrop@97eeadb`）— Mac → iPhone 隔空投送（AirDrop TX）45× 提速，冲刺白苹果原生速度**：
+  - **实机量化飞跃**：在 macOS 26.7.5 (`25G450`) 连接 ch 40 / 80 MHz Wi-Fi 异信道共存下，`Mac → iPhone` 持续发送吞吐从 **`~0.8 MB/s`（OFDM 36 Mbps / 20 MHz 1×1）飙升至 `35.84 MB/s`**（`sharingd` 原生遥测 `347.65 MB / 9.699 s`，**45× 提速**），**243,276 个 QUIC 包 `0 丢包 / 0 重传 / 0 乱序`**，`bw80 = 99.8%`、`MtkAwdlBa tx st=2 win=64`、`MtkW6TxLostFree = 0`、`roc 1677/1677 fail 0`；
+  - **五大底层核心突破**：
+    1. **VHT 80 MHz 2×2 MCS 9 LWTBL 解锁**：复用在线 `en0` 回落阶梯写入 `DW6/DW9/DW10..13` 并加防回退校验，真正跑满 80 MHz 2×2；
+    2. **`MtkAwdlBurstDetector` 动态突发调度**：空闲发现路径 100% 保持原基线，大文件传输期切入 1500 ms 连续 ROC + 2 级 `tierCap (384→64→0)` + 零在途归位 `en0` + 大流量期关闭 `UNI_SNIFFER`；
+    3. **离信道零丢包隔离**：`en0` 离信道 ROC 期间执行干净 `MTK_TX_STALL` + `TX_LOST_TICKS = 2500` + `txIsAwdl`/`awdlTxInFlight` 隔离追踪，彻底清零 `MtkW6TxLostFree`；
+    4. **严格 FIFO 批量提交与队列扩容**：新增 `opAwdlTxDataBatch()`（128 包批量跨门 + 64 包批量 `drainRxData()` + 延迟 `txKick()`）并扩容 Skywalk 发送队列/缓冲；
+    5. **修复 `DELBA` 永久锁死 TX BA Bug**：仅对建链 3 s 内快速拒绝计数，正常传输间隙的 `DELBA` 自动重置，确保后续大文件持续协商 64 帧 A-MPDU。
+  - **全量零回归验证**：`iPhone → Mac` 连续 2/2 次现代 QUIC HTTP/3 自动接收通过（~1.4 s）、`-mtkbtaltmac`、`BTLEAdvFixup` 与 `en0` Wi-Fi 全部正常，**`config.plist` 零改动**。
+- 完整保留 `v1.2.6.1` 全部特性（`-mtkbtaltmac` 双系统蓝牙 MAC 隔离、`MtkBtReset.efi` 双向热重启蓝牙根治、26.7.5+ Darwin 25 泛化 ABI、原生 WPA3-SAE 5 GHz 热点），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.5`**。
+
+**English Changelog**:
+- **Major Milestone: Updated `WTLWireless.kext` (`tahoe-awdl-airdrop@97eeadb`) — 45× Mac → iPhone AirDrop TX Throughput Boost to Near-Native Speed**:
+  - **Hardware Benchmark**: On macOS 26.7.5 (`25G450`) with off-channel `en0` Wi-Fi coexistence (ch 40 / 80 MHz), sustained `Mac → iPhone` AirDrop TX jumped from **`~0.8 MB/s` (OFDM 36 Mbps / 20 MHz 1×1) to `35.84 MB/s`** (`sharingd` telemetry: `347.65 MB / 9.699 s`, **45× speedup**), with **243,276 QUIC packets experiencing `0 lost / 0 retransmitted / 0 out-of-order`**, `bw80 = 99.8%`, `MtkAwdlBa tx st=2 win=64`, `MtkW6TxLostFree = 0`, and `roc 1677/1677 fail 0`;
+  - **Five Core Driver Improvements**:
+    1. **VHT 80 MHz 2×2 MCS 9 LWTBL Unlock**: Programs `DW6/DW9/DW10..13` using the active `en0` fallback ladder with anti-regression validation;
+    2. **`MtkAwdlBurstDetector` Scheduler**: Keeps idle discovery untouched while switching active transfers to 1500 ms continuous ROC + 2-tier `tierCap (384→64→0)` + zero-in-flight `en0` return + disabling `UNI_SNIFFER` during bulk TX;
+    3. **Clean Off-Channel Isolation**: Clean `MTK_TX_STALL` on `en0` during off-channel ROC + `TX_LOST_TICKS = 2500` + `txIsAwdl`/`awdlTxInFlight` accounting, eliminating `MtkW6TxLostFree`;
+    4. **Strict FIFO Batching & Queue Scaling**: Added `opAwdlTxDataBatch()` (128-packet cross-gate TX batching + 64-packet `drainRxData()` + deferred `txKick()`) and expanded Skywalk queues/buffers;
+    5. **Fixed Permanent TX BA Lockout on `DELBA`**: Counts only rapid rejections within 3 s of setup so normal inter-transfer `DELBA` resets cleanly and re-negotiates 64-frame A-MPDU.
+  - **Zero Regressions**: Verified `iPhone → Mac` 2/2 modern QUIC HTTP/3 receives, `-mtkbtaltmac`, `BTLEAdvFixup`, and `en0` Wi-Fi; **no `config.plist` changes required**.
+- Includes all `v1.2.6.1` features (`-mtkbtaltmac` dual-boot BT MAC isolation, `MtkBtReset.efi`, 26.7.5+ Darwin 25 ABI, native WPA3-SAE 5 GHz hotspot) and bundles **`ThinkBook 16p G6 Toolbox v3.1.5`**.
+
 ### `v1.2.6.1`
-<!-- tb-efi: tag=v1.2.6.1 channel=discrete prerelease=false deprecated=false published=2026-12-26T02:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.6.1/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.6.1-EFI.zip efi_sha256=c0562b974aa9312ff280a488446ea124d65d2fcac165dda772e7929cfbeb718b -->
-- **更新时间 / Published**: `2026-12-26 02:18 +08:00` · **最新正式版 / Latest**
-- **下载 / Download**: [GitHub Release (`v1.2.6.1`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.6.1) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.6.1)
+<!-- tb-efi: tag=v1.2.6.1 channel=discrete prerelease=false deprecated=false published=2026-12-26T02:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.6.1.zip efi_sha256=c0562b974aa9312ff280a488446ea124d65d2fcac165dda772e7929cfbeb718b -->
+- **更新时间 / Published**: `2026-12-26 02:18 +08:00`
+- **下载 / Download**: [v1.2.6.1.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.6.1.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.6.1)
 - **EFI Tree SHA-256**: `c0562b974aa9312ff280a488446ea124d65d2fcac165dda772e7929cfbeb718b`
 
 **中文更新日志**：
@@ -308,10 +338,24 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.0.7-igpu`
+<!-- tb-efi: tag=v1.0.7-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T14:16:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.7-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.7-igpu-EFI.zip efi_sha256=7850403f44201f0d7d6aa792b898abc1d6064a8d8835f5f6db38c0f96156e604 -->
+- **更新时间 / Published**: `2026-12-26 14:16 +08:00` · **最新核显双卡正式版 / Latest iGPU**
+- **下载 / Download**: [GitHub Release (`v1.0.7-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.7-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.7-igpu)
+- **EFI Tree SHA-256**: `7850403f44201f0d7d6aa792b898abc1d6064a8d8835f5f6db38c0f96156e604`
+
+**中文更新日志**：
+- **同步主分支 `v1.2.7` 升级 `WTLWireless.kext`（`tahoe-awdl-airdrop@97eeadb`）— Mac → iPhone 隔空投送（AirDrop TX）45× 提速**：解锁 VHT 80 MHz 2×2 MCS 9 LWTBL + `MtkAwdlBurstDetector`（1500 ms 连续突发 ROC + 2 级 `tierCap` + 零在途归位 `en0`）+ `en0` 离信道干净 `MTK_TX_STALL` 清零 `MtkW6TxLostFree` + 128 包严格 FIFO 批量提交与 `DELBA` 防锁死修复；实测异信道共存下 `Mac → iPhone` 从 **`~0.8 MB/s` 跃升至 `35.84 MB/s`（243,276 QUIC 包 0 丢包/0 重传，`bw80 = 99.8%`）**，`config.plist` 零改动。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）+ NullMoth v3.4.1（RTX 5060）双显卡共存、`-mtkbtaltmac` 双系统蓝牙 MAC 隔离、`MtkBtReset.efi` 双向热重启蓝牙根治、26.7.5+ Darwin 25 泛化 ABI、原生 WPA3-SAE 5 GHz 热点、`ThinkBookVPC` v1.5.0（`Fn + Q`）与 **`ThinkBook 16p G6 Toolbox v3.1.5`**。
+
+**English Changelog**:
+- **Synced `WTLWireless.kext` (`tahoe-awdl-airdrop@97eeadb`) from `v1.2.7` — 45× Mac → iPhone AirDrop TX Speedup**: unlocks VHT 80 MHz 2×2 MCS 9 LWTBL + `MtkAwdlBurstDetector` (1500 ms continuous burst ROC + 2-tier `tierCap` + zero-in-flight `en0` return) + clean `en0` off-channel `MTK_TX_STALL` eliminating `MtkW6TxLostFree` + 128-packet strict FIFO batching & `DELBA` lockout fix; verified jumping from **`~0.8 MB/s` to `35.84 MB/s` sustained** (`0 lost / 0 retransmitted` across 243,276 QUIC packets, `bw80 = 99.8%`), no `config.plist` changes required.
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M 240 Hz / ProMotion) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence, `-mtkbtaltmac` dual-boot BT MAC isolation, `MtkBtReset.efi`, 26.7.5+ Darwin 25 Wi-Fi ABI, native WPA3-SAE 5 GHz hotspot, `ThinkBookVPC` v1.5.0 (`Fn + Q`), and bundled **`ThinkBook 16p G6 Toolbox v3.1.5`**.
+
 ### `v1.0.6.1-igpu`
-<!-- tb-efi: tag=v1.0.6.1-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T02:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.6.1-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.6.1-igpu-EFI.zip efi_sha256=b74dd4b4785e7fc23d32ed0942fdeb45bc00e8fdf30c819f1d3318c9f42941dc -->
-- **更新时间 / Published**: `2026-12-26 02:18 +08:00` · **最新核显双卡正式版 / Latest iGPU**
-- **下载 / Download**: [GitHub Release (`v1.0.6.1-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.6.1-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.6.1-igpu)
+<!-- tb-efi: tag=v1.0.6.1-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T02:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.6.1-igpu.zip efi_sha256=b74dd4b4785e7fc23d32ed0942fdeb45bc00e8fdf30c819f1d3318c9f42941dc -->
+- **更新时间 / Published**: `2026-12-26 02:18 +08:00`
+- **下载 / Download**: [v1.0.6.1-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.6.1-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.6.1-igpu)
 - **EFI Tree SHA-256**: `b74dd4b4785e7fc23d32ed0942fdeb45bc00e8fdf30c819f1d3318c9f42941dc`
 
 **中文更新日志**：
