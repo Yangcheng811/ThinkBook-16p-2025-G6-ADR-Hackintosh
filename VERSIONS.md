@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.7` / `v1.0.7-igpu`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.7.1` / `v1.0.7.1-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook 16p G6 Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook 16p G6 Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -11,10 +11,32 @@
 
 ## 独显直连分支（`main` — RTX 5060 Discrete Direct）
 
+### `v1.2.7.1`
+<!-- tb-efi: tag=v1.2.7.1 channel=discrete prerelease=false deprecated=false published=2026-12-26T16:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.7.1/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.7.1-EFI.zip efi_sha256=d74cbd207d0f8150bcd96048c14c6fa41473035502f20505c6579c4a7a347372 -->
+- **更新时间 / Published**: `2026-12-26 16:18 +08:00` · **最新正式版 / Latest**
+- **下载 / Download**: [GitHub Release (`v1.2.7.1`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.7.1) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.7.1)
+- **EFI Tree SHA-256**: `d74cbd207d0f8150bcd96048c14c6fa41473035502f20505c6579c4a7a347372`
+
+**中文更新日志**：
+- **升级 `BTLEAdvFixup.kext` v0.9.13（[`Yangcheng811/ForbiddenItlwm@39c2597`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)）— 彻底根治「开机 15 分钟内 iPhone 隔空投送搜不到 Mac」与 RPA 轮换 `STATUS 712`**：
+  - **根因彻底清除**：ThinkBook 16p 内置 AzureWave 集成摄像头（`13D3:54BF`，`bDeviceClass = 0xEF`）与 MediaTek 蓝牙共享 VID `0x13D3`，开机 0.83 秒摄像头 UVC 控制请求曾误匹配 `isMediaTekBluetooth()` 并冲空 `hciState` 中真实 RPA，导致广播地址与 `NearbyInfo AuthTag` 失配（需死等 15 分钟轮换才可见）。现新增 **`hasBluetoothInterfaceSignature()`** 严格校验 USB Bluetooth HCI 接口三元组 `E0 01 01`，彻底排除摄像头误匹配；
+  - **BT Core Spec 规范扫描保护**：发送 `0x2005`（`LE_Set_Random_Address`）前后自动暂停/恢复活跃 LE 扫描，同步根除 15 分钟 RPA 轮换时的 `STATUS 712`；
+  - **冷重启实机验收**（macOS 26.7.5 `25G450`）：开机 **16 秒**在「仅限联系人」下即收到 `NeedsCLink` 并一次精确命中 `selfAuthTag`（无需等待、无需手动切换访达），`BTLEAdvFallbackAddresses` 归零；开机 3 分钟内双向实测 **`1.62 GB`**（`714 MB RX + 907 MB TX`）零错零丢包，完整保住 `35.84 MB/s` AirDrop TX 与 `-mtkbtaltmac`。
+- **启动提速 ~22 秒**：将 `config.plist` 中 `Kernel -> Quirks -> SetApfsTrimTimeout` 由 `-1` 调整为 **`0`**，跳过开机阶段 APFS `spaceman_scan_free_blocks` 固定阻塞进度条的 ~22.5 秒耗时（不影响系统运行期正常 TRIM，显著缩短无 `-v` 启动等待感）。
+- 完整保留 `v1.2.7` 全部特性（AirDrop TX 45× 提速至 35.84 MB/s、`-mtkbtaltmac` 双系统蓝牙 MAC 隔离、`MtkBtReset.efi` 双向热重启根治、26.7.5+ 泛化 ABI 与 5 GHz WPA3 热点），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.5`**。
+
+**English Changelog**:
+- **Updated `BTLEAdvFixup.kext` v0.9.13 ([`Yangcheng811/ForbiddenItlwm@39c2597`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)) — Eliminates Cold-Boot iPhone AirDrop Discovery Failures & 15-Min RPA Rotation `STATUS 712`**:
+  - **Root Cause Fixed**: The built-in AzureWave webcam (`13D3:54BF`, `bDeviceClass = 0xEF`) shares VID `0x13D3` with MediaTek Bluetooth; UVC requests 0.83 s after boot previously false-matched `isMediaTekBluetooth()` and wiped real RPAs in `hciState`, breaking `NearbyInfo AuthTag` verification until the 15-minute RPA rotation. Added **`hasBluetoothInterfaceSignature()`** strictly verifying the USB Bluetooth HCI triplet `E0 01 01`;
+  - **Spec-Compliant LE Scan Pause**: Pauses/resumes active LE scanning around `0x2005` (`LE_Set_Random_Address`) per BT Core Spec Vol 4 Part E §7.8.4, eliminating `STATUS 712` on 15-minute RPA rotation;
+  - **Cold-Boot Verified** (macOS 26.7.5 `25G450`): iPhone matches `selfAuthTag` in **16 s** from cold boot under Contacts Only (`BTLEAdvFallbackAddresses = 0`, zero Finder toggling), with **`1.62 GB`** bidirectional AirDrop (`714 MB RX + 907 MB TX`) verified at zero errors/drops.
+- **~22 s Faster Boot**: Changed `Kernel -> Quirks -> SetApfsTrimTimeout` from `-1` to **`0`**, removing the ~22.5 s boot-time APFS `spaceman_scan_free_blocks` progress-bar stall (runtime TRIM remains unaffected).
+- Includes all `v1.2.7` features (45× 35.84 MB/s AirDrop TX, `-mtkbtaltmac`, `MtkBtReset.efi`, 26.7.5+ ABI, 5 GHz WPA3 hotspot) and bundles **`ThinkBook 16p G6 Toolbox v3.1.5`**.
+
 ### `v1.2.7`
-<!-- tb-efi: tag=v1.2.7 channel=discrete prerelease=false deprecated=false published=2026-12-26T14:16:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.7/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.7-EFI.zip efi_sha256=cbe8c04e74ac2bae5e891ee630eea4b2b6f4c450b4d2b7392565881eb5e853a4 -->
-- **更新时间 / Published**: `2026-12-26 14:16 +08:00` · **最新正式版 / Latest**
-- **下载 / Download**: [GitHub Release (`v1.2.7`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.7) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.7)
+<!-- tb-efi: tag=v1.2.7 channel=discrete prerelease=false deprecated=false published=2026-12-26T14:16:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.7.zip efi_sha256=cbe8c04e74ac2bae5e891ee630eea4b2b6f4c450b4d2b7392565881eb5e853a4 -->
+- **更新时间 / Published**: `2026-12-26 14:16 +08:00`
+- **下载 / Download**: [v1.2.7.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.7.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.7)
 - **EFI Tree SHA-256**: `cbe8c04e74ac2bae5e891ee630eea4b2b6f4c450b4d2b7392565881eb5e853a4`
 
 **中文更新日志**：
@@ -338,10 +360,28 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.0.7.1-igpu`
+<!-- tb-efi: tag=v1.0.7.1-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T16:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.7.1-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.7.1-igpu-EFI.zip efi_sha256=fa156394a0e009a465db0580deda24926ed064bdf68ccae9d883c2ec569704b6 -->
+- **更新时间 / Published**: `2026-12-26 16:18 +08:00` · **最新核显双卡正式版 / Latest iGPU**
+- **下载 / Download**: [GitHub Release (`v1.0.7.1-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.7.1-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.7.1-igpu)
+- **EFI Tree SHA-256**: `fa156394a0e009a465db0580deda24926ed064bdf68ccae9d883c2ec569704b6`
+
+**中文更新日志**：
+- **同步主分支 `v1.2.7.1` 升级 `BTLEAdvFixup.kext` v0.9.13（[`ForbiddenItlwm@39c2597`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)）与 `SetApfsTrimTimeout = 0`**：
+  - 新增 `hasBluetoothInterfaceSignature()` 严格校验 USB Bluetooth HCI 三元组 `E0 01 01`，彻底排除内置 AzureWave 摄像头（`13D3:54BF`）误匹配清空蓝牙 RPA，**冷重启开机 16 秒即在「仅限联系人」下被 iPhone 隔空投送秒发现**（`BTLEAdvFallbackAddresses` 归零），并在 `0x2005` 前后暂停/恢复 LE 扫描消除 15 分钟轮换 `STATUS 712`；
+  - 将 `Kernel -> Quirks -> SetApfsTrimTimeout` 由 `-1` 设为 **`0`**，每次开机立省 ~22.5 秒 APFS TRIM 阻塞耗时（不影响运行期正常 TRIM）。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）+ NullMoth v3.4.1（RTX 5060）双显卡共存、`v1.2.7` AirDrop TX 35.84 MB/s 45× 提速、`-mtkbtaltmac`、`MtkBtReset.efi`、`ThinkBookVPC` v1.5.0（`Fn + Q`）与 **`ThinkBook 16p G6 Toolbox v3.1.5`**。
+
+**English Changelog**:
+- **Synced `BTLEAdvFixup.kext` v0.9.13 ([`ForbiddenItlwm@39c2597`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)) & `SetApfsTrimTimeout = 0` from `v1.2.7.1`**:
+  - Added `hasBluetoothInterfaceSignature()` (`E0 01 01` USB BT HCI triplet check) preventing built-in AzureWave webcam (`13D3:54BF`) false-matching from wiping Bluetooth RPAs—enabling **16 s cold-boot iPhone AirDrop discovery under Contacts Only** (`BTLEAdvFallbackAddresses = 0`)—plus spec-compliant LE scan pause/resume around `0x2005`;
+  - Set `Kernel -> Quirks -> SetApfsTrimTimeout = 0` to eliminate the ~22.5 s boot-time APFS TRIM stall without affecting runtime TRIM.
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M 240 Hz / ProMotion) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence, `v1.2.7` 35.84 MB/s AirDrop TX, `-mtkbtaltmac`, `MtkBtReset.efi`, `ThinkBookVPC` v1.5.0 (`Fn + Q`), and bundled **`ThinkBook 16p G6 Toolbox v3.1.5`**.
+
 ### `v1.0.7-igpu`
-<!-- tb-efi: tag=v1.0.7-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T14:16:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.7-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.7-igpu-EFI.zip efi_sha256=7850403f44201f0d7d6aa792b898abc1d6064a8d8835f5f6db38c0f96156e604 -->
-- **更新时间 / Published**: `2026-12-26 14:16 +08:00` · **最新核显双卡正式版 / Latest iGPU**
-- **下载 / Download**: [GitHub Release (`v1.0.7-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.7-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.7-igpu)
+<!-- tb-efi: tag=v1.0.7-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T14:16:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.7-igpu.zip efi_sha256=7850403f44201f0d7d6aa792b898abc1d6064a8d8835f5f6db38c0f96156e604 -->
+- **更新时间 / Published**: `2026-12-26 14:16 +08:00`
+- **下载 / Download**: [v1.0.7-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.7-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.7-igpu)
 - **EFI Tree SHA-256**: `7850403f44201f0d7d6aa792b898abc1d6064a8d8835f5f6db38c0f96156e604`
 
 **中文更新日志**：
