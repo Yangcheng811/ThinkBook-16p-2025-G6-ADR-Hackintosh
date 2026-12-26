@@ -26,14 +26,14 @@
 ## 分支与发布版本（如何选择分支？）
 
 > [!TIP]
-> **AMD Radeon 610M 核显 + RTX 5060 双显卡分支最新正式版 [`v1.0.6.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.6.1-igpu)**（驱动源码 [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）
+> **AMD Radeon 610M 核显 + RTX 5060 双显卡分支最新正式版 [`v1.0.7-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.7-igpu)**（驱动源码 [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）
 >
-> 如需在 **BIOS 混合模式** 下使用 **AMD Radeon 610M + RTX 5060 双显卡协同**，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支并下载正式版 [`v1.0.6.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.6.1-igpu)。
+> 如需在 **BIOS 混合模式** 下使用 **AMD Radeon 610M + RTX 5060 双显卡协同**，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支并下载正式版 [`v1.0.7-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.7-igpu)。
 > *（注：旧测试版 `v0.3.1-alpha` 与驱动源码 `v0.1.0-alpha` 存在 `MacBookPro16,1` 开机黑屏、系统设置卡死等严重 Bug，请勿再使用。）*
 
 | 对比维度 | **`main`** *（默认 · 独显直连主力版）* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *（核显双卡正式版）* |
 |---|---|---|
-| **最新正式版** | [`v1.2.6.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.6.1) *（`-mtkbtaltmac` 双系统蓝牙 MAC 隔离 + `MtkBtReset.efi` 热重启根治）* | [`v1.0.6.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.6.1-igpu) *（同步双系统蓝牙 MAC 隔离与热重启根治）* |
+| **最新正式版** | [`v1.2.7`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.7) *（AirDrop TX 45× 提速至 35.84 MB/s + 双系统蓝牙完美闭环）* | [`v1.0.7-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.7-igpu) *（同步 AirDrop TX 35.84 MB/s 极速版与双系统蓝牙闭环）* |
 | **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
 | **桌面与系统动画** | **RTX 5060（8 GB 显存）全程原生接管 `WindowServer` 与全部动画** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
 | **多窗口与高刷体验** | **极佳**（240 Hz + 多开几十个窗口 + 动态壁纸全程丝滑） | 轻中度办公流畅；**16 GB 内存 + 1 GB UMA 下多开重度窗口或动态壁纸时 2-CU 动画会掉帧**（建议 120 Hz + 静态壁纸） |
@@ -84,7 +84,7 @@
 | **独立显卡** | NVIDIA GeForce RTX 5060 Laptop GPU (`10DE:2D59`, 8 GB) | 正常 | **Metal 3 硬件加速**（通过 NullMoth v3.4.1 驱动） |
 | **核显** | AMD Radeon 610M (`1002:164E`) | 已屏蔽（`main`） | `main` 分支通过 `DeviceProperties` 注入 `disable-gpu` 屏蔽；核显双卡正式版请见 [`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx) 分支（[`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)） |
 | **内置屏幕** | CSOT `MNG007DA6-2` (2560×1600, eDP, 独显直连) | 正常 | 亮度和 `F5`/`F6` 快捷键可用（见下方已知限制） |
-| **无线网卡** | MediaTek Wi-Fi 7 MT7925 (`14C3:7925`, `17AA:E0FF`) | 正常 | `WTLWireless.kext` v0.15.5 + `WTLWirelessNative.kext`（**26.7.4 原生 Wi-Fi、iPhone 个人热点及 80 MHz VHT 双向隔空投送**，[AWDL 源码](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)） |
+| **无线网卡** | MediaTek Wi-Fi 7 MT7925 (`14C3:7925`, `17AA:E0FF`) | 正常 | `WTLWireless.kext` v0.15.5 + `WTLWirelessNative.kext`（**26.7.5+ 原生 Wi-Fi、5 GHz WPA3-SAE 个人热点及 80 MHz VHT 2×2 双向隔空投送，Mac → iPhone 实测 35.84 MB/s**，[AWDL 源码](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)） |
 | **蓝牙** | MediaTek Bluetooth (`0489:E111`) | 正常 | `MtkBtReset.efi`（OpenCore 预引导 CONNV3 复位，根治 Windows ↔ macOS 双向热重启掉蓝牙，源码见 `Scripts/MtkBtReset/`）+ `WTLWirelessBt` v0.15.5（`-mtkbtaltmac` 纯 RAM 独立 MAC 隔离，根治双系统 AirPods 密钥互踢）+ `BlueToolFixup` v2.7.2 + `LegionBtFix` v0.3.0 + `BTLEAdvFixup` v0.9.13（[MT7925 BLE 广播与冷启修复](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0） |
 | **声卡** | Realtek ALC3287 / ALC257 (`10EC:0257`, `17AA:3E22`, AMD `1022:15E3`) | 正常 | **`SimpleHDA` v1.0.3 + `AppleALC` v1.9.9**（`layout-id = 18` + `nmxaudio=2`），内置双扬声器 & 3.5mm 耳机自动切换均正常 |
 | **HDMI/DP 音频** | NVIDIA High Definition Audio (`10DE:22EB`) | 正常 | `NMXAudio.kext`（`nmxaudio=2` 仅接管 NVIDIA HDMI/DP） |
