@@ -120,8 +120,14 @@ Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael
 
 ---
 
-## Credits
+## Contributors & Credits
 
+### Project Contributors
+- **[@Yangcheng811](https://github.com/Yangcheng811)** — Project author, hardware testing & maintenance on Lenovo ThinkBook 16p 2025 (G6 ADR / `21U0`)
+- **Google Antigravity (Gemini)** — Co-developed EFI bring-up, iGPU driver porting, SMU/VRAM engineering, release automation & bilingual documentation
+- **OpenAI Codex** — Co-investigated `CoreDisplay` / `AppleBacklight` / `NVRMFB` binary reverse-engineering and authored the pure-EFI minimum-brightness floor fix (`-rmbprobefloor`)
+
+### Open-Source Credits
 - Upstream iGPU bring-up architecture: [caoshiyuan0211-blip / winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) (`RembrandtGfx`)
 - 2-CU `GE_PC_ALLOC` & `alloclow` VRAM fallback references: RLuf 610M patches & `wzh4869/Radeon-680M-Hackintosh`
 - Full platform credits & component licenses: see `LICENSES/` and [`main` README](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/blob/main/README.md).

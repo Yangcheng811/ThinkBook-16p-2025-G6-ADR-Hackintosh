@@ -120,8 +120,14 @@
 
 ---
 
-## 致谢（Credits）
+## 贡献者与致谢（Contributors & Credits）
 
+### 项目贡献者
+- **[@Yangcheng811](https://github.com/Yangcheng811)** — 项目发起人、ThinkBook 16p 2025（G6 ADR / `21U0`）实机调试与维护
+- **Google Antigravity（Gemini 反重力）** — 深度协作完成 EFI 适配、核显驱动移植、SMU/显存优化、发布流程与中英双语文档
+- **OpenAI Codex** — 深度协作完成 `CoreDisplay` / `AppleBacklight` / `NVRMFB` 二进制逆向分析与核显最低亮度黑屏纯 EFI 修复补丁（`-rmbprobefloor`）
+
+### 开源致谢
 - 上游核显驱动架构：[caoshiyuan0211-blip / winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh)（`RembrandtGfx`）
 - 2-CU `GE_PC_ALLOC` 与 `alloclow` 显存回退参考：RLuf 610M patches & `wzh4869/Radeon-680M-Hackintosh`
 - 其余平台组件与开源许可：见 `LICENSES/` 目录及 [`main` 分支文档](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/blob/main/README.zh-CN.md)。
