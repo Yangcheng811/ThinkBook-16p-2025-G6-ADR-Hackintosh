@@ -237,6 +237,7 @@
 ### 项目贡献者
 - **[@Yangcheng811](https://github.com/Yangcheng811)** — 项目发起人、ThinkBook 16p 2025（G6 ADR / `21U0`）实机调试与维护
 - **Google Antigravity（Gemini 反重力）** — 深度协作完成 EFI 适配、ACPI/DSDT 补丁分析、驱动排障、发布流程与中英双语文档
+- **OpenAI Codex** — 深度协作完成 `CoreDisplay` / `AppleBacklight` / `NVRMFB` 二进制逆向分析与核显最低亮度黑屏纯 EFI 修复补丁（`-rmbprobefloor`）
 
 ### 开源致谢与许可
 

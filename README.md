@@ -236,6 +236,7 @@ Before the RTX 5060 driver is installed, macOS 26 cannot render the initial Setu
 ### Project Contributors
 - **[@Yangcheng811](https://github.com/Yangcheng811)** — Project author, hardware testing & maintenance on Lenovo ThinkBook 16p 2025 (G6 ADR / `21U0`)
 - **Google Antigravity (Gemini)** — Co-developed EFI bring-up, ACPI/DSDT patching, driver troubleshooting, release automation & bilingual documentation
+- **OpenAI Codex** — Co-investigated `CoreDisplay` / `AppleBacklight` / `NVRMFB` binary reverse-engineering and authored the pure-EFI minimum-brightness floor fix (`-rmbprobefloor`)
 
 ### Open-Source Credits & Licenses
 
