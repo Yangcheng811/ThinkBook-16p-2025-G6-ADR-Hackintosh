@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.7.1` / `v1.0.7.1-igpu`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.7.1` / `v1.0.8-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook 16p G6 Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook 16p G6 Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -360,10 +360,30 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.0.8-igpu`
+<!-- tb-efi: tag=v1.0.8-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-27T23:58:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.8-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.8-igpu-EFI.zip efi_sha256=a5562084a469feeb3150bd801e1bcc62c6dcf0c14d06058562be297dff5ab25d -->
+- **更新时间 / Published**: `2026-12-27 23:58 +08:00` · **最新核显双卡正式版 / Latest iGPU**
+- **下载 / Download**: [GitHub Release (`v1.0.8-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.8-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.8-igpu)
+- **EFI Tree SHA-256**: `a5562084a469feeb3150bd801e1bcc62c6dcf0c14d06058562be297dff5ab25d`
+
+**中文更新日志**：
+- **升级 `RembrandtGfx.kext` 至 [`v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0)（`raphael-610m-gfx@ec34d7e`）— 纯 EFI 根治核显最低亮度黑屏 + SMU 锁底频流畅度优化**：
+  - **纯 EFI 修复最低亮度黑屏（`-rmbprobefloor`，CSOT `0e77:1659` 专属）**：查明 0 格「黑屏但背光未熄」根因为 `CoreDisplay` 写 `brightness-probe = 0` → `linear-brightness-probe = 6590` → 归一化 `0` → `SetLinearBrightness(0)` 压黑像素。现仅在面板 `0e77:1659` 且活动视频流开启、非关屏/非断电时将 `brightness-probe 0 -> 1`（`7405` / `0.013826`），冷启动实机验收 **0 格微亮不黑屏、滑块无闪黑/回跳、零用户态常驻依赖**，不屏蔽任何 `BL_OFF` / DPMS / 睡眠断电指令；
+  - **SMU 13.0.5 `GFXCLK` 底频优化（`rmbmingfxclk=1600`）**：新增 `PPSMC_MSG_SetSoftMinGfxclk` / `GetGfxclkFrequency` 控制接口与开机参数 `rmbmingfxclk=1600`，消除 610M 空载 `600 MHz` 爬频延迟，轻中度桌面交互流畅度明显提升（可通过 `sysctl debug.rmb_gfxclk` / `debug.rmb_min_gfxclk` 实时查看与调节）；
+  - **小 UMA 显存诊断与默认关闭的实验性 GTT 溢流钩子**：暴露 `debug.rmb_alloclow_*` / `debug.rmb_alloclarge_*` 计数并预置默认关闭（`debug.rmb_gttoverflow=0`）的 `IOAccelResource2::allocMemory` 实验性研究钩子（零副作用）。
+- 完整保留 `v1.0.7.1-igpu` 全部特性（冷启 16 s iPhone 隔空投送秒发现、35.84 MB/s AirDrop TX、`-mtkbtaltmac`、`MtkBtReset.efi`、`SetApfsTrimTimeout = 0`、240 Hz + ProMotion、关于本机双卡显示与 RTX 5060 共存），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.5.1`**（原生 `URLSession` 下载管线防断流卡死 + 实时进度条与取消按钮）。
+
+**English Changelog**:
+- **Updated `RembrandtGfx.kext` to [`v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0) (`raphael-610m-gfx@ec34d7e`) — Pure-EFI Minimum Brightness Fix & SMU `GFXCLK` Floor**:
+  - **Pure-EFI Minimum Brightness Blackout Fix (`-rmbprobefloor`, CSOT `0e77:1659`)**: Root-caused 0-step blackout (backlight lit, pixels dimmed to black) to `CoreDisplay` writing `brightness-probe = 0` → `linear-brightness-probe = 6590` → normalized `0` → `SetLinearBrightness(0)`. Clamps `brightness-probe 0 -> 1` (`7405` / linear `0.013826`) strictly for panel `0e77:1659` only while the video stream is active and no power-off is pending — cold-boot verified dimly visible at 0 with zero slider flicker, zero user-space daemons, and zero interference with display sleep/DPMS/shutdown;
+  - **SMU 13.0.5 `GFXCLK` Floor (`rmbmingfxclk=1600`)**: Adds `PPSMC_MSG_SetSoftMinGfxclk` / `GetGfxclkFrequency` and sets `rmbmingfxclk=1600` at boot to eliminate 610M's `600 MHz` idle ramp-up lag, noticeably improving desktop responsiveness (`sysctl debug.rmb_gfxclk` / `debug.rmb_min_gfxclk`);
+  - **Small-UMA Telemetry & Opt-In GTT Overflow Hook**: Adds `debug.rmb_alloclow_*` / `debug.rmb_alloclarge_*` telemetry and an off-by-default (`debug.rmb_gttoverflow=0`) `IOAccelResource2::allocMemory` research hook with zero side effects.
+- Preserves all `v1.0.7.1-igpu` features (16 s cold-boot AirDrop discovery, 35.84 MB/s AirDrop TX, `-mtkbtaltmac`, `MtkBtReset.efi`, `SetApfsTrimTimeout = 0`, 240 Hz + ProMotion, dual-GPU About This Mac & RTX 5060 coexistence) and bundles **`ThinkBook 16p G6 Toolbox v3.1.5.1`**.
+
 ### `v1.0.7.1-igpu`
-<!-- tb-efi: tag=v1.0.7.1-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T16:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.7.1-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.7.1-igpu-EFI.zip efi_sha256=fa156394a0e009a465db0580deda24926ed064bdf68ccae9d883c2ec569704b6 -->
-- **更新时间 / Published**: `2026-12-26 16:18 +08:00` · **最新核显双卡正式版 / Latest iGPU**
-- **下载 / Download**: [GitHub Release (`v1.0.7.1-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.7.1-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.7.1-igpu)
+<!-- tb-efi: tag=v1.0.7.1-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T16:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.7.1-igpu.zip efi_sha256=fa156394a0e009a465db0580deda24926ed064bdf68ccae9d883c2ec569704b6 -->
+- **更新时间 / Published**: `2026-12-26 16:18 +08:00`
+- **下载 / Download**: [v1.0.7.1-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.7.1-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.7.1-igpu)
 - **EFI Tree SHA-256**: `fa156394a0e009a465db0580deda24926ed064bdf68ccae9d883c2ec569704b6`
 
 **中文更新日志**：

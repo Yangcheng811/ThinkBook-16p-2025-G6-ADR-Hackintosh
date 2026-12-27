@@ -26,14 +26,14 @@
 ## Branches & Releases (Which Branch Should I Choose?)
 
 > [!TIP]
-> **AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch Latest Stable: [`v1.0.7.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.7.1-igpu)** (Driver source: [`raphael-610m-gfx v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0))
+> **AMD Radeon 610M iGPU + RTX 5060 Dual-GPU Branch Latest Stable: [`v1.0.8-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.8-igpu)** (Driver source: [`raphael-610m-gfx v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0))
 >
-> To run **AMD Radeon 610M + RTX 5060 Dual-GPU in BIOS Hybrid Mode**, switch to the **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the stable **[`v1.0.7.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.7.1-igpu)** package.
+> To run **AMD Radeon 610M + RTX 5060 Dual-GPU in BIOS Hybrid Mode**, switch to the **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** branch and download the stable **[`v1.0.8-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.8-igpu)** package.
 > *(Note: Older `v0.3.1-alpha` and `raphael-610m-gfx v0.1.0-alpha` contain severe bugs including `MacBookPro16,1` boot black screen and System Settings freezes — do not use them.)*
 
 | Aspect | **`main`** *(Default · dGPU-Direct Daily Driver)* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *(Hybrid Dual-GPU Stable)* |
 |---|---|---|
-| **Latest Stable Release** | [`v1.2.7.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.7.1) *(16 s Cold-Boot AirDrop Discovery + 35.84 MB/s + 22 s Faster Boot)* | [`v1.0.7.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.7.1-igpu) *(Synced Cold-Boot AirDrop, 35.84 MB/s & 22 s Faster Boot)* |
+| **Latest Stable Release** | [`v1.2.7.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.7.1) *(16 s Cold-Boot AirDrop Discovery + 35.84 MB/s + 22 s Faster Boot)* | [`v1.0.8-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.8-igpu) *(Pure-EFI Min-Brightness Fix + SMU 1600 MHz Floor)* |
 | **BIOS Graphics Mode** | **Discrete Graphics (dGPU Direct)** | **Hybrid Graphics (Switchable)** |
 | **Desktop & Animations** | **RTX 5060 (8 GB VRAM) drives `WindowServer` & all animations natively** | AMD 610M (2 CU / shared UMA) drives built-in eDP compositing; Metal compute & video decode offload to RTX 5060 |
 | **Heavy Multi-App Smoothness** | **Best** (silky 240 Hz even with dozens of windows & live wallpapers) | Smooth for light–medium workloads; **on 16 GB RAM + 1 GB UMA, heavy multi-window / live wallpapers can stutter on 2 CUs** (120 Hz + static wallpaper recommended) |
@@ -48,7 +48,7 @@
 - **Verified & Fixed in `igpu-610m-rembrandtgfx` (`v1.0.0-igpu`)**:
   - Fixed `MacBookPro16,1` `displaypolicyd` GMUX boot black screen, 2-CU `GE_PC_ALLOC` (Metal + OpenGL) System Settings freezes / `?` icons, `collect_stb` 40 s watchdog deadlocks, and DarkWake ~21 s blackouts;
   - Includes zero-disk-modification **native Dual-GPU display in About This Mac**, real `AMD Radeon 610M` name, `alloclow / allocboth` VRAM fallback, native **240 Hz + ProMotion (60–240 Hz VRR)** via eDP DSC, **native bidirectional MT7925 AirDrop**, and **`MacBookPro16,1` Low Power Mode**;
-  - **Driver Source Code**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) ([`v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)).
+  - **Driver Source Code**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) ([`v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0)).
 - **Version Archive**: The Releases page only displays the latest stable release per branch. Browse or download all historical releases in **[Version History (`VERSIONS.md`)](VERSIONS.md)**.
 
 ---
