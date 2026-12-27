@@ -23,7 +23,7 @@
   - **BT Core Spec 规范扫描保护**：发送 `0x2005`（`LE_Set_Random_Address`）前后自动暂停/恢复活跃 LE 扫描，同步根除 15 分钟 RPA 轮换时的 `STATUS 712`；
   - **冷重启实机验收**（macOS 26.7.5 `25G450`）：开机 **16 秒**在「仅限联系人」下即收到 `NeedsCLink` 并一次精确命中 `selfAuthTag`（无需等待、无需手动切换访达），`BTLEAdvFallbackAddresses` 归零；开机 3 分钟内双向实测 **`1.62 GB`**（`714 MB RX + 907 MB TX`）零错零丢包，完整保住 `35.84 MB/s` AirDrop TX 与 `-mtkbtaltmac`。
 - **启动提速 ~22 秒**：将 `config.plist` 中 `Kernel -> Quirks -> SetApfsTrimTimeout` 由 `-1` 调整为 **`0`**，跳过开机阶段 APFS `spaceman_scan_free_blocks` 固定阻塞进度条的 ~22.5 秒耗时（不影响系统运行期正常 TRIM，显著缩短无 `-v` 启动等待感）。
-- 完整保留 `v1.2.7` 全部特性（AirDrop TX 45× 提速至 35.84 MB/s、`-mtkbtaltmac` 双系统蓝牙 MAC 隔离、`MtkBtReset.efi` 双向热重启根治、26.7.5+ 泛化 ABI 与 5 GHz WPA3 热点），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.5`**。
+- 完整保留 `v1.2.7` 全部特性（AirDrop TX 45× 提速至 35.84 MB/s、`-mtkbtaltmac` 双系统蓝牙 MAC 隔离、`MtkBtReset.efi` 双向热重启根治、26.7.5+ 泛化 ABI 与 5 GHz WPA3 热点），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.5.1`**（原生 `URLSession` 下载管线防断流卡死 + 实时进度条与取消按钮）。
 
 **English Changelog**:
 - **Updated `BTLEAdvFixup.kext` v0.9.13 ([`Yangcheng811/ForbiddenItlwm@39c2597`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)) — Eliminates Cold-Boot iPhone AirDrop Discovery Failures & 15-Min RPA Rotation `STATUS 712`**:
@@ -31,7 +31,7 @@
   - **Spec-Compliant LE Scan Pause**: Pauses/resumes active LE scanning around `0x2005` (`LE_Set_Random_Address`) per BT Core Spec Vol 4 Part E §7.8.4, eliminating `STATUS 712` on 15-minute RPA rotation;
   - **Cold-Boot Verified** (macOS 26.7.5 `25G450`): iPhone matches `selfAuthTag` in **16 s** from cold boot under Contacts Only (`BTLEAdvFallbackAddresses = 0`, zero Finder toggling), with **`1.62 GB`** bidirectional AirDrop (`714 MB RX + 907 MB TX`) verified at zero errors/drops.
 - **~22 s Faster Boot**: Changed `Kernel -> Quirks -> SetApfsTrimTimeout` from `-1` to **`0`**, removing the ~22.5 s boot-time APFS `spaceman_scan_free_blocks` progress-bar stall (runtime TRIM remains unaffected).
-- Includes all `v1.2.7` features (45× 35.84 MB/s AirDrop TX, `-mtkbtaltmac`, `MtkBtReset.efi`, 26.7.5+ ABI, 5 GHz WPA3 hotspot) and bundles **`ThinkBook 16p G6 Toolbox v3.1.5`**.
+- Includes all `v1.2.7` features (45× 35.84 MB/s AirDrop TX, `-mtkbtaltmac`, `MtkBtReset.efi`, 26.7.5+ ABI, 5 GHz WPA3 hotspot) and bundles **`ThinkBook 16p G6 Toolbox v3.1.5.1`** (native `URLSession` downloader with stall watchdog, live progress bar & cancel button).
 
 ### `v1.2.7`
 <!-- tb-efi: tag=v1.2.7 channel=discrete prerelease=false deprecated=false published=2026-12-26T14:16:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.7.zip efi_sha256=cbe8c04e74ac2bae5e891ee630eea4b2b6f4c450b4d2b7392565881eb5e853a4 -->
@@ -370,13 +370,13 @@
 - **同步主分支 `v1.2.7.1` 升级 `BTLEAdvFixup.kext` v0.9.13（[`ForbiddenItlwm@39c2597`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)）与 `SetApfsTrimTimeout = 0`**：
   - 新增 `hasBluetoothInterfaceSignature()` 严格校验 USB Bluetooth HCI 三元组 `E0 01 01`，彻底排除内置 AzureWave 摄像头（`13D3:54BF`）误匹配清空蓝牙 RPA，**冷重启开机 16 秒即在「仅限联系人」下被 iPhone 隔空投送秒发现**（`BTLEAdvFallbackAddresses` 归零），并在 `0x2005` 前后暂停/恢复 LE 扫描消除 15 分钟轮换 `STATUS 712`；
   - 将 `Kernel -> Quirks -> SetApfsTrimTimeout` 由 `-1` 设为 **`0`**，每次开机立省 ~22.5 秒 APFS TRIM 阻塞耗时（不影响运行期正常 TRIM）。
-- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）+ NullMoth v3.4.1（RTX 5060）双显卡共存、`v1.2.7` AirDrop TX 35.84 MB/s 45× 提速、`-mtkbtaltmac`、`MtkBtReset.efi`、`ThinkBookVPC` v1.5.0（`Fn + Q`）与 **`ThinkBook 16p G6 Toolbox v3.1.5`**。
+- 完整保留 `RembrandtGfx` v1.0.0（Radeon 610M 240Hz/ProMotion）+ NullMoth v3.4.1（RTX 5060）双显卡共存、`v1.2.7` AirDrop TX 35.84 MB/s 45× 提速、`-mtkbtaltmac`、`MtkBtReset.efi`、`ThinkBookVPC` v1.5.0（`Fn + Q`）与 **`ThinkBook 16p G6 Toolbox v3.1.5.1`**（原生 `URLSession` 下载管线防断流卡死 + 实时进度条与取消按钮）。
 
 **English Changelog**:
 - **Synced `BTLEAdvFixup.kext` v0.9.13 ([`ForbiddenItlwm@39c2597`](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)) & `SetApfsTrimTimeout = 0` from `v1.2.7.1`**:
   - Added `hasBluetoothInterfaceSignature()` (`E0 01 01` USB BT HCI triplet check) preventing built-in AzureWave webcam (`13D3:54BF`) false-matching from wiping Bluetooth RPAs—enabling **16 s cold-boot iPhone AirDrop discovery under Contacts Only** (`BTLEAdvFallbackAddresses = 0`)—plus spec-compliant LE scan pause/resume around `0x2005`;
   - Set `Kernel -> Quirks -> SetApfsTrimTimeout = 0` to eliminate the ~22.5 s boot-time APFS TRIM stall without affecting runtime TRIM.
-- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M 240 Hz / ProMotion) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence, `v1.2.7` 35.84 MB/s AirDrop TX, `-mtkbtaltmac`, `MtkBtReset.efi`, `ThinkBookVPC` v1.5.0 (`Fn + Q`), and bundled **`ThinkBook 16p G6 Toolbox v3.1.5`**.
+- Preserves full **`RembrandtGfx` v1.0.0** (Radeon 610M 240 Hz / ProMotion) + **NullMoth v3.4.1** (RTX 5060) dual-GPU coexistence, `v1.2.7` 35.84 MB/s AirDrop TX, `-mtkbtaltmac`, `MtkBtReset.efi`, `ThinkBookVPC` v1.5.0 (`Fn + Q`), and bundled **`ThinkBook 16p G6 Toolbox v3.1.5.1`** (native `URLSession` downloader with stall watchdog, live progress bar & cancel button).
 
 ### `v1.0.7-igpu`
 <!-- tb-efi: tag=v1.0.7-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-26T14:16:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.7-igpu.zip efi_sha256=7850403f44201f0d7d6aa792b898abc1d6064a8d8835f5f6db38c0f96156e604 -->
