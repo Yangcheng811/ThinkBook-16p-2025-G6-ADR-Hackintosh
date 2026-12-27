@@ -1,15 +1,15 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M Dual-GPU Stable (`RembrandtGfx`, `v1.0.7.1-igpu`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M Dual-GPU Stable (`RembrandtGfx`, `v1.0.8-igpu`)
 
 <p align="center">
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 > [!CAUTION]
-> **Severe Bugs in Previous `v0.3.1-alpha` (and `raphael-610m-gfx` `v0.1.0-alpha`) — Please Upgrade to `v1.0.7.1-igpu`!**
+> **Severe Bugs in Previous `v0.3.1-alpha` (and `raphael-610m-gfx` `v0.1.0-alpha`) — Please Upgrade to `v1.0.8-igpu`!**
 > `v0.3.1-alpha` lacked the `displaypolicyd` GMUX bypass for `MacBookPro16,1` (causing a **backlight-on black screen at boot**), as well as the 2-CU `GE_PC_ALLOC` Metal/OpenGL fix and `alloclow` VRAM fallback (causing System Settings freezes and `?` icons). All of these severe bugs are fixed starting in `v1.0.0-igpu` (`RembrandtGfx v1.0.0`).
 
-> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Stable Release `v1.0.7.1-igpu`)**
-> - This branch provides the **stable OpenCore 1.0.9 EFI for BIOS Hybrid Graphics Mode** on the **Lenovo ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)**, driving the **AMD Radeon 610M (`1002:164e`) iGPU** via our custom-ported **`RembrandtGfx.kext` `v1.0.0`** ([source: `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)) alongside **NullMoth 3.1 / 3.4.1** for the **NVIDIA GeForce RTX 5060 Laptop GPU**.
+> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Stable Release `v1.0.8-igpu`)**
+> - This branch provides the **stable OpenCore 1.0.9 EFI for BIOS Hybrid Graphics Mode** on the **Lenovo ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)**, driving the **AMD Radeon 610M (`1002:164e`) iGPU** via our custom-ported **`RembrandtGfx.kext` `v1.1.0`** ([source: `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)) alongside **NullMoth 3.1 / 3.4.1** for the **NVIDIA GeForce RTX 5060 Laptop GPU**.
 > - Looking for **RTX 5060 Discrete-Direct mode (full dGPU-driven 240 Hz desktop animations & rendering)**? Switch to the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) branch (latest stable [`v1.2.7.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.7.1)).
 > - **SMBIOS Sanitized**: `PlatformInfo > Generic` contains placeholder values — **generate your own `MacBookPro16,1` SMBIOS before booting** (**do NOT boot with the all-zero `SystemUUID`, or macOS 26 Tahoe will stall during boot**).
 > - **Version History**: Only the latest stable release per branch is kept on GitHub Releases. Browse or download all historical versions in **[Version History (`VERSIONS.md`)](VERSIONS.md)**.
@@ -20,7 +20,7 @@
 
 > **Key macOS Architecture Fact**: macOS `WindowServer` (all desktop animations, Mission Control, Dock, Liquid Glass blur) **always runs on the GPU physically wired to the built-in display** — macOS cannot offload `WindowServer` compositing to a headless dGPU in Hybrid mode. Choose the branch that matches your workflow:
 
-| Aspect | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) (`v1.2.7.1` · **dGPU-Direct Daily Driver**) | **`igpu-610m-rembrandtgfx`** (`v1.0.7.1-igpu` · **Hybrid Dual-GPU Stable**) |
+| Aspect | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) (`v1.2.7.1` · **dGPU-Direct Daily Driver**) | **`igpu-610m-rembrandtgfx`** (`v1.0.8-igpu` · **Hybrid Dual-GPU Stable**) |
 |---|---|---|
 | **BIOS Graphics Mode** | **Discrete Graphics (dGPU Direct)** | **Hybrid Graphics (Switchable)** |
 | **Desktop & Animations** | **RTX 5060 (8 GB VRAM) drives `WindowServer` & all animations natively** | AMD 610M (2 CU / shared UMA) drives built-in eDP compositing; Metal compute & video decode offload to RTX 5060 |
@@ -51,7 +51,20 @@
 
 ---
 
-## What's New in `v1.0.0-igpu` (Stable)
+## What's New in `v1.0.8-igpu` (Latest Stable)
+
+Powered by [`raphael-610m-gfx` `v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0), delivering two major iGPU usability upgrades:
+
+1. **Pure-EFI Fix for Minimum Brightness Black Screen (`-rmbprobefloor`, CSOT `MNG007DA6-2` / `0e77:1659`)**
+   - Root-caused 0-step blackout (backlight lit, pixels dimmed to black) to `CoreDisplay` writing `brightness-probe = 0` → `linear-brightness-probe = 6590` → normalized `0` → `SetLinearBrightness(0)`;
+   - With `-rmbprobefloor` enabled in `RembrandtGfx.kext v1.1.0`, `brightness-probe` `0 -> 1` (`7405` / linear `0.013826`) is clamped strictly for panel `0e77:1659` only while the active video stream is running and no power-off is pending — keeping minimum brightness dimly visible with zero flicker and zero user-space daemons while leaving display sleep/DPMS/shutdown untouched.
+2. **SMU 13.0.5 `GFXCLK` Floor (`rmbmingfxclk=1600`) & Small-UMA Telemetry**
+   - Adds `PPSMC_MSG_SetSoftMinGfxclk` / `GetGfxclkFrequency` support with default boot-arg `rmbmingfxclk=1600`, eliminating 610M's `600 MHz` idle clock-ramp stutter for noticeably smoother desktop interaction (tunable via `sysctl debug.rmb_gfxclk` / `debug.rmb_min_gfxclk`);
+   - Also exposes live `debug.rmb_alloclow_*` / `debug.rmb_alloclarge_*` counters and an off-by-default (`debug.rmb_gttoverflow=0`) experimental GTT overflow research hook.
+
+---
+
+## Core Capabilities from `v1.0.0-igpu`
 
 Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0), resolving all severe bugs from `v0.3.1-alpha`:
 
@@ -85,9 +98,8 @@ Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael
    - **16 GB RAM laptops (with Windows AAA gaming)**: Keep BIOS UMA at **`1 GB`** (leaving 15 GB for Windows), set macOS display refresh rate to **`120 Hz`**, and use a **static wallpaper** (live video wallpapers saturate 610M's 2 CUs & VRAM bandwidth);
    - **32 GB RAM laptops**: Set BIOS UMA to **`2 GB`** for much smoother multi-window animations;
    - **Heavy multitasking / full 240 Hz animations**: Use the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) **Discrete-Direct** branch instead.
-2. **Minimum Brightness Black Screen**: Setting internal panel brightness to the absolute minimum turns the backlight off; increase by one notch to restore.
-3. **ACPI S3 Sleep**: This laptop's BIOS only exposes Windows S0ix Modern Standby (no ACPI S3); use **Display Sleep only**.
-4. **RTX 5060 Online Video Green Screen / Intermittent Blackouts (NullMoth v3.4.1 / Blackwell NVDEC)**: If certain online streams (e.g., 1080p60 on Bilibili in Chrome) show a solid dark-green frame ([nvidia-macos-driver #472](https://github.com/nullmoth/nvidia-macos-driver/issues/472) / [#519](https://github.com/nullmoth/nvidia-macos-driver/issues/519)), or exhibit periodic blackouts with `NVMTL_NVENCVT=1`, run the following to disable NVDEC hardware decode (no EFI changes needed; keeps Metal rendering, 240 Hz display, and NVENC encoding intact while falling back to smooth Apple software decoding on the 16C/32T Ryzen 9 8945HX):
+2. **ACPI S3 Sleep**: This laptop's BIOS only exposes Windows S0ix Modern Standby (no ACPI S3); use **Display Sleep only**.
+3. **RTX 5060 Online Video Green Screen / Intermittent Blackouts (NullMoth v3.4.1 / Blackwell NVDEC)**: If certain online streams (e.g., 1080p60 on Bilibili in Chrome) show a solid dark-green frame ([nvidia-macos-driver #472](https://github.com/nullmoth/nvidia-macos-driver/issues/472) / [#519](https://github.com/nullmoth/nvidia-macos-driver/issues/519)), or exhibit periodic blackouts with `NVMTL_NVENCVT=1`, run the following to disable NVDEC hardware decode (no EFI changes needed; keeps Metal rendering, 240 Hz display, and NVENC encoding intact while falling back to smooth Apple software decoding on the 16C/32T Ryzen 9 8945HX):
    ```bash
    sudo sed -i '' '/^NVMTL_NVENCVT=/d;/^NVMTL_NO_NVDEC/d' /Library/GPUBundles/nvmtl/nvrm610.conf
    printf 'NVMTL_NO_NVDEC=1\nNVMTL_NO_NVDEC_HEVC=1\n' | sudo tee -a /Library/GPUBundles/nvmtl/nvrm610.conf
@@ -101,10 +113,10 @@ Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael
 
 - **`boot-args`**:
   ```text
-  -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -btleadvlocalkeys -rmbnodisklog
+  -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist -rmbnodisklog -mtkbtaltmac -rmbprobefloor rmbmingfxclk=1600
   ```
 - **`Booter > Quirks > ResizeAppleGpuBars`**: `10`
-- **Driver Source Repository**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) (Tag: [`v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)).
+- **Driver Source Repository**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) (Tag: [`v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0)).
 
 ---
 

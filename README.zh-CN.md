@@ -1,15 +1,15 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显双卡正式版 (`RembrandtGfx`, `v1.0.7.1-igpu`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显双卡正式版 (`RembrandtGfx`, `v1.0.8-igpu`)
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b>
 </p>
 
 > [!CAUTION]
-> **旧测试版 `v0.3.1-alpha`（及驱动源码 `v0.1.0-alpha`）存在严重 Bug，请直接升级至 `v1.0.7.1-igpu`！**
+> **旧测试版 `v0.3.1-alpha`（及驱动源码 `v0.1.0-alpha`）存在严重 Bug，请直接升级至 `v1.0.8-igpu`！**
 > `v0.3.1-alpha` 在切换至 `MacBookPro16,1` 后缺少 `displaypolicyd` GMUX 绕过补丁会导致**开机亮背光黑屏**，且缺少 2-CU `GE_PC_ALLOC` OpenGL/Metal 补丁与 `alloclow` 显存回退机制会导致打开「系统设置」等界面时桌面卡死与图标显示 `?`。以上问题均已在 `v1.0.0-igpu` 起（`RembrandtGfx v1.0.0`）彻底修复。
 
-> **分支说明（`igpu-610m-rembrandtgfx` — 核显 + RTX 5060 双显卡正式版 `v1.0.7.1-igpu`）**
-> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 在 **BIOS 混合模式（Hybrid Graphics）** 下的 **AMD Radeon 610M (`1002:164e`) 核显 + NVIDIA RTX 5060 双显卡 OpenCore 1.0.9 正式版 EFI**，基于开源移植的 **`RembrandtGfx.kext` `v1.0.0`**（[源码仓库 `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)）与 **NullMoth 3.1 / 3.4.1** 协同运行。
+> **分支说明（`igpu-610m-rembrandtgfx` — 核显 + RTX 5060 双显卡正式版 `v1.0.8-igpu`）**
+> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 在 **BIOS 混合模式（Hybrid Graphics）** 下的 **AMD Radeon 610M (`1002:164e`) 核显 + NVIDIA RTX 5060 双显卡 OpenCore 1.0.9 正式版 EFI**，基于开源移植的 **`RembrandtGfx.kext` `v1.1.0`**（[源码仓库 `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)）与 **NullMoth 3.1 / 3.4.1** 协同运行。
 > - 如需 **RTX 5060 独显直连（全程接管 240 Hz 桌面动画与全部渲染）**，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（最新正式版 [`v1.2.7.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.7.1)）。
 > - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已脱敏为占位符，**使用前请自行生成 `MacBookPro16,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
 > - **历史版本入口**：GitHub Releases 仅保留各分支最新正式版，全部历史版本请见 **[版本列表（VERSIONS.md）](VERSIONS.md)**。
@@ -20,7 +20,7 @@
 
 > **核心技术背景**：macOS 的桌面与系统动画（`WindowServer`，负责调度中心、程序坞、最小化、Liquid Glass 毛玻璃）**强制运行在物理直连内屏的那张显卡上**，无法在混合模式下由无屏显的独显软件接管。因此两条分支定位完全不同，请按自身场景选择：
 
-| 对比维度 | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main)（`v1.2.7.1` · **独显直连主力版**） | **`igpu-610m-rembrandtgfx`**（`v1.0.7.1-igpu` · **核显双卡正式版**） |
+| 对比维度 | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main)（`v1.2.7.1` · **独显直连主力版**） | **`igpu-610m-rembrandtgfx`**（`v1.0.8-igpu` · **核显双卡正式版**） |
 |---|---|---|
 | **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
 | **桌面 / 动画接管** | **RTX 5060（8 GB 显存）全程原生接管** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
@@ -51,7 +51,20 @@
 
 ---
 
-## `v1.0.0-igpu`（正式版）更新内容
+## `v1.0.8-igpu`（最新正式版）更新内容
+
+基于 [`raphael-610m-gfx` `v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0)，带来两项核显体验重大改进：
+
+1. **纯 EFI 彻底修复核显内屏最低亮度黑屏（`-rmbprobefloor`，CSOT `MNG007DA6-2` / `0e77:1659` 专属）**
+   - 精确定位核显 0 格「黑屏但背光未熄」实为 `CoreDisplay` 写 `brightness-probe = 0` → `linear-brightness-probe = 6590` → 归一化 `0` → `SetLinearBrightness(0)` 压黑画面；
+   - `RembrandtGfx.kext v1.1.0` 在启用 `-rmbprobefloor` 后，仅针对面板 `0e77:1659` 且仅在活动视频流开启、非关屏/非断电状态下将 `brightness-probe 0 -> 1`（`7405` / 线性 `0.013826`），实现 **0 格微亮不黑屏、滑块无闪黑/回跳、零用户态常驻进程**，不干扰任何息屏/睡眠/关机断电逻辑。
+2. **SMU 13.0.5 `GFXCLK` 锁底频优化（`rmbmingfxclk=1600`）与小 UMA 遥测**
+   - 新增 `PPSMC_MSG_SetSoftMinGfxclk` / `GetGfxclkFrequency` 控制接口，默认开机设置 `rmbmingfxclk=1600` 消除 610M 空载 `600 MHz` 爬频延迟，轻中度桌面交互流畅度明显提升（支持运行时 `sysctl debug.rmb_gfxclk` / `debug.rmb_min_gfxclk` 动态查看与调节）；
+   - 同时内置小 UMA 显存分配计数遥测（`debug.rmb_alloclow_*` / `debug.rmb_alloclarge_*`）与默认关闭的实验性 GTT 溢流研究开关（`debug.rmb_gttoverflow=0`）。
+
+---
+
+## `v1.0.0-igpu`（基础正式版）核心特性
 
 基于 [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)，彻底修复 `v0.3.1-alpha` 中的严重问题并完善体验：
 
@@ -85,9 +98,8 @@
    - **16 GB 内存用户（兼顾 Windows 大型游戏）**：建议 BIOS 将核显显存设为 **`1 GB`**（保留 Windows 15 GB 内存），并在 macOS 中将刷新率设为 **`120 Hz`**、使用**静态壁纸**（动态壁纸会持续占用 610M 2-CU 与显存带宽）；
    - **32 GB 内存用户**：可将 BIOS 核显显存设为 **`2 GB`**，多开窗口的动画流畅度会显著提升；
    - **重度多开 / 追求 240 Hz 满血动画**：推荐直接使用 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支的 **BIOS 独显直连** 方案。
-2. **内屏亮度最低全黑**：核显通道将亮度拉至最低一格会熄灭背光，调高一格即恢复。
-3. **ACPI S3 休眠**：本机 BIOS 仅提供 Windows S0ix 现代待机，未暴露 macOS 所需 ACPI S3，请使用「关闭显示器（息屏）」代替系统休眠。
-4. **RTX 5060 在线视频播放绿屏 / 间歇黑屏（NullMoth v3.4.1 / Blackwell NVDEC）**：若在 Chrome 等浏览器播放部分在线视频（如 B 站 1080P 60 帧）时出现全屏深绿（[nvidia-macos-driver #472](https://github.com/nullmoth/nvidia-macos-driver/issues/472) / [#519](https://github.com/nullmoth/nvidia-macos-driver/issues/519)），或在开启 `NVMTL_NVENCVT=1` 后出现间歇黑屏，可执行以下命令禁用 NVDEC 硬解（无需改动 EFI，完整保留 Metal 渲染、240 Hz 显示与 NVENC 编码，Ryzen 9 8945HX 16C/32T 软解流畅）：
+2. **ACPI S3 休眠**：本机 BIOS 仅提供 Windows S0ix 现代待机，未暴露 macOS 所需 ACPI S3，请使用「关闭显示器（息屏）」代替系统休眠。
+3. **RTX 5060 在线视频播放绿屏 / 间歇黑屏（NullMoth v3.4.1 / Blackwell NVDEC）**：若在 Chrome 等浏览器播放部分在线视频（如 B 站 1080P 60 帧）时出现全屏深绿（[nvidia-macos-driver #472](https://github.com/nullmoth/nvidia-macos-driver/issues/472) / [#519](https://github.com/nullmoth/nvidia-macos-driver/issues/519)），或在开启 `NVMTL_NVENCVT=1` 后出现间歇黑屏，可执行以下命令禁用 NVDEC 硬解（无需改动 EFI，完整保留 Metal 渲染、240 Hz 显示与 NVENC 编码，Ryzen 9 8945HX 16C/32T 软解流畅）：
    ```bash
    sudo sed -i '' '/^NVMTL_NVENCVT=/d;/^NVMTL_NO_NVDEC/d' /Library/GPUBundles/nvmtl/nvrm610.conf
    printf 'NVMTL_NO_NVDEC=1\nNVMTL_NO_NVDEC_HEVC=1\n' | sudo tee -a /Library/GPUBundles/nvmtl/nvrm610.conf
@@ -101,10 +113,10 @@
 
 - **`boot-args`**：
   ```text
-  -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -btleadvlocalkeys -rmbnodisklog
+  -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist -rmbnodisklog -mtkbtaltmac -rmbprobefloor rmbmingfxclk=1600
   ```
 - **`Booter > Quirks > ResizeAppleGpuBars`**：`10`
-- **驱动源码仓库**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（Tag: [`v1.0.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.0.0)）。
+- **驱动源码仓库**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（Tag: [`v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0)）。
 
 ---
 
