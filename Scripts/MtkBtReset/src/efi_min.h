@@ -92,6 +92,12 @@ typedef EFI_STATUS (EFIAPI *EFI_REGISTER_PROTOCOL_NOTIFY)(
     VOID     **Registration
 );
 typedef EFI_STATUS (EFIAPI *EFI_STALL)(UINTN Microseconds);
+typedef EFI_STATUS (EFIAPI *EFI_CONNECT_CONTROLLER)(
+    EFI_HANDLE  ControllerHandle,
+    EFI_HANDLE *DriverImageHandle,
+    VOID       *RemainingDevicePath,
+    BOOLEAN     Recursive
+);
 typedef EFI_STATUS (EFIAPI *EFI_LOCATE_HANDLE_BUFFER)(
     EFI_LOCATE_SEARCH_TYPE SearchType,
     EFI_GUID              *Protocol,
@@ -140,7 +146,7 @@ typedef struct {
     VOID                        *GetNextMonotonicCount;
     EFI_STALL                    Stall;
     VOID                        *SetWatchdogTimer;
-    VOID                        *ConnectController;
+    EFI_CONNECT_CONTROLLER       ConnectController;
     VOID                        *DisconnectController;
     VOID                        *OpenProtocol;
     VOID                        *CloseProtocol;
@@ -192,6 +198,39 @@ typedef struct {
     UINTN                 NumberOfTableEntries;
     VOID                 *ConfigurationTable;
 } EFI_SYSTEM_TABLE;
+
+/* PCI I/O Protocol (UEFI Spec 2.10 Section 14.4) — used to prioritize XHC1 (1022:15B7) */
+typedef enum {
+    EfiPciIoWidthUint8  = 0,
+    EfiPciIoWidthUint16 = 1,
+    EfiPciIoWidthUint32 = 2,
+    EfiPciIoWidthUint64 = 3
+} EFI_PCI_IO_PROTOCOL_WIDTH;
+
+typedef struct _EFI_PCI_IO_PROTOCOL EFI_PCI_IO_PROTOCOL;
+
+typedef EFI_STATUS (EFIAPI *EFI_PCI_IO_PROTOCOL_CONFIG)(
+    EFI_PCI_IO_PROTOCOL      *This,
+    EFI_PCI_IO_PROTOCOL_WIDTH Width,
+    UINT32                    Offset,
+    UINTN                     Count,
+    VOID                     *Buffer
+);
+
+typedef struct {
+    EFI_PCI_IO_PROTOCOL_CONFIG Read;
+    EFI_PCI_IO_PROTOCOL_CONFIG Write;
+} EFI_PCI_IO_PROTOCOL_CONFIG_ACCESS;
+
+struct _EFI_PCI_IO_PROTOCOL {
+    VOID                             *PollMem;
+    VOID                             *PollIo;
+    VOID                             *MemRead;
+    VOID                             *MemWrite;
+    VOID                             *IoRead;
+    VOID                             *IoWrite;
+    EFI_PCI_IO_PROTOCOL_CONFIG_ACCESS Pci;
+};
 
 /* USB I/O Protocol (UEFI Spec 2.10 Section 17.2) */
 
@@ -293,7 +332,9 @@ _Static_assert(__builtin_offsetof(EFI_BOOT_SERVICES, CloseEvent) == 0x70, "BS.Cl
 _Static_assert(__builtin_offsetof(EFI_BOOT_SERVICES, HandleProtocol) == 0x98, "BS.HandleProtocol");
 _Static_assert(__builtin_offsetof(EFI_BOOT_SERVICES, RegisterProtocolNotify) == 0xA8, "BS.RegisterProtocolNotify");
 _Static_assert(__builtin_offsetof(EFI_BOOT_SERVICES, Stall) == 0xF8, "BS.Stall");
+_Static_assert(__builtin_offsetof(EFI_BOOT_SERVICES, ConnectController) == 0x108, "BS.ConnectController");
 _Static_assert(__builtin_offsetof(EFI_BOOT_SERVICES, LocateHandleBuffer) == 0x138, "BS.LocateHandleBuffer");
+_Static_assert(__builtin_offsetof(EFI_PCI_IO_PROTOCOL, Pci) == 0x30, "PCI.Pci");
 _Static_assert(__builtin_offsetof(EFI_BOOT_SERVICES, CreateEventEx) == 0x170, "BS.CreateEventEx");
 _Static_assert(sizeof(EFI_BOOT_SERVICES) == 0x178, "sizeof BS");
 _Static_assert(sizeof(EFI_USB_DEVICE_REQUEST) == 8, "sizeof USB_REQ");

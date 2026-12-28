@@ -36,6 +36,16 @@ static EFI_GUID gEfiUsbIoProtocolGuid = {
     { 0x8EU, 0x8BU, 0xBBU, 0xA2U, 0x0BU, 0x1BU, 0x5BU, 0x75U }
 };
 
+static EFI_GUID gEfiPciIoProtocolGuid = {
+    0x4CF5B200U, 0x68B8U, 0x4CA5U,
+    { 0x9EU, 0xECU, 0xB2U, 0x3EU, 0x3FU, 0x50U, 0x02U, 0x9AU }
+};
+
+static EFI_GUID gEfiUsb2HcProtocolGuid = {
+    0x3E745226U, 0x9818U, 0x45B6U,
+    { 0xA2U, 0xACU, 0xD7U, 0xCDU, 0x0EU, 0x8BU, 0xA2U, 0xBCU }
+};
+
 static const EFI_GUID gEfiEventReadyToBootGuid = {
     0x7CE88FB3U, 0x4BD7U, 0x4679U,
     { 0x87U, 0xA8U, 0xA8U, 0xD8U, 0xDEU, 0xE5U, 0x0DU, 0x2BU }
@@ -65,6 +75,11 @@ static EFI_GUID gOcVendorVariableGuid = {
 #define MTK_RST_POLL_STEP_MS    20U
 #define MTK_RST_POLL_MAX_TRIES  50U
 #define MTK_PORT_RST_SETTLE_MS  50U
+
+#define TARGET_XHC1_VID         0x1022U
+#define TARGET_XHC1_PID         0x15B7U
+#define MTK_CONNECT_RETRIES     3U
+#define MTK_CONNECT_RETRY_MS    150U
 
 /* Global Boot-Services state (reclaimed automatically on ExitBootServices) */
 static EFI_BOOT_SERVICES    *gBS            = NULL;
@@ -236,14 +251,37 @@ static BOOLEAN MtkUhwWrite(EFI_USB_IO_PROTOCOL *UsbIo, UINT32 Reg, UINT32 Val) {
     return (!EFI_ERROR(St) && UsbStatus == 0) ? TRUE : FALSE;
 }
 
-static BOOLEAN ResetMt7925Device(EFI_USB_IO_PROTOCOL *UsbIo, UINT16 Vid, UINT16 Pid, const char *Stage) {
+static BOOLEAN ResetMt7925Device(EFI_USB_IO_PROTOCOL *UsbIo,
+                                 UINT16               Vid,
+                                 UINT16               Pid,
+                                 const char          *Stage,
+                                 UINT32               ConnMode,
+                                 EFI_STATUS           ConnSt,
+                                 UINT32               H0,
+                                 UINT32               H1,
+                                 UINT32               TryIdx) {
     UINT32 ChipId = 0;
     UINT32 FwVer  = 0;
     UINT32 Val    = 0;
 
     LogReset();
-    LogStr("v1.0 stg=");
+    LogStr("v1.1 stg=");
     LogStr(Stage);
+    LogStr(" conn=");
+    LogDec(ConnMode);
+    if (ConnMode > 0) {
+        LogChar('(');
+        LogHex((UINT32)(ConnSt & 0xFFU), 2);
+        LogChar(')');
+    }
+    LogStr(" h=");
+    LogDec(H0);
+    LogStr("->");
+    LogDec(H1);
+    if (TryIdx > 0) {
+        LogStr(" try=");
+        LogDec(TryIdx);
+    }
     LogStr(" dev=");
     LogHex(Vid, 4);
     LogChar(':');
@@ -378,17 +416,17 @@ static void CloseHelperEvents(void) {
     }
 }
 
-static BOOLEAN ScanAndReset(const char *Stage) {
-    if (gResetDone || gInProgress || !gBS) {
-        return gResetDone;
-    }
-    gInProgress = TRUE;
-
+static EFI_USB_IO_PROTOCOL *FindMt7925UsbIo(UINT16 *OutVid, UINT16 *OutPid, UINT32 *OutHandleCount) {
     UINTN       Count   = 0;
     EFI_HANDLE *Handles = NULL;
-    EFI_STATUS  St = gBS->LocateHandleBuffer(
+    EFI_USB_IO_PROTOCOL *Found = NULL;
+
+    EFI_STATUS St = gBS->LocateHandleBuffer(
         ByProtocol, &gEfiUsbIoProtocolGuid, NULL, &Count, &Handles
     );
+    if (OutHandleCount) {
+        *OutHandleCount = (!EFI_ERROR(St)) ? (UINT32)Count : 0U;
+    }
 
     if (!EFI_ERROR(St) && Handles != NULL && Count > 0) {
         for (UINTN i = 0; i < Count; i++) {
@@ -411,9 +449,9 @@ static BOOLEAN ScanAndReset(const char *Stage) {
             if (IntfDesc.InterfaceNumber != 0) {
                 continue;
             }
-            (void)ResetMt7925Device(UsbIo, DevDesc.IdVendor, DevDesc.IdProduct, Stage);
-            gResetDone = TRUE;
-            CloseHelperEvents();
+            if (OutVid) { *OutVid = DevDesc.IdVendor; }
+            if (OutPid) { *OutPid = DevDesc.IdProduct; }
+            Found = UsbIo;
             break;
         }
     }
@@ -421,13 +459,151 @@ static BOOLEAN ScanAndReset(const char *Stage) {
     if (Handles != NULL) {
         (void)gBS->FreePool(Handles);
     }
+    return Found;
+}
 
-    if (!gResetDone) {
+static EFI_STATUS ConnectXhc1Controller(BOOLEAN *OutMatched) {
+    if (OutMatched) {
+        *OutMatched = FALSE;
+    }
+    if (!gBS || !gBS->ConnectController) {
+        return EFI_NOT_FOUND;
+    }
+
+    UINTN       Count   = 0;
+    EFI_HANDLE *Handles = NULL;
+    EFI_STATUS  Ret     = EFI_NOT_FOUND;
+
+    EFI_STATUS St = gBS->LocateHandleBuffer(
+        ByProtocol, &gEfiPciIoProtocolGuid, NULL, &Count, &Handles
+    );
+    if (!EFI_ERROR(St) && Handles != NULL && Count > 0) {
+        for (UINTN i = 0; i < Count; i++) {
+            EFI_PCI_IO_PROTOCOL *PciIo = NULL;
+            if (EFI_ERROR(gBS->HandleProtocol(Handles[i], &gEfiPciIoProtocolGuid, (VOID **)&PciIo)) ||
+                PciIo == NULL) {
+                continue;
+            }
+            UINT32 VidPid = 0;
+            if (EFI_ERROR(PciIo->Pci.Read(PciIo, EfiPciIoWidthUint32, 0x00U, 1U, &VidPid))) {
+                continue;
+            }
+            if ((VidPid & 0xFFFFU) == TARGET_XHC1_VID && ((VidPid >> 16) & 0xFFFFU) == TARGET_XHC1_PID) {
+                if (OutMatched) {
+                    *OutMatched = TRUE;
+                }
+                Ret = gBS->ConnectController(Handles[i], NULL, NULL, TRUE);
+                break;
+            }
+        }
+    }
+
+    if (Handles != NULL) {
+        (void)gBS->FreePool(Handles);
+    }
+    return Ret;
+}
+
+static EFI_STATUS ConnectAllUsb2Controllers(UINT32 *OutConnectedCount) {
+    if (OutConnectedCount) {
+        *OutConnectedCount = 0;
+    }
+    if (!gBS || !gBS->ConnectController) {
+        return EFI_NOT_FOUND;
+    }
+
+    UINTN       Count   = 0;
+    EFI_HANDLE *Handles = NULL;
+    EFI_STATUS  LastSt  = EFI_NOT_FOUND;
+
+    EFI_STATUS St = gBS->LocateHandleBuffer(
+        ByProtocol, &gEfiUsb2HcProtocolGuid, NULL, &Count, &Handles
+    );
+    if (!EFI_ERROR(St) && Handles != NULL && Count > 0) {
+        for (UINTN i = 0; i < Count; i++) {
+            LastSt = gBS->ConnectController(Handles[i], NULL, NULL, TRUE);
+            if (OutConnectedCount) {
+                (*OutConnectedCount)++;
+            }
+        }
+    }
+
+    if (Handles != NULL) {
+        (void)gBS->FreePool(Handles);
+    }
+    return LastSt;
+}
+
+static BOOLEAN ScanAndReset(const char *Stage, BOOLEAN AllowForceConnect) {
+    if (gResetDone || gInProgress || !gBS) {
+        return gResetDone;
+    }
+    gInProgress = TRUE;
+
+    UINT16 Vid = 0;
+    UINT16 Pid = 0;
+    UINT32 H0  = 0;
+    UINT32 H1  = 0;
+    UINT32 ConnMode = 0;
+    UINT32 TryIdx   = 0;
+    EFI_STATUS ConnSt = EFI_SUCCESS;
+
+    EFI_USB_IO_PROTOCOL *UsbIo = FindMt7925UsbIo(&Vid, &Pid, &H0);
+    H1 = H0;
+
+    if (UsbIo == NULL && AllowForceConnect) {
+        /* First prioritize XHC1 (1022:15B7) recursive connect + up to 3x150ms retries */
+        BOOLEAN MatchedXhc1 = FALSE;
+        ConnSt = ConnectXhc1Controller(&MatchedXhc1);
+        if (MatchedXhc1) {
+            ConnMode = 1U;
+            for (UINT32 t = 1U; t <= MTK_CONNECT_RETRIES; t++) {
+                TryIdx = t;
+                UsbIo = FindMt7925UsbIo(&Vid, &Pid, &H1);
+                if (UsbIo != NULL) {
+                    break;
+                }
+                if (t < MTK_CONNECT_RETRIES) {
+                    SleepMs(MTK_CONNECT_RETRY_MS);
+                    (void)ConnectXhc1Controller(&MatchedXhc1);
+                }
+            }
+        }
+
+        /* Fallback: recursively connect all EFI_USB2_HC_PROTOCOL controllers if still not found */
+        if (UsbIo == NULL) {
+            UINT32 HcCnt = 0;
+            ConnSt = ConnectAllUsb2Controllers(&HcCnt);
+            if (HcCnt > 0) {
+                ConnMode = 2U;
+                SleepMs(MTK_CONNECT_RETRY_MS);
+                TryIdx++;
+                UsbIo = FindMt7925UsbIo(&Vid, &Pid, &H1);
+            }
+        }
+    }
+
+    if (UsbIo != NULL) {
+        (void)ResetMt7925Device(UsbIo, Vid, Pid, Stage, ConnMode, ConnSt, H0, H1, TryIdx);
+        gResetDone = TRUE;
+        CloseHelperEvents();
+    } else {
         LogReset();
-        LogStr("v1.0 stg=");
+        LogStr("v1.1 stg=");
         LogStr(Stage);
-        LogStr(" notfound usb_handles=");
-        LogDec((UINT32)Count);
+        LogStr(" notfound conn=");
+        LogDec(ConnMode);
+        if (ConnMode > 0) {
+            LogChar('(');
+            LogHex((UINT32)(ConnSt & 0xFFU), 2);
+            LogChar(')');
+        }
+        LogStr(" h=");
+        LogDec(H0);
+        LogStr("->");
+        LogDec(H1);
+        LogStr(" try=");
+        LogDec(TryIdx);
         PublishLog();
     }
 
@@ -440,7 +616,7 @@ static VOID EFIAPI OnDeferredTimer(EFI_EVENT Event, VOID *Context) {
     (void)Context;
     gTimerArmed = FALSE;
     if (!gResetDone) {
-        (void)ScanAndReset("timer");
+        (void)ScanAndReset("timer", FALSE);
     }
 }
 
@@ -467,7 +643,7 @@ static VOID EFIAPI OnReadyToBoot(EFI_EVENT Event, VOID *Context) {
         (void)gBS->SetTimer(gTimerEvt, TimerCancel, 0);
     }
     if (!gResetDone) {
-        (void)ScanAndReset("rtb");
+        (void)ScanAndReset("rtb", TRUE);
     }
 }
 
@@ -480,8 +656,8 @@ EFI_STATUS EFIAPI EfiMain(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     gBS = SystemTable->BootServices;
     gRT = SystemTable->RuntimeServices;
 
-    /* Stage 1: If BIOS POST already enumerated 0489:E111, reset immediately */
-    if (ScanAndReset("entry")) {
+    /* Stage 1: Scan immediately; if BIOS lazy-enumerated USB, force ConnectController on XHC1/USB2HC */
+    if (ScanAndReset("entry", TRUE)) {
         return EFI_SUCCESS;
     }
 
