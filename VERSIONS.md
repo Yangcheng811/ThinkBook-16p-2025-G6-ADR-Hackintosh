@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.7.1` / `v1.0.8-igpu`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.8` / `v1.0.9-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook 16p G6 Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook 16p G6 Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -11,10 +11,36 @@
 
 ## 独显直连分支（`main` — RTX 5060 Discrete Direct）
 
+### `v1.2.8`
+<!-- tb-efi: tag=v1.2.8 channel=discrete prerelease=false deprecated=false published=2026-12-28T21:35:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.8/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.8-EFI.zip efi_sha256=df0d1c4145a7500972e7f749b7044dfe959463802185df4dceb49bf68c42fe24 -->
+- **更新时间 / Published**: `2026-12-28 21:35 +08:00` · **最新正式版 / Latest**
+- **下载 / Download**: [GitHub Release (`v1.2.8`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.8) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.8)
+- **EFI Tree SHA-256**: `df0d1c4145a7500972e7f749b7044dfe959463802185df4dceb49bf68c42fe24`
+
+**中文更新日志**：
+- **新增 OpenCore 预引导驱动 `ParadePortReset.efi` v1.1（源码见 `Scripts/ParadePortReset/`，SHA-256 `885669a0...ea0f`）— 彻底根治双系统双向热重启外接 USB 掉盘（`SET_ADDRESS_FAILURE`）**：
+  - 精确定位原因为 Parade 双半体 Hub（`1DA0:5511` SS / `1DA0:55A1` HS）共用下游外部 Port 1，Windows 走 SS、macOS 走 HS，热重启不断电跨速率硬切导致 U 盘卡死在 `Address Device` 超时；
+  - `ParadePortReset.efi` 排在 `MtkBtReset.efi` 前运行，通过 `XHC1` (`1022:15B7`) 同步对 SS + HS 双半体的 Port 1 执行 300 ms 硬件级独立 VBUS 断电再上电（自动跳过从 `XHC1` U 盘启动 OpenCore，绝不触碰同 Hub Port 2 接收器与 Port 5 蓝牙，纯易失日志零闪存写入）；
+  - 双向热重启（`macOS ↔ Windows`）实机验收：原故障口 `80210000` 从 `8/8/8` 寻址失败归零至 **`Connect=1, AddressFailure=0, EnumerationFailure=0`**，双系统均秒识别挂载，同 Hub 接收器与蓝牙全程 `1/0/0/0`。
+- **蓝牙双向热重启防掉线双保险（`MtkBtReset.efi` v1.1 + `WTLWirelessBt` `05d61fc`）**：
+  - **第一重保险 — 升级 `MtkBtReset.efi` 至 v1.1（源码见 `Scripts/MtkBtReset/`，SHA-256 `83739108...80d3`）**：针对 OpenCore `OcLoadDrivers` 先于 `OcConnectDrivers` 导致 BIOS 懒枚举漏检 `0489:E111`（`notfound usb_handles=3`）的问题，未命中时主动对 `XHC1` 调用 `gBS->ConnectController(..., Recursive=TRUE)` 强制递归枚举并重试，实机 100% 捕获 Windows 残留态并 0 ms 复位；
+  - **第二重保险 — 升级 `WTLWirelessBt.kext`（[`Yangcheng811/WTLWireless@05d61fc`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)，SHA-256 `3913ae22...7586`）**：新增内核级脏 RAM 检测（发现 `PATCH_DONE` 或无 WMT 事件时立即先发 MT7925 CONNV3 软复位再全量重刷 3 个 section）+ 激活后强制 `HCI_Read_Local_Version_Information (0x1001)` 真实探活，彻底杜绝混合固件死锁后误报 `ready`，32 项新 UBSan 单测全绿，`WTLWireless` / `WTLWirelessNative` 保持与 `v1.2.7` 逐字节一致。
+- 完整保留 `v1.2.7.1` 全部特性（冷启 16 s 双向隔空投送秒发现、35.84 MB/s AirDrop TX、`-mtkbtaltmac`、`SetApfsTrimTimeout = 0` 开机提速 22 s），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.5.1`**。
+
+**English Changelog**:
+- **Added OpenCore Pre-Boot Driver `ParadePortReset.efi` v1.1 (`Scripts/ParadePortReset/`, SHA-256 `885669a0...ea0f`) — Eliminates Bidirectional Warm-Reboot USB `SET_ADDRESS_FAILURE`**:
+  - Root-caused external USB drive lockups on Parade dual-half Hub (`1DA0:5511` SS / `1DA0:55A1` HS) shared Port 1 to SS ↔ HS speed switching without VBUS power-cycle across Windows ↔ macOS warm reboots;
+  - Runs ahead of `MtkBtReset.efi`, performing a synchronized 300 ms per-port VBUS power-cycle on Port 1 across both SS and HS halves (auto-skips if booting OpenCore from `XHC1`, never touches Port 2 receiver or Port 5 BT, zero flash writes);
+  - Bidirectional warm-reboot verified: Port 1 (`80210000`) drops from `8/8/8` address failures to **`Connect=1, AddressFailure=0, EnumerationFailure=0`** on both OSes with zero impact to receiver/BT.
+- **Dual-Guard Warm-Reboot Bluetooth Hardening (`MtkBtReset.efi` v1.1 + `WTLWirelessBt` `05d61fc`)**:
+  - **Guard 1 — `MtkBtReset.efi` v1.1 (`Scripts/MtkBtReset/`, SHA-256 `83739108...80d3`)**: Actively invokes `gBS->ConnectController(Xhc1, ..., Recursive=TRUE)` with bounded retries when BIOS lazy enumeration hides `0489:E111` at driver entry, catching Windows residual state with 0 ms reset;
+  - **Guard 2 — `WTLWirelessBt.kext` ([`Yangcheng811/WTLWireless@05d61fc`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop), SHA-256 `3913ae22...7586`)**: Adds kernel-level dirty-RAM CONNV3 pre-reset (cleanly reflashing all 3 sections if residual firmware is detected) plus mandatory post-`FUNC_CTRL` `HCI 0x1001` liveness verification (32 new UBSan tests passing; `WTLWireless` / `WTLWirelessNative` byte-identical to `v1.2.7`).
+- Preserves all `v1.2.7.1` features (16 s cold-boot AirDrop discovery, 35.84 MB/s AirDrop TX, `-mtkbtaltmac`, `SetApfsTrimTimeout = 0`) and bundles **`ThinkBook 16p G6 Toolbox v3.1.5.1`**.
+
 ### `v1.2.7.1`
-<!-- tb-efi: tag=v1.2.7.1 channel=discrete prerelease=false deprecated=false published=2026-12-26T16:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.7.1/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.7.1-EFI.zip efi_sha256=d74cbd207d0f8150bcd96048c14c6fa41473035502f20505c6579c4a7a347372 -->
-- **更新时间 / Published**: `2026-12-26 16:18 +08:00` · **最新正式版 / Latest**
-- **下载 / Download**: [GitHub Release (`v1.2.7.1`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.7.1) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.7.1)
+<!-- tb-efi: tag=v1.2.7.1 channel=discrete prerelease=false deprecated=false published=2026-12-26T16:18:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.7.1.zip efi_sha256=d74cbd207d0f8150bcd96048c14c6fa41473035502f20505c6579c4a7a347372 -->
+- **更新时间 / Published**: `2026-12-26 16:18 +08:00`
+- **下载 / Download**: [v1.2.7.1.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.7.1.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.7.1)
 - **EFI Tree SHA-256**: `d74cbd207d0f8150bcd96048c14c6fa41473035502f20505c6579c4a7a347372`
 
 **中文更新日志**：
@@ -360,10 +386,30 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.0.9-igpu`
+<!-- tb-efi: tag=v1.0.9-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-28T21:35:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.9-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.9-igpu-EFI.zip efi_sha256=0c70378df34de8b92ed7d466b57d31e1756f57bdfd7dcfb3381b3f169a300b95 -->
+- **更新时间 / Published**: `2026-12-28 21:35 +08:00` · **最新核显双卡正式版 / Latest iGPU**
+- **下载 / Download**: [GitHub Release (`v1.0.9-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.9-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.9-igpu)
+- **EFI Tree SHA-256**: `0c70378df34de8b92ed7d466b57d31e1756f57bdfd7dcfb3381b3f169a300b95`
+
+**中文更新日志**：
+- **同步主分支 `v1.2.8` 双系统双向热重启 USB 与蓝牙双保险根治三件套**：
+  - **新增 `ParadePortReset.efi` v1.1（`Scripts/ParadePortReset/`，SHA-256 `885669a0...ea0f`）**：排在 `MtkBtReset.efi` 前运行，通过 `XHC1` 对 Parade 双半体 Hub（`1DA0:5511` SS + `1DA0:55A1` HS）外部 Port 1 执行同步 300 ms 独立 VBUS 断电重启（自动跳过从 `XHC1` U 盘启动，绝不触碰接收器与蓝牙），双向热重启彻底消除外接 U 盘 `SET_ADDRESS_FAILURE`（`AddressFailure = 0`）；
+  - **升级 `MtkBtReset.efi` 至 v1.1（`Scripts/MtkBtReset/`，SHA-256 `83739108...80d3`）**：未命中 `0489:E111` 时主动 `ConnectController(XHC1, Recursive=TRUE)` 强制枚举并重试，彻底消除懒枚举漏复位；
+  - **升级 `WTLWirelessBt.kext`（[`Yangcheng811/WTLWireless@05d61fc`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)，SHA-256 `3913ae22...7586`）**：新增内核级脏 RAM CONNV3 软复位自愈与激活后强制 `HCI 0x1001` 真实探活，彻底杜绝混合固件死锁。
+- 完整保留 `v1.0.8-igpu` 全部特性（`RembrandtGfx v1.1.0` 纯 EFI 核显最低亮度修复 `-rmbprobefloor` + SMU `rmbmingfxclk=1600`、冷启 16 s 隔空投送、35.84 MB/s AirDrop TX、`-mtkbtaltmac`、`SetApfsTrimTimeout = 0`、240 Hz + ProMotion 与 RTX 5060 共存），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.5.1`**。
+
+**English Changelog**:
+- **Synced Bidirectional Warm-Reboot USB & Bluetooth Dual-Guard Fixes from `v1.2.8`**:
+  - **Added `ParadePortReset.efi` v1.1 (`Scripts/ParadePortReset/`, SHA-256 `885669a0...ea0f`)**: Performs synchronized 300 ms per-port VBUS power-cycling on Parade dual-half Hub (`1DA0:5511` SS + `1DA0:55A1` HS) Port 1 ahead of `MtkBtReset.efi` (auto-skips if booting OpenCore from `XHC1`, never disturbs shared receiver/BT), eliminating bidirectional warm-reboot `SET_ADDRESS_FAILURE` (`AddressFailure = 0`);
+  - **Upgraded `MtkBtReset.efi` to v1.1 (`Scripts/MtkBtReset/`, SHA-256 `83739108...80d3`)**: Actively invokes `ConnectController(XHC1, Recursive=TRUE)` with retries when BIOS lazy enumeration hides `0489:E111`;
+  - **Upgraded `WTLWirelessBt.kext` ([`Yangcheng811/WTLWireless@05d61fc`](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop), SHA-256 `3913ae22...7586`)**: Adds kernel-level dirty-RAM CONNV3 self-healing and mandatory post-`FUNC_CTRL` `HCI 0x1001` liveness verification.
+- Preserves all `v1.0.8-igpu` features (`RembrandtGfx v1.1.0` `-rmbprobefloor` pure-EFI min-brightness fix + `rmbmingfxclk=1600`, 16 s cold-boot AirDrop, 35.84 MB/s AirDrop TX, `-mtkbtaltmac`, `SetApfsTrimTimeout = 0`, 240 Hz + ProMotion & RTX 5060 coexistence) and bundles **`ThinkBook 16p G6 Toolbox v3.1.5.1`**.
+
 ### `v1.0.8-igpu`
-<!-- tb-efi: tag=v1.0.8-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-27T23:58:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.8-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.8-igpu-EFI.zip efi_sha256=a5562084a469feeb3150bd801e1bcc62c6dcf0c14d06058562be297dff5ab25d -->
-- **更新时间 / Published**: `2026-12-27 23:58 +08:00` · **最新核显双卡正式版 / Latest iGPU**
-- **下载 / Download**: [GitHub Release (`v1.0.8-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.8-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.8-igpu)
+<!-- tb-efi: tag=v1.0.8-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-27T23:58:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.8-igpu.zip efi_sha256=a5562084a469feeb3150bd801e1bcc62c6dcf0c14d06058562be297dff5ab25d -->
+- **更新时间 / Published**: `2026-12-27 23:58 +08:00`
+- **下载 / Download**: [v1.0.8-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.8-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.8-igpu)
 - **EFI Tree SHA-256**: `a5562084a469feeb3150bd801e1bcc62c6dcf0c14d06058562be297dff5ab25d`
 
 **中文更新日志**：

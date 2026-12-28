@@ -26,14 +26,14 @@
 ## 分支与发布版本（如何选择分支？）
 
 > [!TIP]
-> **AMD Radeon 610M 核显 + RTX 5060 双显卡分支最新正式版 [`v1.0.8-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.8-igpu)**（驱动源码 [`raphael-610m-gfx v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0)）
+> **AMD Radeon 610M 核显 + RTX 5060 双显卡分支最新正式版 [`v1.0.9-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.9-igpu)**（驱动源码 [`raphael-610m-gfx v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0)）
 >
-> 如需在 **BIOS 混合模式** 下使用 **AMD Radeon 610M + RTX 5060 双显卡协同**，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支并下载正式版 [`v1.0.8-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.8-igpu)。
+> 如需在 **BIOS 混合模式** 下使用 **AMD Radeon 610M + RTX 5060 双显卡协同**，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支并下载正式版 [`v1.0.9-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.9-igpu)。
 > *（注：旧测试版 `v0.3.1-alpha` 与驱动源码 `v0.1.0-alpha` 存在 `MacBookPro16,1` 开机黑屏、系统设置卡死等严重 Bug，请勿再使用。）*
 
 | 对比维度 | **`main`** *（默认 · 独显直连主力版）* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *（核显双卡正式版）* |
 |---|---|---|
-| **最新正式版** | [`v1.2.7.1`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.7.1) *（冷启 16 s 双向隔空投送秒发现 + 35.84 MB/s + 开机提速 22 s）* | [`v1.0.8-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.8-igpu) *（纯 EFI 修复核显最低亮度黑屏 + SMU 1600 MHz 锁底频优化）* |
+| **最新正式版** | [`v1.2.8`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.8) *（双向热重启 USB 掉盘与蓝牙漏复位双保险根治 + 35.84 MB/s 隔空投送）* | [`v1.0.9-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.9-igpu) *（同步双向热重启 USB/蓝牙双保险 + 纯 EFI 核显最低亮度修复）* |
 | **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
 | **桌面与系统动画** | **RTX 5060（8 GB 显存）全程原生接管 `WindowServer` 与全部动画** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
 | **多窗口与高刷体验** | **极佳**（240 Hz + 多开几十个窗口 + 动态壁纸全程丝滑） | 轻中度办公流畅；**16 GB 内存 + 1 GB UMA 下多开重度窗口或动态壁纸时 2-CU 动画会掉帧**（建议 120 Hz + 静态壁纸） |
@@ -85,7 +85,8 @@
 | **核显** | AMD Radeon 610M (`1002:164E`) | 已屏蔽（`main`） | `main` 分支通过 `DeviceProperties` 注入 `disable-gpu` 屏蔽；核显双卡正式版请见 [`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx) 分支（[`v1.0.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.0-igpu)） |
 | **内置屏幕** | CSOT `MNG007DA6-2` (2560×1600, eDP, 独显直连) | 正常 | 亮度和 `F5`/`F6` 快捷键可用（见下方已知限制） |
 | **无线网卡** | MediaTek Wi-Fi 7 MT7925 (`14C3:7925`, `17AA:E0FF`) | 正常 | `WTLWireless.kext` v0.15.5 + `WTLWirelessNative.kext`（**26.7.5+ 原生 Wi-Fi、5 GHz WPA3-SAE 个人热点及 80 MHz VHT 2×2 双向隔空投送，Mac → iPhone 实测 35.84 MB/s**，[AWDL 源码](https://github.com/Yangcheng811/WTLWireless/tree/tahoe-awdl-airdrop)） |
-| **蓝牙** | MediaTek Bluetooth (`0489:E111`) | 正常 | `MtkBtReset.efi`（OpenCore 预引导 CONNV3 复位，根治 Windows ↔ macOS 双向热重启掉蓝牙，源码见 `Scripts/MtkBtReset/`）+ `WTLWirelessBt` v0.15.5（`-mtkbtaltmac` 纯 RAM 独立 MAC 隔离，根治双系统 AirPods 密钥互踢）+ `BlueToolFixup` v2.7.2 + `LegionBtFix` v0.3.0 + `BTLEAdvFixup` v0.9.13（[MT7925 BLE 广播与冷启修复](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0） |
+| **蓝牙** | MediaTek Bluetooth (`0489:E111`) | 正常 | `MtkBtReset.efi` v1.1（OpenCore 预引导 `ConnectController` 强制枚举 + CONNV3 复位，源码见 `Scripts/MtkBtReset/`）+ `WTLWirelessBt` v0.15.5（新增内核级脏 RAM CONNV3 自愈 + `HCI 0x1001` 探活 + `-mtkbtaltmac` 纯 RAM 独立 MAC 隔离，双保险根治双向热重启掉蓝牙与 AirPods 密钥互踢）+ `BlueToolFixup` v2.7.2 + `LegionBtFix` v0.3.0 + `BTLEAdvFixup` v0.9.13（[MT7925 BLE 广播与冷启修复](https://github.com/Yangcheng811/ForbiddenItlwm/tree/mt7925-btleadv)，GPL-3.0） |
+| **USB 端口与热重启** | AMD `XHC0/1/2` + Parade `1DA0:5511/55A1` Hub | 正常 | 定制 `UTBMap.kext` + 禁用 `XHC1` UAS 内核补丁 + **`ParadePortReset.efi` v1.1**（预引导双半体精准单口 VBUS 断电重启 Port 1，彻底根治双向热重启外接 U 盘 `SET_ADDRESS_FAILURE`，零影响同 Hub 接收器与蓝牙，源码见 `Scripts/ParadePortReset/`） |
 | **声卡** | Realtek ALC3287 / ALC257 (`10EC:0257`, `17AA:3E22`, AMD `1022:15E3`) | 正常 | **`SimpleHDA` v1.0.3 + `AppleALC` v1.9.9**（`layout-id = 18` + `nmxaudio=2`），内置双扬声器 & 3.5mm 耳机自动切换均正常 |
 | **HDMI/DP 音频** | NVIDIA High Definition Audio (`10DE:22EB`) | 正常 | `NMXAudio.kext`（`nmxaudio=2` 仅接管 NVIDIA HDMI/DP） |
 | **触控板** | I2C HID Touchpad (`SYNA2BA6`) | 正常 | `VoodooI2C` + `VoodooI2CHID` + `-vi2c-force-polling`（已剔除 `VoodooGPIOAMD` 防卡死） |
@@ -227,7 +228,7 @@
    - **手动方式**：从 `NVRAM > Add > 7C436110-AB2A-4BBB-A880-FE41995C9F82 > boot-args` 中去掉 `-v` 并将 `Misc > Debug > Target` 设为 `3`。以后排障在 OpenCore 选 macOS 时按住 `Win + V`（`Cmd + V`）也可临时单次跑码。
 5. **可选：重新开启 UEFI 安全启动（已实测通过）**：
    - 在 `config.plist` 中开启 `UEFI > Quirks > DisableSecurityPolicy = True`（`Misc > Security > SecureBootModel` 仍保持 `Disabled` 以兼容 NullMoth 驱动）；
-   - 自签一张 RSA-2048 SHA-256 代码签名证书，对 `EFI/OC/` 下全部 7 个 `.efi`（`OpenCore.efi`、`HfsPlus.efi`、`OpenCanopy.efi`、`OpenRuntime.efi`、`ResetNvramEntry.efi`、`MtkBtReset.efi`、`NullMothSafe.efi`）签名；
+   - 自签一张 RSA-2048 SHA-256 代码签名证书，对 `EFI/OC/` 下全部 8 个 `.efi`（`OpenCore.efi`、`HfsPlus.efi`、`OpenCanopy.efi`、`OpenRuntime.efi`、`ResetNvramEntry.efi`、`ParadePortReset.efi`、`MtkBtReset.efi`、`NullMothSafe.efi`）签名；
    - 在 BIOS 中进入 **Setup Mode**（清空密钥），在 Windows 下用 PowerShell 将联想原厂 `dbxDefault`、`dbDefault` + 自签证书追加写入 `db`，再写回原厂 `KEKDefault` 和 `PKDefault`，重启进 BIOS 打开 Secure Boot 即可双系统完美共存安全启动。
 
 ---

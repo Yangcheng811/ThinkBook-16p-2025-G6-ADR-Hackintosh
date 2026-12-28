@@ -2725,6 +2725,20 @@
 				<key>Arguments</key>
 				<string></string>
 				<key>Comment</key>
+				<string>Parade 1DA0:5511/55A1 Hub Port 1 pre-boot VBUS reset</string>
+				<key>Enabled</key>
+				<true/>
+				<key>HideVerbose</key>
+				<false/>
+				<key>LoadEarly</key>
+				<false/>
+				<key>Path</key>
+				<string>ParadePortReset.efi</string>
+			</dict>
+			<dict>
+				<key>Arguments</key>
+				<string></string>
+				<key>Comment</key>
 				<string>MT7925 USB BT CONNV3 pre-boot reset</string>
 				<key>Enabled</key>
 				<true/>
