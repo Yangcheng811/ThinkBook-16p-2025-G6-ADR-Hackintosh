@@ -1,15 +1,15 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M Dual-GPU Stable (`RembrandtGfx`, `v1.0.9-igpu`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M Dual-GPU Stable (`RembrandtGfx`, `v1.0.10-igpu`)
 
 <p align="center">
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 > [!CAUTION]
-> **Severe Bugs in Previous `v0.3.1-alpha` (and `raphael-610m-gfx` `v0.1.0-alpha`) — Please Upgrade to `v1.0.9-igpu`!**
+> **Severe Bugs in Previous `v0.3.1-alpha` (and `raphael-610m-gfx` `v0.1.0-alpha`) — Please Upgrade to `v1.0.10-igpu`!**
 > `v0.3.1-alpha` lacked the `displaypolicyd` GMUX bypass for `MacBookPro16,1` (causing a **backlight-on black screen at boot**), as well as the 2-CU `GE_PC_ALLOC` Metal/OpenGL fix and `alloclow` VRAM fallback (causing System Settings freezes and `?` icons). All of these severe bugs are fixed starting in `v1.0.0-igpu` (`RembrandtGfx v1.0.0`).
 
-> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Stable Release `v1.0.9-igpu`)**
-> - This branch provides the **stable OpenCore 1.0.9 EFI for BIOS Hybrid Graphics Mode** on the **Lenovo ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)**, driving the **AMD Radeon 610M (`1002:164e`) iGPU** via our custom-ported **`RembrandtGfx.kext` `v1.1.0`** ([source: `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)) alongside **NullMoth 3.1 / 3.4.1** for the **NVIDIA GeForce RTX 5060 Laptop GPU**.
+> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Stable Release `v1.0.10-igpu`)**
+> - This branch provides the **stable OpenCore 1.0.9 EFI for BIOS Hybrid Graphics Mode** on the **Lenovo ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)**, driving the **AMD Radeon 610M (`1002:164e`) iGPU** via our custom-ported **`RembrandtGfx.kext` `v1.2.0`** ([source: `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)) alongside **NullMoth 3.1 / 3.4.1** for the **NVIDIA GeForce RTX 5060 Laptop GPU**.
 > - Looking for **RTX 5060 Discrete-Direct mode (full dGPU-driven 240 Hz desktop animations & rendering)**? Switch to the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) branch (latest stable [`v1.2.8`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.8)).
 > - **SMBIOS Sanitized**: `PlatformInfo > Generic` contains placeholder values — **generate your own `MacBookPro16,1` SMBIOS before booting** (**do NOT boot with the all-zero `SystemUUID`, or macOS 26 Tahoe will stall during boot**).
 > - **Version History**: Only the latest stable release per branch is kept on GitHub Releases. Browse or download all historical versions in **[Version History (`VERSIONS.md`)](VERSIONS.md)**.
@@ -20,7 +20,7 @@
 
 > **Key macOS Architecture Fact**: macOS `WindowServer` (all desktop animations, Mission Control, Dock, Liquid Glass blur) **always runs on the GPU physically wired to the built-in display** — macOS cannot offload `WindowServer` compositing to a headless dGPU in Hybrid mode. Choose the branch that matches your workflow:
 
-| Aspect | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) (`v1.2.8` · **dGPU-Direct Daily Driver**) | **`igpu-610m-rembrandtgfx`** (`v1.0.9-igpu` · **Hybrid Dual-GPU Stable**) |
+| Aspect | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) (`v1.2.8` · **dGPU-Direct Daily Driver**) | **`igpu-610m-rembrandtgfx`** (`v1.0.10-igpu` · **Hybrid Dual-GPU Stable**) |
 |---|---|---|
 | **BIOS Graphics Mode** | **Discrete Graphics (dGPU Direct)** | **Hybrid Graphics (Switchable)** |
 | **Desktop & Animations** | **RTX 5060 (8 GB VRAM) drives `WindowServer` & all animations natively** | AMD 610M (2 CU / shared UMA) drives built-in eDP compositing; Metal compute & video decode offload to RTX 5060 |
@@ -51,7 +51,18 @@
 
 ---
 
-## What's New in `v1.0.8-igpu` (Latest Stable)
+## What's New in `v1.0.10-igpu` (Latest Stable)
+
+Powered by [`raphael-610m-gfx` `v1.2.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.0), **breaking through the 512 MB BIOS UMA wall in driver space without changing BIOS memory allocation**:
+
+1. **Pooled GTT Overflow v2 (`rmbgttoverflow=3`) — Free VRAM Jumps from `2.16 MB` to `305.2 MB`**
+   - Intercepts `IOAccelResource2::allocMemory` strictly for 610M (zero impact on RTX 5060) to route eligible `0x40` textures and non-scanout `0xc0` App `IOSurface`s into Apple's native O(1) `orphanedReusableSysMemoryPool` (aligned with native `0x363`/`0x33`, `wire=true`, `accel->0x380` event merging), while guarding active scanout framebuffers via `AMDHWDisplay::getDisplayPipeTransactionFlip`;
+   - Adds `wrapZeroVidMemory` hardware DMA/UBM `doFill` clearing for pooled `IOAccelSysMemory`, completely eliminating stale Apps/Spotlight icon textures;
+   - Cold-boot verified on 512 MB BIOS UMA: **`vramFreeBytes = 305.2 MB / 512 MB`**, **`alloclarge_fails = 0`** (down from 100k–1M+), `vramEvictionWaitTime = 0`, `Swap = 0`, 95% SysMem reuse rate, smooth multi-window animations, zero `gpuRestart` / WATCHDOG.
+
+---
+
+## Highlights from `v1.0.8-igpu` – `v1.0.9-igpu`
 
 Powered by [`raphael-610m-gfx` `v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0), delivering two major iGPU usability upgrades:
 
@@ -113,10 +124,10 @@ Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael
 
 - **`boot-args`**:
   ```text
-  -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist -rmbnodisklog -mtkbtaltmac -rmbprobefloor rmbmingfxclk=1600
+  -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist -rmbnodisklog -mtkbtaltmac -rmbprobefloor rmbmingfxclk=1600 rmbgttoverflow=3
   ```
 - **`Booter > Quirks > ResizeAppleGpuBars`**: `10`
-- **Driver Source Repository**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) (Tag: [`v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0)).
+- **Driver Source Repository**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) (Tag: [`v1.2.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.0)).
 
 ---
 
