@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.8` / `v1.0.9-igpu`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.8` / `v1.0.10-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook 16p G6 Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook 16p G6 Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -386,10 +386,30 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.0.10-igpu`
+<!-- tb-efi: tag=v1.0.10-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-29T21:58:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.10-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.10-igpu-EFI.zip efi_sha256=f26a9fca213271534388c4d9f4466835d626e00493bd3bc5b5239b4ae00ea088 -->
+- **更新时间 / Published**: `2026-12-29 21:58 +08:00` · **最新核显双卡正式版 / Latest iGPU**
+- **下载 / Download**: [GitHub Release (`v1.0.10-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.10-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.10-igpu)
+- **EFI Tree SHA-256**: `f26a9fca213271534388c4d9f4466835d626e00493bd3bc5b5239b4ae00ea088`
+
+**中文更新日志**：
+- **重大里程碑：升级 `RembrandtGfx.kext` 至 [`v1.2.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.0)（`raphael-610m-gfx@41ddf07`，SHA-256 `08e9910c...191f`）并开启 `rmbgttoverflow=3` — 512 MB 小 UMA 驱动级池化 GTT 溢流彻底击穿显存墙**：
+  - **O(1) 池化 GTT 溢流与扫描保护**：拦截 610M 专属 `IOAccelResource2::allocMemory`（零影响 RTX 5060），将非直扫 `0x40` 纹理与 App 窗口 `0xc0` `IOSurface` 路由至苹果原生 `orphanedReusableSysMemoryPool`（严格对齐 `0x363`/`0x33`、`wire=true` 与 `accel->0x380` 事件合并），并通过 `AMDHWDisplay::getDisplayPipeTransactionFlip` 保护扫描输出帧缓冲；
+  - **硬件 DMA/UBM `wrapZeroVidMemory` 清零**：针对苹果原生 `zeroVidMemory` 跳过 `IOAccelSysMemory` 清零导致的复用脏页串图，挂钩并触发 AMD 硬件 `doFill` 清零（保护 `mem+0x140` 事件字段，保留 `debug.rmb_gtt_gpuzero=0` 实时开关）；
+  - **512 MB BIOS UMA 实机冷启终验**：空闲 VRAM 从 **`2.16 MB` 暴增至 `305.2 MB`**（释放 60%）、**`debug.rmb_alloclarge_fails = 0`**（此前 10 万～104 万+）、`vramEvictionWaitTime = 0`、`Swap = 0`、路由 73,873 资源（110.9 GB）且 SysMem 复用率 **95%**，Apps/Dock 零串图秒出、多开窗口动画顺滑流畅、零 `gpuRestart` / WATCHDOG。
+- 完整保留 `v1.0.9-igpu` 全部特性（`ParadePortReset v1.1` + `MtkBtReset v1.1` + `WTLWirelessBt 05d61fc` 双向热重启双保险、`-rmbprobefloor`、`rmbmingfxclk=1600`、冷启 16 s 隔空投送、35.84 MB/s AirDrop TX、240 Hz + ProMotion 与 RTX 5060 共存），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.5.1`**。
+
+**English Changelog**:
+- **Major Milestone: Upgraded `RembrandtGfx.kext` to [`v1.2.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.0) (`raphael-610m-gfx@41ddf07`, SHA-256 `08e9910c...191f`) with `rmbgttoverflow=3` — Breaks Through the 512 MB BIOS UMA Wall**:
+  - **O(1) Pooled GTT Overflow & DisplayPipe Guard**: Hooks `IOAccelResource2::allocMemory` strictly for 610M (zero impact on RTX 5060) to route eligible `0x40` textures and non-scanout `0xc0` App `IOSurface`s into Apple's native `orphanedReusableSysMemoryPool` (aligned with native `0x363`/`0x33`, `wire=true`, `accel->0x380` event merging), while guarding active scanout framebuffers via `AMDHWDisplay::getDisplayPipeTransactionFlip`;
+  - **Hardware DMA/UBM `wrapZeroVidMemory` Clear**: Fixes stale icon textures by invoking AMD hardware `doFill` zeroing on pooled `IOAccelSysMemory` (preserving `mem+0x140` event fields; live toggle `debug.rmb_gtt_gpuzero=0`);
+  - **Cold-Boot Verified on 512 MB UMA**: Free VRAM jumps from **`2.16 MB` to `305.2 MB`** (60% free), **`debug.rmb_alloclarge_fails = 0`** (down from 100k–1M+), `vramEvictionWaitTime = 0`, `Swap = 0`, 95% SysMem reuse rate across 73,873 routed resources (110.9 GB), zero Apps/Dock icon corruption, smooth multi-window animations, zero `gpuRestart` / WATCHDOG.
+- Preserves all `v1.0.9-igpu` features (`ParadePortReset v1.1` + `MtkBtReset v1.1` + `WTLWirelessBt 05d61fc`, `-rmbprobefloor`, `rmbmingfxclk=1600`, 16 s cold-boot AirDrop, 35.84 MB/s AirDrop TX, 240 Hz + ProMotion & RTX 5060 coexistence) and bundles **`ThinkBook 16p G6 Toolbox v3.1.5.1`**.
+
 ### `v1.0.9-igpu`
-<!-- tb-efi: tag=v1.0.9-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-28T21:35:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.9-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.9-igpu-EFI.zip efi_sha256=0c70378df34de8b92ed7d466b57d31e1756f57bdfd7dcfb3381b3f169a300b95 -->
-- **更新时间 / Published**: `2026-12-28 21:35 +08:00` · **最新核显双卡正式版 / Latest iGPU**
-- **下载 / Download**: [GitHub Release (`v1.0.9-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.9-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.9-igpu)
+<!-- tb-efi: tag=v1.0.9-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-28T21:35:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.9-igpu.zip efi_sha256=0c70378df34de8b92ed7d466b57d31e1756f57bdfd7dcfb3381b3f169a300b95 -->
+- **更新时间 / Published**: `2026-12-28 21:35 +08:00`
+- **下载 / Download**: [v1.0.9-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.9-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.9-igpu)
 - **EFI Tree SHA-256**: `0c70378df34de8b92ed7d466b57d31e1756f57bdfd7dcfb3381b3f169a300b95`
 
 **中文更新日志**：

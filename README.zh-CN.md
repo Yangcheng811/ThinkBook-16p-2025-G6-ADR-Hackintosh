@@ -26,14 +26,14 @@
 ## 分支与发布版本（如何选择分支？）
 
 > [!TIP]
-> **AMD Radeon 610M 核显 + RTX 5060 双显卡分支最新正式版 [`v1.0.9-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.9-igpu)**（驱动源码 [`raphael-610m-gfx v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0)）
+> **AMD Radeon 610M 核显 + RTX 5060 双显卡分支最新正式版 [`v1.0.10-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.10-igpu)**（驱动源码 [`raphael-610m-gfx v1.2.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.0)）
 >
-> 如需在 **BIOS 混合模式** 下使用 **AMD Radeon 610M + RTX 5060 双显卡协同**，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支并下载正式版 [`v1.0.9-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.9-igpu)。
+> 如需在 **BIOS 混合模式** 下使用 **AMD Radeon 610M + RTX 5060 双显卡协同**，请切换至 **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** 分支并下载正式版 [`v1.0.10-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.10-igpu)。
 > *（注：旧测试版 `v0.3.1-alpha` 与驱动源码 `v0.1.0-alpha` 存在 `MacBookPro16,1` 开机黑屏、系统设置卡死等严重 Bug，请勿再使用。）*
 
 | 对比维度 | **`main`** *（默认 · 独显直连主力版）* | **[`igpu-610m-rembrandtgfx`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/igpu-610m-rembrandtgfx)** *（核显双卡正式版）* |
 |---|---|---|
-| **最新正式版** | [`v1.2.8`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.8) *（双向热重启 USB 掉盘与蓝牙漏复位双保险根治 + 35.84 MB/s 隔空投送）* | [`v1.0.9-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.9-igpu) *（同步双向热重启 USB/蓝牙双保险 + 纯 EFI 核显最低亮度修复）* |
+| **最新正式版** | [`v1.2.8`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.8) *（双向热重启 USB 掉盘与蓝牙漏复位双保险根治 + 35.84 MB/s 隔空投送）* | [`v1.0.10-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.10-igpu) *（GTT 溢流 v2 击穿 512 MB UMA 显存墙 + 纯 EFI 最低亮度修复 + 双向热重启双保险）* |
 | **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
 | **桌面与系统动画** | **RTX 5060（8 GB 显存）全程原生接管 `WindowServer` 与全部动画** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
 | **多窗口与高刷体验** | **极佳**（240 Hz + 多开几十个窗口 + 动态壁纸全程丝滑） | 轻中度办公流畅；**16 GB 内存 + 1 GB UMA 下多开重度窗口或动态壁纸时 2-CU 动画会掉帧**（建议 120 Hz + 静态壁纸） |
@@ -48,7 +48,7 @@
 - **`igpu-610m-rembrandtgfx`（`v1.0.0-igpu`）已完整修复并验证**：
   - 修复 `MacBookPro16,1` `displaypolicyd` GMUX 亮背光黑屏、2-CU `GE_PC_ALLOC`（Metal + OpenGL）打开「系统设置」卡死 / `?` 图标、`collect_stb` 40 秒看门狗死锁与 DarkWake ~21 秒黑屏；
   - 新增零磁盘修改的 **「关于本机」双显卡原生显示**、真实 `AMD Radeon 610M` 名称、`alloclow / allocboth` 小显存回退机制、原生 **240 Hz + ProMotion（60–240 Hz VRR）** eDP DSC、**MT7925 原生双向隔空投送** 与 **`MacBookPro16,1` 低电量模式**；
-  - **驱动源码已开源**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（[`v1.1.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.1.0)）。
+  - **驱动源码已开源**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（[`v1.2.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.0)）。
 - **历史版本归档**：Releases 页面仅展示各分支最新正式版，如需浏览或下载全部历史版本请访问 **[版本列表（VERSIONS.md）](VERSIONS.md)**。
 
 ---
