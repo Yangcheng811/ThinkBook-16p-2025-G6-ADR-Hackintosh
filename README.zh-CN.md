@@ -1,15 +1,15 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显双卡 (`RembrandtGfx`, `v1.0.9-igpu` / Beta `v1.1.0-igpu-beta2`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显双卡正式版 (`RembrandtGfx`, `v1.1.0-igpu`)
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b>
 </p>
 
 > [!CAUTION]
-> **旧测试版 `v0.3.1-alpha`（及驱动源码 `v0.1.0-alpha`）存在严重 Bug，请直接升级至 `v1.0.9-igpu`（或开启 Beta 通道升级 `v1.1.0-igpu-beta2`）！**
+> **旧测试版 `v0.3.1-alpha`（及驱动源码 `v0.1.0-alpha`）存在严重 Bug，请直接升级至 `v1.1.0-igpu`！**
 > `v0.3.1-alpha` 在切换至 `MacBookPro16,1` 后缺少 `displaypolicyd` GMUX 绕过补丁会导致**开机亮背光黑屏**，且缺少 2-CU `GE_PC_ALLOC` OpenGL/Metal 补丁与 `alloclow` 显存回退机制会导致打开「系统设置」等界面时桌面卡死与图标显示 `?`。以上问题均已在 `v1.0.0-igpu` 起（`RembrandtGfx v1.0.0`）彻底修复。
 
-> **分支说明（`igpu-610m-rembrandtgfx` — 核显 + RTX 5060 双显卡：正式版 `v1.0.9-igpu` / 测试版 `v1.1.0-igpu-beta2`）**
-> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 在 **BIOS 混合模式（Hybrid Graphics）** 下的 **AMD Radeon 610M (`1002:164e`) 核显 + NVIDIA RTX 5060 双显卡 OpenCore 1.0.9 EFI**，最新 Beta 测试版 [`v1.1.0-igpu-beta2`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.0-igpu-beta2) 基于开源移植的 **`RembrandtGfx.kext` `v1.2.1`**（[源码仓库 `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)）与 **NullMoth 3.1 / 3.4.1** 协同运行。
+> **分支说明（`igpu-610m-rembrandtgfx` — 核显 + RTX 5060 双显卡正式版 `v1.1.0-igpu`）**
+> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 在 **BIOS 混合模式（Hybrid Graphics）** 下的 **AMD Radeon 610M (`1002:164e`) 核显 + NVIDIA RTX 5060 双显卡 OpenCore 1.0.9 正式版 EFI**，最新正式版 [`v1.1.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.0-igpu) 基于开源移植的 **`RembrandtGfx.kext` `v1.2.1`**（[源码仓库 `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)）与 **NullMoth 3.1 / 3.4.1** 协同运行。
 > - 如需 **RTX 5060 独显直连（全程接管 240 Hz 桌面动画与全部渲染）**，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（最新正式版 [`v1.2.8`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.8)）。
 > - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已脱敏为占位符，**使用前请自行生成 `MacBookPro16,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
 > - **历史版本入口**：GitHub Releases 仅保留各分支最新正式版，全部历史版本请见 **[版本列表（VERSIONS.md）](VERSIONS.md)**。
@@ -20,7 +20,7 @@
 
 > **核心技术背景**：macOS 的桌面与系统动画（`WindowServer`，负责调度中心、程序坞、最小化、Liquid Glass 毛玻璃）**强制运行在物理直连内屏的那张显卡上**，无法在混合模式下由无屏显的独显软件接管。因此两条分支定位完全不同，请按自身场景选择：
 
-| 对比维度 | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main)（`v1.2.8` · **独显直连主力版**） | **`igpu-610m-rembrandtgfx`**（`v1.0.9-igpu` 正式版 / `v1.1.0-igpu-beta2` 测试版） |
+| 对比维度 | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main)（`v1.2.8` · **独显直连主力版**） | **`igpu-610m-rembrandtgfx`**（`v1.1.0-igpu` · **核显双卡正式版**） |
 |---|---|---|
 | **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
 | **桌面 / 动画接管** | **RTX 5060（8 GB 显存）全程原生接管** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
@@ -51,14 +51,16 @@
 
 ---
 
-## `v1.1.0-igpu-beta2`（最新 Beta 测试版）更新内容
+## `v1.1.0-igpu`（最新正式版）更新内容
 
-基于 [`raphael-610m-gfx` `v1.2.1`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.1)（GTT 溢流 v2.5），**在击穿 BIOS 512 MB UMA 显存墙的同时彻底根治程序坞 (Dock) 图标偶发串图**：
+基于 [`raphael-610m-gfx` `v1.2.1`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.1)（GTT 溢流 v2.5）与 **`SSDT-ALIBFix.aml` Rev 2**，**击穿 BIOS 512 MB UMA 显存墙且 100% 零串图，同时修复经 OpenCore 启动 Windows 息屏现代待机无响应问题**：
 
 1. **驱动级池化 GTT 溢流 v2.5（`rmbgttoverflow=3` + `rmbgttcpuzero=1` + `rmbgttprunemaps=2`）— 512 MB 小 UMA 空闲显存 `305.2 MB` 且 100% 零串图**
    - 拦截 610M 专属 `IOAccelResource2::allocMemory`（零影响 RTX 5060），将非直扫 `0x40` 纹理与 App 窗口 `0xc0` `IOSurface` 路由至苹果原生 O(1) 复用池 `orphanedReusableSysMemoryPool`，并通过 `AMDHWDisplay::getDisplayPipeTransactionFlip` 保护活动扫描输出帧缓冲；
    - 将异步 `SDMA0_PAGE` 清零升级为命中池后立即执行**同步 CPU `bzero` + `flushProcessorCacheForOut()`** 并调用原生 **`IOAccelMemory::pruneOrphanedMappings()`** 清理旧孤儿 GPU VA 映射，杜绝漏清零与 PTE 错用，同时将 `gartUsedBytes` 压降超一半（`338.5 MB / 6.0 GB`）；
    - 512 MB BIOS UMA 实机冷启实测：**`pool_hits == cpu_zeroes == maps_pruned`（`26,735 / 26,735`，差值 `0`）**、**`vramFreeBytes = 305.2 MB / 512 MB`**、**`alloclarge_fails = 0`**、`vramEvictionWaitTime = 0`、`Swap = 0`、SysMem 复用率 **93%**，Dock 与 Apps 图标 100% 正常零串图、零 `gpuRestart` / WATCHDOG。
+2. **修复经 OpenCore 启动 Windows 息屏现代待机（S0ix）无响应（`SSDT-ALIBFix.aml` Rev 2，112 B）**
+   - 补齐 `If (_OSI ("Darwin"))` 隔离判断，macOS 维持返回 `Zero`，Windows 等非 Darwin 系统完整转发 `\_SB.XLIB(Arg0, Arg1)`（与 `main` 分支字节码一致），双向实机验收 macOS 启动与 Windows 长时间自动息屏唤醒均正常。
 
 ---
 
