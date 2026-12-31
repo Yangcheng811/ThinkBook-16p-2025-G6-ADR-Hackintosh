@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.8` / `v1.0.9-igpu`）及当前活跃测试版（`v1.1.0-igpu-beta2`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.8` / `v1.1.0-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook 16p G6 Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook 16p G6 Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -386,10 +386,30 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.1.0-igpu`
+<!-- tb-efi: tag=v1.1.0-igpu channel=hybrid prerelease=false deprecated=false published=2027-01-01T02:56:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.1.0-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.1.0-igpu-EFI.zip efi_sha256=8965e2eb6e52b0b4384433967728e60b9ab9d9db9cf64151ec3d3d0e730e7581 -->
+- **更新时间 / Published**: `2027-01-01 02:56 +08:00` · **最新核显双卡正式版 / Latest Stable iGPU**
+- **下载 / Download**: [GitHub Release (`v1.1.0-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.0-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.1.0-igpu)
+- **EFI Tree SHA-256**: `8965e2eb6e52b0b4384433967728e60b9ab9d9db9cf64151ec3d3d0e730e7581`
+
+**中文更新日志**：
+- **重大修复：同步升级 `EFI/OC/ACPI/SSDT-ALIBFix.aml` 至 Rev 2（112 B，SHA-256 `e8236571...01fe`）— 修复从核显分支 OpenCore 启动 Windows 后自动息屏 / 现代待机（S0ix）无响应死机**：
+  - 替换原核显分支残留的 52 B Rev 1（对 Windows 固定返回 `0`），改为仅 `If (_OSI ("Darwin"))` 返回 `Zero`、非 Darwin 系统完整转发 `\_SB.XLIB(Arg0, Arg1)`（与 `main` 分支字节码一致），已通过 macOS 启动与 Windows 长时间自动息屏唤醒双向验收。
+- **里程碑转正：正式合入 `RembrandtGfx.kext` [`v1.2.1`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.1)（`raphael-610m-gfx@7707f18`，GTT 溢流 v2.5）并默认启用 `rmbgttoverflow=3`**：
+  - 同步 CPU 清零 + 缓存刷出（`rmbgttcpuzero=1`）+ 清理孤儿 GPU VA 映射（`rmbgttprunemaps=2`）+ DisplayPipe 扫描保护，512 MB BIOS UMA 实测空闲 VRAM **`2.16 MB → 305.2 MB`**、**`alloclarge_fails = 0`**、`pool_hits == cpu_zeroes == maps_pruned`（差值 `0`）、`gartUsedBytes` 减半至 **`338.5 MB / 6.0 GB`**、0 次 `gpuRestart`、Dock & Apps 100% 零串图。
+- 完整保留 `v1.0.9-igpu` 全部特性（`ParadePortReset v1.1` + `MtkBtReset v1.1` + `WTLWirelessBt 05d61fc`、`-rmbprobefloor`、`rmbmingfxclk=1600`、冷启 16 s 隔空投送、35.84 MB/s AirDrop TX、240 Hz + ProMotion 与 RTX 5060 共存），配套附带 **`ThinkBook 16p G6 Toolbox v3.1.5.2`**（修复浅色 OpenCore 主题白字看不清）。
+
+**English Changelog**:
+- **Critical Fix: Upgraded `EFI/OC/ACPI/SSDT-ALIBFix.aml` to Rev 2 (112 B, SHA-256 `e8236571...01fe`) — Fixes Windows Modern Standby (S0ix) Freeze After Automatic Screen-Off**:
+  - Replaces legacy 52-byte Rev 1 (which returned `Zero` to Windows) with `_OSI("Darwin")` gating and `\_SB.XLIB(Arg0, Arg1)` pass-through for non-Darwin OSes (bytecode-identical to `main`); verified on both macOS boot and extended Windows automatic screen-off / wake.
+- **Graduated to Stable: `RembrandtGfx.kext` [`v1.2.1`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.1) (`raphael-610m-gfx@7707f18`, GTT Overflow v2.5) with `rmbgttoverflow=3`**:
+  - Pooled GTT overflow with synchronous CPU zero/flush (`rmbgttcpuzero=1`), native `IOAccelMemory::pruneOrphanedMappings()` (`rmbgttprunemaps=2`), and DisplayPipe scanout guard — boosting 512 MB UMA free VRAM from **`2.16 MB` to `305.2 MB`** with **`alloclarge_fails = 0`**, `pool_hits == cpu_zeroes == maps_pruned` (0 gap), `gartUsedBytes = 338.5 MB / 6.0 GB`, 0 `gpuRestart`, and 100% clean Dock & Apps icons.
+- Preserves all `v1.0.9-igpu` features and bundles **`ThinkBook 16p G6 Toolbox v3.1.5.2`** (fixing white labels on light OpenCore themes).
+
 ### `v1.1.0-igpu-beta2`
-<!-- tb-efi: tag=v1.1.0-igpu-beta2 channel=hybrid prerelease=true deprecated=false published=2026-12-30T14:52:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.1.0-igpu-beta2/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.1.0-igpu-beta2-EFI.zip efi_sha256=7c026c65327b5815264a517a3bcdf667e0666741e9c86ff567808577eb1ee649 -->
-- **更新时间 / Published**: `2026-12-30 14:52 +08:00` · **最新测试版 / Latest Beta Prerelease**
-- **下载 / Download**: [GitHub Release (`v1.1.0-igpu-beta2`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.0-igpu-beta2) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.1.0-igpu-beta2)
+<!-- tb-efi: tag=v1.1.0-igpu-beta2 channel=hybrid prerelease=true deprecated=false published=2026-12-30T14:52:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.1.0-igpu-beta2.zip efi_sha256=7c026c65327b5815264a517a3bcdf667e0666741e9c86ff567808577eb1ee649 -->
+- **更新时间 / Published**: `2026-12-30 14:52 +08:00`
+- **下载 / Download**: [v1.1.0-igpu-beta2.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.1.0-igpu-beta2.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.1.0-igpu-beta2)
 - **EFI Tree SHA-256**: `7c026c65327b5815264a517a3bcdf667e0666741e9c86ff567808577eb1ee649`
 
 **中文更新日志**：
@@ -427,9 +447,9 @@
 - Preserves all `v1.0.9-igpu` features (`ParadePortReset v1.1` + `MtkBtReset v1.1` + `WTLWirelessBt 05d61fc`, `-rmbprobefloor`, `rmbmingfxclk=1600`, 16 s cold-boot AirDrop, 35.84 MB/s AirDrop TX, 240 Hz + ProMotion & RTX 5060 coexistence) and bundles **`ThinkBook 16p G6 Toolbox v3.1.5.1`**.
 
 ### `v1.0.9-igpu`
-<!-- tb-efi: tag=v1.0.9-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-28T21:35:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.0.9-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.0.9-igpu-EFI.zip efi_sha256=0c70378df34de8b92ed7d466b57d31e1756f57bdfd7dcfb3381b3f169a300b95 -->
-- **更新时间 / Published**: `2026-12-28 21:35 +08:00` · **最新核显双卡正式版 / Latest Stable iGPU**
-- **下载 / Download**: [GitHub Release (`v1.0.9-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.0.9-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.9-igpu)
+<!-- tb-efi: tag=v1.0.9-igpu channel=hybrid prerelease=false deprecated=false published=2026-12-28T21:35:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.9-igpu.zip efi_sha256=0c70378df34de8b92ed7d466b57d31e1756f57bdfd7dcfb3381b3f169a300b95 -->
+- **更新时间 / Published**: `2026-12-28 21:35 +08:00`
+- **下载 / Download**: [v1.0.9-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.0.9-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.0.9-igpu)
 - **EFI Tree SHA-256**: `0c70378df34de8b92ed7d466b57d31e1756f57bdfd7dcfb3381b3f169a300b95`
 
 **中文更新日志**：
