@@ -51,6 +51,9 @@
   - **Driver Source Code**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) ([`v1.3.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.3.0)).
 - **Version Archive**: The Releases page only displays the latest stable release per branch. Browse or download all historical releases in **[Version History (`VERSIONS.md`)](VERSIONS.md)**.
 
+> [!NOTE]
+> **Roadmap — Unified Single-Branch EFI Coming Soon**: In the coming weeks, `main` (Discrete-Direct) and `igpu-610m-rembrandtgfx` (Hybrid Dual-GPU) will be **merged into a single unified EFI branch** so one EFI works seamlessly under both BIOS graphics modes with zero manual switching. Existing **ThinkBook 16p G6 Toolbox** users will receive a smooth automatic migration.
+
 ---
 
 ## Screenshots

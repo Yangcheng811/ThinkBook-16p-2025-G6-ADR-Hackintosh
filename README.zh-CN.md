@@ -51,6 +51,9 @@
   - **驱动源码已开源**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（[`v1.3.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.3.0)）。
 - **历史版本归档**：Releases 页面仅展示各分支最新正式版，如需浏览或下载全部历史版本请访问 **[版本列表（VERSIONS.md）](VERSIONS.md)**。
 
+> [!NOTE]
+> **路线图预告 — 未来几周内将合并双分支**：在未来几周内，本项目计划将 `main`（独显直连）与 `igpu-610m-rembrandtgfx`（核显双卡）**合并为单一通用 EFI 分支**，实现一套 EFI 同时无感兼容 BIOS「独显直连」与「混合显卡」两种模式；已安装 **ThinkBook 16p G6 Toolbox** 的用户届时可直接平滑迁移升级。
+
 ---
 
 ## 实机截图
