@@ -34,6 +34,9 @@
 - **Choose `main` (Discrete-Direct — recommended for most daily users)**: If you want **buttery 240 Hz animations under heavy multi-window / Dynamic Wallpaper loads**, and play **RAM-hungry Windows AAA games on a 16 GB laptop** (keeps all 16 GB RAM available).
 - **Choose `igpu-610m-rembrandtgfx` (Hybrid Dual-GPU Stable)**: If you prioritize **lighter power draw / battery life**, want **zero BIOS switching** between Windows and macOS, want to use **both 610M + RTX 5060 together**, or have **32 GB RAM** (where allocating 2 GB BIOS UMA is painless).
 
+> [!NOTE]
+> **Roadmap — Unified Single-Branch EFI Coming Soon**: In the coming weeks, `igpu-610m-rembrandtgfx` (Hybrid Dual-GPU) and `main` (Discrete-Direct) will be **merged into a single unified EFI branch** so one EFI works seamlessly under both BIOS graphics modes with zero manual switching. Existing **ThinkBook 16p G6 Toolbox** users will receive a smooth automatic migration.
+
 ---
 
 ## Screenshots (macOS 26.7.4 Tahoe — Hybrid / Dual-GPU Mode)
