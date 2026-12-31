@@ -1,15 +1,15 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M Dual-GPU Stable (`RembrandtGfx`, `v1.1.0-igpu`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M Dual-GPU Stable (`RembrandtGfx`, `v1.2.0-igpu`)
 
 <p align="center">
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 > [!CAUTION]
-> **Severe Bugs in Previous `v0.3.1-alpha` (and `raphael-610m-gfx` `v0.1.0-alpha`) — Please Upgrade to `v1.1.0-igpu`!**
+> **Severe Bugs in Previous `v0.3.1-alpha` (and `raphael-610m-gfx` `v0.1.0-alpha`) — Please Upgrade to `v1.2.0-igpu`!**
 > `v0.3.1-alpha` lacked the `displaypolicyd` GMUX bypass for `MacBookPro16,1` (causing a **backlight-on black screen at boot**), as well as the 2-CU `GE_PC_ALLOC` Metal/OpenGL fix and `alloclow` VRAM fallback (causing System Settings freezes and `?` icons). All of these severe bugs are fixed starting in `v1.0.0-igpu` (`RembrandtGfx v1.0.0`).
 
-> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Stable `v1.1.0-igpu`)**
-> - This branch provides the **stable OpenCore 1.0.9 EFI for BIOS Hybrid Graphics Mode** on the **Lenovo ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)**; latest stable [`v1.1.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.0-igpu) drives the **AMD Radeon 610M (`1002:164e`) iGPU** via our custom-ported **`RembrandtGfx.kext` `v1.2.1`** ([source: `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)) alongside **NullMoth 3.1 / 3.4.1** for the **NVIDIA GeForce RTX 5060 Laptop GPU**.
+> **Branch Notice (`igpu-610m-rembrandtgfx` — Dual-GPU Stable `v1.2.0-igpu`)**
+> - This branch provides the **stable OpenCore 1.0.9 EFI for BIOS Hybrid Graphics Mode** on the **Lenovo ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)**; latest stable [`v1.2.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-igpu) drives the **AMD Radeon 610M (`1002:164e` / Fire Range `1002:13c0`) iGPU** via our custom-ported **`RembrandtGfx.kext` `v1.3.0`** ([source: `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)) and **Surgical PAT `PA6=WB`** alongside **NullMoth 3.1 / 3.4.1** for the **NVIDIA GeForce RTX 5060 Laptop GPU**.
 > - Looking for **RTX 5060 Discrete-Direct mode (full dGPU-driven 240 Hz desktop animations & rendering)**? Switch to the [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) branch (latest stable [`v1.2.8`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.8)).
 > - **SMBIOS Sanitized**: `PlatformInfo > Generic` contains placeholder values — **generate your own `MacBookPro16,1` SMBIOS before booting** (**do NOT boot with the all-zero `SystemUUID`, or macOS 26 Tahoe will stall during boot**).
 > - **Version History**: Only the latest stable release per branch is kept on GitHub Releases. Browse or download all historical versions in **[Version History (`VERSIONS.md`)](VERSIONS.md)**.
@@ -20,7 +20,7 @@
 
 > **Key macOS Architecture Fact**: macOS `WindowServer` (all desktop animations, Mission Control, Dock, Liquid Glass blur) **always runs on the GPU physically wired to the built-in display** — macOS cannot offload `WindowServer` compositing to a headless dGPU in Hybrid mode. Choose the branch that matches your workflow:
 
-| Aspect | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) (`v1.2.8` · **dGPU-Direct Daily Driver**) | **`igpu-610m-rembrandtgfx`** (`v1.1.0-igpu` · **Hybrid Dual-GPU Stable**) |
+| Aspect | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) (`v1.2.8` · **dGPU-Direct Daily Driver**) | **`igpu-610m-rembrandtgfx`** (`v1.2.0-igpu` · **Hybrid Dual-GPU Stable**) |
 |---|---|---|
 | **BIOS Graphics Mode** | **Discrete Graphics (dGPU Direct)** | **Hybrid Graphics (Switchable)** |
 | **Desktop & Animations** | **RTX 5060 (8 GB VRAM) drives `WindowServer` & all animations natively** | AMD 610M (2 CU / shared UMA) drives built-in eDP compositing; Metal compute & video decode offload to RTX 5060 |
@@ -51,7 +51,21 @@
 
 ---
 
-## What's New in `v1.1.0-igpu` (Latest Stable)
+## What's New in `v1.2.0-igpu` (Latest Stable)
+
+Powered by [`raphael-610m-gfx` `v1.3.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.3.0) (with community contributions from **[@Game-5040](https://github.com/Game-5040)** / [`gpumux-610m-macos`](https://github.com/Game-5040/gpumux-610m-macos), GPL-2.0) and a **dual-GPU-safe Surgical PAT `PA6=WB` kernel patch**:
+
+1. **`RembrandtGfx.kext` `v1.3.0` — Fire Range `1002:13c0`, `WindowServer` VRAM Fast-Path, True Backlight-Off & SMU Sleep Downclock**
+   - **AMD Fire Range 610M (`1002:13c0`, Ryzen 9000HX) Support**: Recognizes and spoofs `1002:13c0` alongside `1002:164e` (Raphael) with zero regression;
+   - **`WindowServer` VRAM Fast-Path Layered Over GTT v2.5** (default ON `cap=180 MB` with `64 MB` free-VRAM safety floor, opt-out `-rmbnowsvram`): Keeps hot `WindowServer` compositing surfaces in fast native VRAM while routing remaining large surfaces through GTT v2.5 (`pool_hits == cpu_zeroes == maps_pruned`, zero icon corruption) and adds lock-free O(1) VRAM telemetry (`debug.rmb_vram_free_mb`, `debug.rmb_gtt_skip_ws_vram`);
+   - **True Display-Off Backlight, DMUB Reset Race Fix, Opt-In `-rmbkeepdsc` & SMU 400 MHz Sleep Downclock**: Cleanly powers down eDP backlight (`BL_PWM_CNTL=0` + `PANEL_BLON=0` preserving `VDD`) while staying 100% compatible with `-rmbprobefloor` (CSOT `0e77:1659` 0-bar dim floor), drops `rmbmingfxclk` to `400 MHz` during sleep and restores on wake, and adds opt-in `-rmbkeepdsc` & `rmbqcshim=1`.
+2. **Surgical PAT `PA6=WB` Kernel Patch (macOS 15.0+ / 26.x, Dual-GPU Safe)**
+   - Replaces stock `Algrey / Zormeister` (`PA6=0x07 UC-`) with a surgical patch (`89c081e2ffff00ff81ca000001000f30` → `89c081e2ffff00ff81ca000006000f30`) that sets only `PA6=0x06 WB` while preserving `PA2/PA3/PA7=UC-/UC` to keep RTX 5060 `NVRM` MMIO (`caching=1 UC`) 100% intact.
+   - Cold-boot verified on ThinkBook 16p 2025 (macOS 26.7.5 `25G450`, 610M + RTX 5060 NullMoth 3.4.1): `pool_hits == cpu_zeroes == maps_pruned = 13,401` (0 gap), `rmb_gtt_skip_ws_vram = 58`, `rmb_vram_free_mb = 801 MB`, `alloclarge_fails = 0`, 240 Hz ProMotion, 0-bar visible dim floor, I2C touchpad & Wi-Fi 7/BT all working cleanly.
+
+---
+
+## Highlights from `v1.1.0-igpu`
 
 Powered by [`raphael-610m-gfx` `v1.2.1`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.1) (GTT Overflow v2.5) and **`SSDT-ALIBFix.aml` Rev 2**, **breaking through the 512 MB BIOS UMA wall with zero icon corruption while fixing Windows Modern Standby freezes**:
 
@@ -129,7 +143,8 @@ Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael
   -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist -rmbnodisklog -mtkbtaltmac -rmbprobefloor rmbmingfxclk=1600 rmbgttoverflow=3
   ```
 - **`Booter > Quirks > ResizeAppleGpuBars`**: `10`
-- **Driver Source Repository**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) (Tag: [`v1.2.1`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.1)).
+- **PAT Kernel Patch (15.0+)**: `Surgical | _mtrr_update_action / _pat_init | Fix PAT PA6=WB (keep PA2/3/7 UC) | 15.0+` (`Enabled = true`, replaces `Algrey / Zormeister 15.0+`)
+- **Driver Source Repository**: [`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx) (Tag: [`v1.3.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.3.0)).
 
 ---
 
@@ -142,5 +157,6 @@ Powered by [`raphael-610m-gfx` `v1.0.0`](https://github.com/Yangcheng811/raphael
 
 ### Open-Source Credits
 - Upstream iGPU bring-up architecture: [caoshiyuan0211-blip / winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh) (`RembrandtGfx`)
+- Fire Range `1002:13c0`, `WS VRAM Fast-Path`, `-rmbkeepdsc`, true display-off backlight, DMUB reset fix, SMU sleep downclock & Surgical PAT `PA6=WB` verification: **[@Game-5040](https://github.com/Game-5040)** ([`gpumux-610m-macos`](https://github.com/Game-5040/gpumux-610m-macos), GPL-2.0; [`raphael-610m-gfx#1`](https://github.com/Yangcheng811/raphael-610m-gfx/issues/1))
 - 2-CU `GE_PC_ALLOC` & `alloclow` VRAM fallback references: RLuf 610M patches & `wzh4869/Radeon-680M-Hackintosh`
 - Full platform credits & component licenses: see `LICENSES/` and [`main` README](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/blob/main/README.md).

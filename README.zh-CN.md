@@ -1,15 +1,15 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显双卡正式版 (`RembrandtGfx`, `v1.1.0-igpu`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显双卡正式版 (`RembrandtGfx`, `v1.2.0-igpu`)
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b>
 </p>
 
 > [!CAUTION]
-> **旧测试版 `v0.3.1-alpha`（及驱动源码 `v0.1.0-alpha`）存在严重 Bug，请直接升级至 `v1.1.0-igpu`！**
+> **旧测试版 `v0.3.1-alpha`（及驱动源码 `v0.1.0-alpha`）存在严重 Bug，请直接升级至 `v1.2.0-igpu`！**
 > `v0.3.1-alpha` 在切换至 `MacBookPro16,1` 后缺少 `displaypolicyd` GMUX 绕过补丁会导致**开机亮背光黑屏**，且缺少 2-CU `GE_PC_ALLOC` OpenGL/Metal 补丁与 `alloclow` 显存回退机制会导致打开「系统设置」等界面时桌面卡死与图标显示 `?`。以上问题均已在 `v1.0.0-igpu` 起（`RembrandtGfx v1.0.0`）彻底修复。
 
-> **分支说明（`igpu-610m-rembrandtgfx` — 核显 + RTX 5060 双显卡正式版 `v1.1.0-igpu`）**
-> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 在 **BIOS 混合模式（Hybrid Graphics）** 下的 **AMD Radeon 610M (`1002:164e`) 核显 + NVIDIA RTX 5060 双显卡 OpenCore 1.0.9 正式版 EFI**，最新正式版 [`v1.1.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.1.0-igpu) 基于开源移植的 **`RembrandtGfx.kext` `v1.2.1`**（[源码仓库 `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)）与 **NullMoth 3.1 / 3.4.1** 协同运行。
+> **分支说明（`igpu-610m-rembrandtgfx` — 核显 + RTX 5060 双显卡正式版 `v1.2.0-igpu`）**
+> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 在 **BIOS 混合模式（Hybrid Graphics）** 下的 **AMD Radeon 610M (`1002:164e` / Fire Range `1002:13c0`) 核显 + NVIDIA RTX 5060 双显卡 OpenCore 1.0.9 正式版 EFI**，最新正式版 [`v1.2.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-igpu) 基于开源移植的 **`RembrandtGfx.kext` `v1.3.0`**（[源码仓库 `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)）与 **外科手术式 PAT `PA6=WB`**，与 **NullMoth 3.1 / 3.4.1** 协同运行。
 > - 如需 **RTX 5060 独显直连（全程接管 240 Hz 桌面动画与全部渲染）**，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（最新正式版 [`v1.2.8`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.8)）。
 > - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已脱敏为占位符，**使用前请自行生成 `MacBookPro16,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
 > - **历史版本入口**：GitHub Releases 仅保留各分支最新正式版，全部历史版本请见 **[版本列表（VERSIONS.md）](VERSIONS.md)**。
@@ -20,7 +20,7 @@
 
 > **核心技术背景**：macOS 的桌面与系统动画（`WindowServer`，负责调度中心、程序坞、最小化、Liquid Glass 毛玻璃）**强制运行在物理直连内屏的那张显卡上**，无法在混合模式下由无屏显的独显软件接管。因此两条分支定位完全不同，请按自身场景选择：
 
-| 对比维度 | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main)（`v1.2.8` · **独显直连主力版**） | **`igpu-610m-rembrandtgfx`**（`v1.1.0-igpu` · **核显双卡正式版**） |
+| 对比维度 | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main)（`v1.2.8` · **独显直连主力版**） | **`igpu-610m-rembrandtgfx`**（`v1.2.0-igpu` · **核显双卡正式版**） |
 |---|---|---|
 | **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
 | **桌面 / 动画接管** | **RTX 5060（8 GB 显存）全程原生接管** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
@@ -51,7 +51,21 @@
 
 ---
 
-## `v1.1.0-igpu`（最新正式版）更新内容
+## `v1.2.0-igpu`（最新正式版）更新内容
+
+基于 [`raphael-610m-gfx` `v1.3.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.3.0)（合入社区开发者 **[@Game-5040](https://github.com/Game-5040)** / [`gpumux-610m-macos`](https://github.com/Game-5040/gpumux-610m-macos) 的 GPL-2.0 贡献）与**双卡安全的外科手术式 PAT `PA6=WB` 内核补丁**：
+
+1. **升级 `RembrandtGfx.kext` 至 `v1.3.0` — Fire Range `1002:13c0` 支持、`WindowServer` VRAM 快速通道、真息屏关背光与 SMU 睡眠降频**
+   - **AMD Fire Range 610M（`1002:13c0`，锐龙 9000HX）原生支持**：同步识别并伪装 `1002:13c0`，对现有 Raphael `1002:164e` 零回归；
+   - **`WindowServer` VRAM 快速通道叠加 GTT v2.5**（默认开启 `cap=180 MB` + `64 MB` 空闲显存安全底线，可用 `-rmbnowsvram` 关闭）：将高频 `WindowServer` 合成热表面留在原生高速 VRAM 中，其余大表面继续走 GTT v2.5（保持 `pool_hits == cpu_zeroes == maps_pruned` 100% 零串图），并新增无锁 O(1) 原生显存遥测（`debug.rmb_vram_free_mb`、`debug.rmb_gtt_skip_ws_vram`）；
+   - **息屏真关背光、DMUB 复位竞态修复、可选 `-rmbkeepdsc` 与 SMU 400 MHz 睡眠降频**：息屏时真正关闭 eDP 背光（清 `BL_PWM_CNTL` + `PANEL_BLON` 保留 `VDD`）且与 `-rmbprobefloor`（CSOT `0e77:1659` 0 格微亮不黑屏）100% 兼容；睡眠期自动将 `rmbmingfxclk` 降至 `400 MHz` 醒后恢复；同步提供纯 opt-in `-rmbkeepdsc` 与 `rmbqcshim=1`。
+2. **双卡外科手术式 PAT `PA6=WB` 内核补丁（macOS 15.0+ / 26.x）**
+   - 停用原 `Algrey / Zormeister` 15.0+ 补丁（原补丁将 `PA6` 设为 `0x07 UC-` 拖慢核显 VRAM/GART），启用仅将 `PA6` 设为 `0x06 WB`、保留 `PA2/PA3/PA7=UC-/UC` 的精确补丁（`89c081e2ffff00ff81ca000001000f30` → `89c081e2ffff00ff81ca000006000f30`），既提速 610M 访存，又完整保护 RTX 5060 `NVRM` MMIO（`caching=1 UC`）。
+   - ThinkBook 16p 2025（macOS 26.7.5 `25G450`，610M + RTX 5060 NullMoth 3.4.1）冷启验收：`pool_hits == cpu_zeroes == maps_pruned = 13,401`（零误差）、`rmb_gtt_skip_ws_vram = 58`、`rmb_vram_free_mb = 801 MB`、`alloclarge_fails = 0`，240 Hz ProMotion、0 格微亮、I2C 触控板与 Wi-Fi 7 / 蓝牙全部正常。
+
+---
+
+## `v1.1.0-igpu` 核心更新内容
 
 基于 [`raphael-610m-gfx` `v1.2.1`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.1)（GTT 溢流 v2.5）与 **`SSDT-ALIBFix.aml` Rev 2**，**击穿 BIOS 512 MB UMA 显存墙且 100% 零串图，同时修复经 OpenCore 启动 Windows 息屏现代待机无响应问题**：
 
@@ -129,7 +143,8 @@
   -v keepsyms=1 nvfb=1 nvaccel=1 nvfbheads=4 nvfbhotplugpoll=3 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 -vi2c-force-polling mtkfe=native mtknativeif=1 revpatch=sbvmm,cpuname nmxaudio=2 ps2kbdonly=1 ps2rst=0 -lilubetaall -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnopresdiag -rmbnodmubpoll -btleadv -btleadvnodupfilter -btleadvlocalkeys -btleadvirklist -rmbnodisklog -mtkbtaltmac -rmbprobefloor rmbmingfxclk=1600 rmbgttoverflow=3
   ```
 - **`Booter > Quirks > ResizeAppleGpuBars`**：`10`
-- **驱动源码仓库**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（Tag: [`v1.2.1`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.2.1)）。
+- **PAT 内核补丁（15.0+）**：`Surgical | _mtrr_update_action / _pat_init | Fix PAT PA6=WB (keep PA2/3/7 UC) | 15.0+`（已启用，替代原 `Algrey / Zormeister 15.0+`）
+- **驱动源码仓库**：[`Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)（Tag: [`v1.3.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.3.0)）。
 
 ---
 
@@ -142,5 +157,6 @@
 
 ### 开源致谢
 - 上游核显驱动架构：[caoshiyuan0211-blip / winmax2-2022-6800u-hackintosh](https://github.com/caoshiyuan0211-blip/winmax2-2022-6800u-hackintosh)（`RembrandtGfx`）
+- Fire Range `1002:13c0`、`WS VRAM Fast-Path`、`-rmbkeepdsc`、息屏真关背光、DMUB 复位修复、SMU 睡眠降频与外科手术式 PAT `PA6=WB` 验证：**[@Game-5040](https://github.com/Game-5040)**（[`gpumux-610m-macos`](https://github.com/Game-5040/gpumux-610m-macos)，GPL-2.0；[`raphael-610m-gfx#1`](https://github.com/Yangcheng811/raphael-610m-gfx/issues/1)）
 - 2-CU `GE_PC_ALLOC` 与 `alloclow` 显存回退参考：RLuf 610M patches & `wzh4869/Radeon-680M-Hackintosh`
 - 其余平台组件与开源许可：见 `LICENSES/` 目录及 [`main` 分支文档](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/blob/main/README.zh-CN.md)。
