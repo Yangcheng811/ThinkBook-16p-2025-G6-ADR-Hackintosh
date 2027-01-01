@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.9` / `v1.2.1-igpu`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.10` / `v1.2.2-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook 16p G6 Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook 16p G6 Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -11,10 +11,38 @@
 
 ## 独显直连分支（`main` — RTX 5060 Discrete Direct）
 
+### `v1.2.10`
+<!-- tb-efi: tag=v1.2.10 channel=discrete prerelease=false deprecated=false published=2027-01-01T09:56:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.10/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.10-EFI.zip efi_sha256=ab41be610af1e4e02ea2fcd52d914445e5137bcc0f5ba26a3103d4c60a96dce0 -->
+- **更新时间 / Published**: `2027-01-01 09:56 +08:00` · **最新正式版 / Latest**
+- **下载 / Download**: [GitHub Release (`v1.2.10`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.10) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.10)
+- **EFI Tree SHA-256**: `ab41be610af1e4e02ea2fcd52d914445e5137bcc0f5ba26a3103d4c60a96dce0`
+
+**中文更新日志**：
+- **升级 `ThinkBookVPC.kext` 至 [`v1.6.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.1)（SHA-256 `daedc4f4...d921`）+ 配套 [`ThinkBook 16p G6 Toolbox v3.2.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.1)**：
+  - **「一键全速」真拉满 `5500 RPM`**：开启全速时同步向 `WMAE 0x04030001`/`0x04030002` 写入固件 `WQAB maxRPM` 并挂 `2–15 s` 内核看门狗租约，彻底解决 `21U0` 智能散热模式下单独写 `EC0.FNST=1` 不提速的问题（实机验收满转）；
+  - **8945HX 过温保护升级**：CPU 应急线上调至 `100°C`（回落 `93°C`；GPU `87°C`/`80°C`），触发时改为自动拉满 `maxRPM` 强力降温且禁止 `< 80%` 低速锁定（超时/崩溃/休眠仍严格写 `0` 交还 EC）。
+- **OpenCore 启动菜单新增「进入 BIOS / UEFI 固件设置」入口（`FirmwareSettingsEntry.efi`，SHA-256 `93cd9a01...61f9`）**：
+  - 采用与现有 OpenCore 1.0.9 (`ebea824`) 100% 同批次构建，`HideAuxiliary=False` 主界面直接与 `Reset NVRAM` 并排显示，`GoldenGate` 与橘雪莉主题均原生自带图标，免猛按 `F2` 一键进 BIOS（实机验收通过）。
+- **热重启触控板与全端口 USB 稳定性全面加固**：
+  - **新增 `SSDT-TPDD-Fix.aml`（源码见 `Scripts/SSDT-TPDD-Fix/`，SHA-256 `e89ec835...fa5d`）**：纯 Darwin 零 DSDT Rename 兜底，正常启动完全休眠，仅当连续热重启 BIOS 漏探触控板（`\TPTY == 0`）时自动调用 `\_SB.I2CA.RSET()` + `_PS0()` 并拉起 `SYNA2BA6`；
+  - **升级 `ParadePortReset.efi` 至 v1.2（源码见 `Scripts/ParadePortReset/`，SHA-256 `461bfd16...d6c7`）**：断电拉长至 `500 ms`，断电后仅复电 HS (`1DA0:55A1`) 留 SS (`1DA0:5511`) 交 OS 接管以根除 `SS→HS` 竞态，新增条件式 Port 2 SS 保护（USB 2.0 接收器 0 干预，严格禁碰 Port 5 蓝牙）；
+  - **升级 `UTBMap.kext` 至 v1.2（`Info.plist` SHA-256 `b934f863...4176`）**：修正 `XHC1` `HS01`/`SS01` 接口类型 `9 → 3`（对齐 DSDT `_UPC = 0x03`）。
+
+**English Changelog**:
+- **Upgraded `ThinkBookVPC.kext` to [`v1.6.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.1) (SHA-256 `daedc4f4...d921`) + Bundled [`ThinkBook 16p G6 Toolbox v3.2.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.1)**:
+  - **True `5500 RPM` One-Click FullSpeed**: Explicitly drives both fans to `WQAB maxRPM` under the `2–15 s` kernel watchdog lease so FullSpeed works immediately in Intelligent Cooling mode;
+  - **8945HX-Tuned Overheat Protection**: Raises CPU emergency threshold to `100°C` (clear `93°C`; GPU `87°C`/`80°C`) and boosts to `maxRPM` instead of handing back to a slower EC curve (watchdog timeout/crash/sleep still return `0` to EC).
+- **Added OpenCore "UEFI Firmware Settings" (Reboot to BIOS) Boot Entry (`FirmwareSettingsEntry.efi`, SHA-256 `93cd9a01...61f9`)**:
+  - Exact same-build OpenCore 1.0.9 (`ebea824`) driver displayed directly in the main picker alongside `Reset NVRAM`, with native icons in both `GoldenGate` and Tachibana Sherry themes (hardware-verified).
+- **Warm-Reboot Touchpad & USB Reliability Hardening**:
+  - **Added `SSDT-TPDD-Fix.aml` (`Scripts/SSDT-TPDD-Fix/`, SHA-256 `e89ec835...fa5d`)**: Pure-Darwin, zero-rename fallback that stays dormant on normal boots and automatically resets `\_SB.I2CA` + restores `SYNA2BA6` when warm-reboot BIOS POST writes `\TPTY == 0`;
+  - **Upgraded `ParadePortReset.efi` to v1.2 (`Scripts/ParadePortReset/`, SHA-256 `461bfd16...d6c7`)**: Extends VBUS off-hold to `500 ms`, re-powers HS (`1DA0:55A1`) only while leaving SS (`1DA0:5511`) to the OS to eliminate `SS→HS` races, adds conditional Port 2 SS protection (zero intervention on USB 2.0 receivers; Port 5 BT untouched);
+  - **Upgraded `UTBMap.kext` to v1.2 (`Info.plist` SHA-256 `b934f863...4176`)**: Fixes `XHC1` `HS01`/`SS01` `UsbConnector` `9 → 3` to match DSDT `_UPC = 0x03`.
+
 ### `v1.2.9`
-<!-- tb-efi: tag=v1.2.9 channel=discrete prerelease=false deprecated=false published=2027-01-01T09:12:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.9/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.9-EFI.zip efi_sha256=a021b940c62fe59d8cf9745baed81586630858c458b5dc1a8186c0f9fee3b6ee -->
-- **更新时间 / Published**: `2027-01-01 09:12 +08:00` · **最新正式版 / Latest**
-- **下载 / Download**: [GitHub Release (`v1.2.9`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.9) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.9)
+<!-- tb-efi: tag=v1.2.9 channel=discrete prerelease=false deprecated=false published=2027-01-01T09:12:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.9.zip efi_sha256=a021b940c62fe59d8cf9745baed81586630858c458b5dc1a8186c0f9fee3b6ee -->
+- **更新时间 / Published**: `2027-01-01 09:12 +08:00`
+- **下载 / Download**: [v1.2.9.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.9.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.9)
 - **EFI Tree SHA-256**: `a021b940c62fe59d8cf9745baed81586630858c458b5dc1a8186c0f9fee3b6ee`
 
 **中文更新日志**：
@@ -412,10 +440,34 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.2.2-igpu`
+<!-- tb-efi: tag=v1.2.2-igpu channel=hybrid prerelease=false deprecated=false published=2027-01-01T09:56:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.2-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.2.2-igpu-EFI.zip efi_sha256=75f83446134f412c03d0e358e194065f920b67ba9d902e57cca3965d2452342e -->
+- **更新时间 / Published**: `2027-01-01 09:56 +08:00` · **最新核显双卡正式版 / Latest Stable iGPU**
+- **下载 / Download**: [GitHub Release (`v1.2.2-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.2-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.2-igpu)
+- **EFI Tree SHA-256**: `75f83446134f412c03d0e358e194065f920b67ba9d902e57cca3965d2452342e`
+
+**中文更新日志**：
+- **同步主分支 `v1.2.10` 五项升级（实机联合验收通过）**：
+  - **升级 `ThinkBookVPC.kext` 至 [`v1.6.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.1)（SHA-256 `daedc4f4...d921`）+ 配套 [`ThinkBook 16p G6 Toolbox v3.2.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.1)**：「一键全速」同步驱动 `5500 RPM`、8945HX 过温应急保护升级至 `100°C`/`87°C` 自动拉满降温（超时/崩溃/休眠仍写 `0` 交还 EC）；
+  - **新增 OpenCore「进入 BIOS」启动项（`FirmwareSettingsEntry.efi`，SHA-256 `93cd9a01...61f9`）**：与现有 OpenCore 1.0.9 (`ebea824`) 同批次构建，主界面直显，双主题自带图标；
+  - **新增 `SSDT-TPDD-Fix.aml`（`Scripts/SSDT-TPDD-Fix/`，SHA-256 `e89ec835...fa5d`）**：纯 Darwin 热重启触控板兜底（正常休眠，`\TPTY==0` 时自动复位 `I2CA` 拉活 `SYNA2BA6`）；
+  - **升级 `ParadePortReset.efi` 至 v1.2（`Scripts/ParadePortReset/`，SHA-256 `461bfd16...d6c7`）**：`500 ms` 断电 + 仅复电 HS 根除 `SS→HS` 竞态 + 条件式 Port 2 SS 保护（Port 5 蓝牙禁碰）；
+  - **升级 `UTBMap.kext` 至 v1.2（`Info.plist` SHA-256 `b934f863...4176`）**：修正 `XHC1` `HS01`/`SS01` 接口类型 `9 → 3`。
+- 完整保留 `v1.2.1-igpu` 全部特性（`RembrandtGfx v1.3.0`、Fire Range `1002:13c0`、`WS VRAM Fast-Path` + GTT v2.5、外科手术式 PAT `PA6=WB`、`SSDT-ALIBFix` Rev 2、`MtkBtReset v1.1` 与 35.84 MB/s 隔空投送）。
+
+**English Changelog**:
+- **Synced All 5 Upgrades from `main` `v1.2.10` (Hardware-Verified)**:
+  - **Upgraded `ThinkBookVPC.kext` to [`v1.6.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.1) (SHA-256 `daedc4f4...d921`) + Bundled [`ThinkBook 16p G6 Toolbox v3.2.1`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.1)**: true `5500 RPM` One-Click FullSpeed in Intelligent Cooling mode and 8945HX `100°C`/`87°C` boost-to-max overheat guard;
+  - **Added OpenCore "UEFI Firmware Settings" Boot Entry (`FirmwareSettingsEntry.efi`, SHA-256 `93cd9a01...61f9`)**: same-build OpenCore 1.0.9 (`ebea824`) driver visible in the main picker with native icons in both themes;
+  - **Added `SSDT-TPDD-Fix.aml` (`Scripts/SSDT-TPDD-Fix/`, SHA-256 `e89ec835...fa5d`)**: pure-Darwin warm-reboot I2C touchpad fallback when `\TPTY == 0`;
+  - **Upgraded `ParadePortReset.efi` to v1.2 (`Scripts/ParadePortReset/`, SHA-256 `461bfd16...d6c7`)**: `500 ms` VBUS off-hold, HS-only re-power eliminating `SS→HS` races, conditional Port 2 SS protection (Port 5 BT untouched);
+  - **Upgraded `UTBMap.kext` to v1.2 (`Info.plist` SHA-256 `b934f863...4176`)**: fixes `XHC1` `HS01`/`SS01` `UsbConnector` `9 → 3`.
+- Preserves all `v1.2.1-igpu` features (`RembrandtGfx v1.3.0`, Fire Range `1002:13c0`, `WS VRAM Fast-Path` + GTT v2.5, Surgical PAT `PA6=WB`, `SSDT-ALIBFix` Rev 2, `MtkBtReset v1.1`, and 35.84 MB/s AirDrop TX).
+
 ### `v1.2.1-igpu`
-<!-- tb-efi: tag=v1.2.1-igpu channel=hybrid prerelease=false deprecated=false published=2027-01-01T09:12:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.1-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.2.1-igpu-EFI.zip efi_sha256=5875f50c11ee925e674649b1e160e6c99b714269325d8317a8a570b860f03227 -->
-- **更新时间 / Published**: `2027-01-01 09:12 +08:00` · **最新核显双卡正式版 / Latest Stable iGPU**
-- **下载 / Download**: [GitHub Release (`v1.2.1-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.1-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.1-igpu)
+<!-- tb-efi: tag=v1.2.1-igpu channel=hybrid prerelease=false deprecated=false published=2027-01-01T09:12:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.1-igpu.zip efi_sha256=5875f50c11ee925e674649b1e160e6c99b714269325d8317a8a570b860f03227 -->
+- **更新时间 / Published**: `2027-01-01 09:12 +08:00`
+- **下载 / Download**: [v1.2.1-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.1-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.1-igpu)
 - **EFI Tree SHA-256**: `5875f50c11ee925e674649b1e160e6c99b714269325d8317a8a570b860f03227`
 
 **中文更新日志**：
