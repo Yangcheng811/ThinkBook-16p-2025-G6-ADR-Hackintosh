@@ -1,16 +1,16 @@
-# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显双卡正式版 (`RembrandtGfx`, `v1.2.0-igpu`)
+# Lenovo ThinkBook 16p 2025 (G6 ADR) Hackintosh EFI — AMD Radeon 610M 核显双卡正式版 (`RembrandtGfx`, `v1.2.1-igpu`)
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b>
 </p>
 
 > [!CAUTION]
-> **旧测试版 `v0.3.1-alpha`（及驱动源码 `v0.1.0-alpha`）存在严重 Bug，请直接升级至 `v1.2.0-igpu`！**
+> **旧测试版 `v0.3.1-alpha`（及驱动源码 `v0.1.0-alpha`）存在严重 Bug，请直接升级至 `v1.2.1-igpu`！**
 > `v0.3.1-alpha` 在切换至 `MacBookPro16,1` 后缺少 `displaypolicyd` GMUX 绕过补丁会导致**开机亮背光黑屏**，且缺少 2-CU `GE_PC_ALLOC` OpenGL/Metal 补丁与 `alloclow` 显存回退机制会导致打开「系统设置」等界面时桌面卡死与图标显示 `?`。以上问题均已在 `v1.0.0-igpu` 起（`RembrandtGfx v1.0.0`）彻底修复。
 
-> **分支说明（`igpu-610m-rembrandtgfx` — 核显 + RTX 5060 双显卡正式版 `v1.2.0-igpu`）**
-> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 在 **BIOS 混合模式（Hybrid Graphics）** 下的 **AMD Radeon 610M (`1002:164e` / Fire Range `1002:13c0`) 核显 + NVIDIA RTX 5060 双显卡 OpenCore 1.0.9 正式版 EFI**，最新正式版 [`v1.2.0-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-igpu) 基于开源移植的 **`RembrandtGfx.kext` `v1.3.0`**（[源码仓库 `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)）与 **外科手术式 PAT `PA6=WB`**，与 **NullMoth 3.1 / 3.4.1** 协同运行。
-> - 如需 **RTX 5060 独显直连（全程接管 240 Hz 桌面动画与全部渲染）**，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（最新正式版 [`v1.2.8`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.8)）。
+> **分支说明（`igpu-610m-rembrandtgfx` — 核显 + RTX 5060 双显卡正式版 `v1.2.1-igpu`）**
+> - 本分支发布 **ThinkBook 16p 2025 G6 ADR (Ryzen 9 8945HX)** 在 **BIOS 混合模式（Hybrid Graphics）** 下的 **AMD Radeon 610M (`1002:164e` / Fire Range `1002:13c0`) 核显 + NVIDIA RTX 5060 双显卡 OpenCore 1.0.9 正式版 EFI**，最新正式版 [`v1.2.1-igpu`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.1-igpu) 基于开源移植的 **`RembrandtGfx.kext` `v1.3.0`**（[源码仓库 `Yangcheng811/raphael-610m-gfx`](https://github.com/Yangcheng811/raphael-610m-gfx)）与 **外科手术式 PAT `PA6=WB`**，与 **NullMoth 3.1 / 3.4.1** 协同运行。
+> - 如需 **RTX 5060 独显直连（全程接管 240 Hz 桌面动画与全部渲染）**，请切换到 [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main) 分支（最新正式版 [`v1.2.9`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.9)）。
 > - **隐私脱敏**：`EFI/OC/config.plist` 中 `PlatformInfo > Generic` 已脱敏为占位符，**使用前请自行生成 `MacBookPro16,1` 三码**（**切勿直接使用全零 `SystemUUID` 启动，否则 macOS 26 会卡在开机阶段**）。
 > - **历史版本入口**：GitHub Releases 仅保留各分支最新正式版，全部历史版本请见 **[版本列表（VERSIONS.md）](VERSIONS.md)**。
 
@@ -20,7 +20,7 @@
 
 > **核心技术背景**：macOS 的桌面与系统动画（`WindowServer`，负责调度中心、程序坞、最小化、Liquid Glass 毛玻璃）**强制运行在物理直连内屏的那张显卡上**，无法在混合模式下由无屏显的独显软件接管。因此两条分支定位完全不同，请按自身场景选择：
 
-| 对比维度 | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main)（`v1.2.8` · **独显直连主力版**） | **`igpu-610m-rembrandtgfx`**（`v1.2.0-igpu` · **核显双卡正式版**） |
+| 对比维度 | [`main`](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/main)（`v1.2.9` · **独显直连主力版**） | **`igpu-610m-rembrandtgfx`**（`v1.2.1-igpu` · **核显双卡正式版**） |
 |---|---|---|
 | **BIOS 显卡模式** | **独显直连（Discrete Graphics）** | **混合模式（Hybrid Graphics）** |
 | **桌面 / 动画接管** | **RTX 5060（8 GB 显存）全程原生接管** | AMD 610M（2 CU / UMA 共享显存）驱动内屏合成；App Metal 计算与视频解码可分流至 RTX 5060 |
@@ -54,7 +54,7 @@
 
 ---
 
-## `v1.2.0-igpu`（最新正式版）更新内容
+## `v1.2.1-igpu`（最新正式版）更新内容
 
 基于 [`raphael-610m-gfx` `v1.3.0`](https://github.com/Yangcheng811/raphael-610m-gfx/releases/tag/v1.3.0)（合入社区开发者 **[@Game-5040](https://github.com/Game-5040)** / [`gpumux-610m-macos`](https://github.com/Game-5040/gpumux-610m-macos) 的 GPL-2.0 贡献）与**双卡安全的外科手术式 PAT `PA6=WB` 内核补丁**：
 
@@ -135,7 +135,7 @@
    printf 'NVMTL_NO_NVDEC=1\nNVMTL_NO_NVDEC_HEVC=1\n' | sudo tee -a /Library/GPUBundles/nvmtl/nvrm610.conf
    killall VTDecoderXPCService 2>/dev/null || true
    ```
-   执行后按 `Cmd+Q` 完全重启浏览器即可生效；也可直接在 **[`ThinkBook 16p G6 Toolbox v3.1.5.2`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.1.5.2) → 驱动** 页面一键检测并切换*（同步内置 `OpenCanopy Theme Studio v1.0.1`、GPL-3.0 [橘雪莉主题](https://github.com/Yangcheng811/Tachibana-Sherry-OpenCore-Theme)、EFI 自动更新器与 `-v` 开关）*。*（升级 NullMoth 驱动时可能覆盖 `/Library/GPUBundles/nvmtl/nvrm610.conf`，升级后需重新确认。）*
+   执行后按 `Cmd+Q` 完全重启浏览器即可生效；也可直接在 **[`ThinkBook 16p G6 Toolbox v3.2.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.0) → 驱动** 页面一键检测并切换*（同步内置 `OpenCanopy Theme Studio v1.0.1`、GPL-3.0 [橘雪莉主题](https://github.com/Yangcheng811/Tachibana-Sherry-OpenCore-Theme)、EFI 自动更新器与 `-v` 开关）*。*（升级 NullMoth 驱动时可能覆盖 `/Library/GPUBundles/nvmtl/nvrm610.conf`，升级后需重新确认。）*
 
 ---
 

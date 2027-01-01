@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.8` / `v1.2.0-igpu`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.9` / `v1.2.1-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook 16p G6 Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook 16p G6 Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -11,10 +11,36 @@
 
 ## 独显直连分支（`main` — RTX 5060 Discrete Direct）
 
+### `v1.2.9`
+<!-- tb-efi: tag=v1.2.9 channel=discrete prerelease=false deprecated=false published=2027-01-01T09:12:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.9/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.9-EFI.zip efi_sha256=a021b940c62fe59d8cf9745baed81586630858c458b5dc1a8186c0f9fee3b6ee -->
+- **更新时间 / Published**: `2027-01-01 09:12 +08:00` · **最新正式版 / Latest**
+- **下载 / Download**: [GitHub Release (`v1.2.9`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.9) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.9)
+- **EFI Tree SHA-256**: `a021b940c62fe59d8cf9745baed81586630858c458b5dc1a8186c0f9fee3b6ee`
+
+**中文更新日志**：
+- **升级 `EFI/OC/Kexts/ThinkBookVPC.kext` 至 [`v1.6.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.0)（SHA-256 `3419f3bf...835b`，100% 洁净室实现，`config.plist` 零改动）— 原生双风扇硬件可控与四重内核安全看门狗**：
+  - 仅通过 BIOS 官方 ACPI WMI 方法 `GZFD.WMAE`（固件自持 `EC0.LFCM` 锁，绝不直写 EC 端口），加载时只读解析 `_WDG`、`WQAB` 合法区间（实机 `21U0` 为 **`1500–5500 RPM`**）与 `WQA9` 读写位；完整保持 `ECSource = "acpi"` 严格只读契约，并修复早启动 `EC0` 竞态且为过温守卫增加 `WMAE` 温度只读双保险；
+  - 内置四重硬件保护：强制 `2–15 s` `IOTimerEventSource` 租约看门狗超时自动写 `0` 交还 EC、客户端崩溃/`kill -9` 1 秒内瞬时归还 EC、`IOPM` 休眠/关机同步归还 EC、过温底线（`CPUT ≥ 95°C` / `GPUT ≥ 87°C`）自动写 `0` 交还 EC；
+  - 实机冷启验收通过：`ECSource = "acpi"`、`1500–5500 RPM` 精准追踪（`2600 → 3200 → 3500 RPM`）、5 s 定时租约与 `kill -9` 看门狗均 100% 秒归还 EC。
+- **同步配套发布 [`ThinkBook 16p G6 Toolbox v3.2.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.0)**（DMG SHA-256 `4411d482...25cb`）：
+  - 新增**双风扇自定义温控曲线与一键全速窗口**（EC 自动 / 一键全速 / 自定义多点曲线 + 静音/均衡/狂暴预设 + `3.5°C` 防抖滞回 + `tbctl fan` CLI）；
+  - 新增**纯用户态 RTX 5060 实时遥测**（基于 NVIDIA MIT `open-gpu-kernel-modules` `RM_USER_SHARED_DATA 0x00DE`，实时展示核心/显存温度、功耗/上限、频率、P-State、利用率与 VRAM，`tbctl gpu`）；
+  - 完整保留内置 `OpenCanopy Theme Studio v1.0.1` 与 `v1.2.8` 全部双向热重启 USB/蓝牙双保险与 35.84 MB/s 隔空投送特性。
+
+**English Changelog**:
+- **Upgraded `EFI/OC/Kexts/ThinkBookVPC.kext` to [`v1.6.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.0) (SHA-256 `3419f3bf...835b`, 100% clean-room, zero `config.plist` changes) — Official WMI Dual-Fan Control & 4-Layer Kernel Watchdog**:
+  - Uses only Lenovo BIOS official ACPI WMI `GZFD.WMAE` (firmware-managed `EC0.LFCM` lock, zero direct EC I/O port writes) with read-only `_WDG`/`WQAB` (`1500–5500 RPM` on `21U0`) and `WQA9` discovery; preserves strictly read-only `ECSource = "acpi"`, fixes the early-boot `EC0` race, and adds read-only `WMAE` temperature fallback for the overheat guard;
+  - 4-layer fail-safe: mandatory `2–15 s` `IOTimerEventSource` lease watchdog auto-returns to EC (`0`) on timeout, `<1 s` `clientClose()` return on crash / `kill -9`, synchronous `IOPM` sleep/shutdown return, and overheat floor (`CPUT >= 95°C` / `GPUT >= 87°C`);
+  - Hardware-verified on `21U0`: `ECSource = "acpi"`, exact `2600 → 3200 → 3500 RPM` tracking, 5 s lease expiry and `<1 s` `kill -9` handback all verified.
+- **Bundled Companion [`ThinkBook 16p G6 Toolbox v3.2.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.0)** (DMG SHA-256 `4411d482...25cb`):
+  - Adds **Custom Dual-Fan Curve & FullSpeed UI** (EC Auto / FullSpeed / multi-point custom curves, Quiet/Balanced/Aggressive presets, `3.5°C` hysteresis, `tbctl fan` CLI);
+  - Adds **pure user-space RTX 5060 live telemetry** via MIT NVIDIA `RM_USER_SHARED_DATA (0x00DE)` (core/memory temps, power draw/limit, clocks, P-State, utilization, VRAM, `tbctl gpu`);
+  - Preserves embedded `OpenCanopy Theme Studio v1.0.1` and all `v1.2.8` bidirectional warm-reboot USB/BT fixes & 35.84 MB/s AirDrop TX.
+
 ### `v1.2.8`
-<!-- tb-efi: tag=v1.2.8 channel=discrete prerelease=false deprecated=false published=2026-12-28T21:35:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.8/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.8-EFI.zip efi_sha256=df0d1c4145a7500972e7f749b7044dfe959463802185df4dceb49bf68c42fe24 -->
-- **更新时间 / Published**: `2026-12-28 21:35 +08:00` · **最新正式版 / Latest**
-- **下载 / Download**: [GitHub Release (`v1.2.8`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.8) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.8)
+<!-- tb-efi: tag=v1.2.8 channel=discrete prerelease=false deprecated=false published=2026-12-28T21:35:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.8.zip efi_sha256=df0d1c4145a7500972e7f749b7044dfe959463802185df4dceb49bf68c42fe24 -->
+- **更新时间 / Published**: `2026-12-28 21:35 +08:00`
+- **下载 / Download**: [v1.2.8.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.8.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.8)
 - **EFI Tree SHA-256**: `df0d1c4145a7500972e7f749b7044dfe959463802185df4dceb49bf68c42fe24`
 
 **中文更新日志**：
@@ -386,10 +412,33 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.2.1-igpu`
+<!-- tb-efi: tag=v1.2.1-igpu channel=hybrid prerelease=false deprecated=false published=2027-01-01T09:12:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.1-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.2.1-igpu-EFI.zip efi_sha256=5875f50c11ee925e674649b1e160e6c99b714269325d8317a8a570b860f03227 -->
+- **更新时间 / Published**: `2027-01-01 09:12 +08:00` · **最新核显双卡正式版 / Latest Stable iGPU**
+- **下载 / Download**: [GitHub Release (`v1.2.1-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.1-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.1-igpu)
+- **EFI Tree SHA-256**: `5875f50c11ee925e674649b1e160e6c99b714269325d8317a8a570b860f03227`
+
+**中文更新日志**：
+- **同步主分支 `v1.2.9`：升级 `EFI/OC/Kexts/ThinkBookVPC.kext` 至 [`v1.6.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.0)（SHA-256 `3419f3bf...835b`，100% 洁净室实现，`config.plist` 零改动）— 原生双风扇硬件可控与四重内核安全看门狗**：
+  - 仅通过 BIOS 官方 ACPI WMI `GZFD.WMAE`（固件自持 `EC0.LFCM` 锁，绝不直写 EC 端口），启动只读解析 `_WDG` / `WQAB`（实机 `1500–5500 RPM`）与 `WQA9` 读写位；保持 `ECSource = "acpi"` 严格只读契约并修复早启动 `EC0` 竞态，为过温守卫增加 `WMAE` 温度只读双保险；
+  - 内置四重硬件保护：`2–15 s` 内核租约看门狗超时自动归还 EC、`kill -9` 客户端断连 `<1 s` 瞬时归还 EC、`IOPM` 休眠/关机同步归还 EC、高温底线（`CPUT ≥ 95°C` / `GPUT ≥ 87°C`）自动写 `0` 交还 EC。
+- **同步配套发布 [`ThinkBook 16p G6 Toolbox v3.2.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.0)**（DMG SHA-256 `4411d482...25cb`）：
+  - 新增**双风扇自定义温控曲线与一键全速窗口**（静音/均衡/狂暴预设、`3.5°C` 防抖滞回、`tbctl fan` CLI）；
+  - 新增**纯用户态 RTX 5060 实时遥测**（核心/显存温度、功耗/上限、频率、P-State、利用率与 VRAM，`tbctl gpu`）；
+  - 完整保留 `v1.2.0-igpu` 全部特性（`RembrandtGfx v1.3.0`、Fire Range `1002:13c0`、`WS VRAM Fast-Path` + GTT v2.5、外科手术式 PAT `PA6=WB`、`SSDT-ALIBFix` Rev 2、`ParadePortReset v1.1`、`MtkBtReset v1.1` 与 35.84 MB/s AirDrop TX）。
+
+**English Changelog**:
+- **Synced from `main` `v1.2.9`: Upgraded `EFI/OC/Kexts/ThinkBookVPC.kext` to [`v1.6.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.0) (SHA-256 `3419f3bf...835b`, 100% clean-room, zero `config.plist` changes) — Official WMI Dual-Fan Control & 4-Layer Kernel Watchdog**:
+  - Uses only Lenovo BIOS official ACPI WMI `GZFD.WMAE` with read-only `_WDG`/`WQAB` (`1500–5500 RPM` on `21U0`) and `WQA9` discovery; keeps `ECSource = "acpi"` strictly read-only, fixes the early-boot `EC0` race, and adds read-only `WMAE` temperature fallback for the overheat guard;
+  - 4-layer fail-safe: `2–15 s` kernel lease watchdog timeout, `<1 s` `clientClose()` on crash/`kill -9`, synchronous `IOPM` sleep/shutdown handback, and overheat floor (`CPUT >= 95°C` / `GPUT >= 87°C`).
+- **Bundled Companion [`ThinkBook 16p G6 Toolbox v3.2.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.2.0)** (DMG SHA-256 `4411d482...25cb`):
+  - Adds **Custom Dual-Fan Curve & FullSpeed UI** (`tbctl fan`) and **pure user-space RTX 5060 live telemetry** (`tbctl gpu`);
+  - Preserves all `v1.2.0-igpu` features (`RembrandtGfx v1.3.0`, Fire Range `1002:13c0`, `WS VRAM Fast-Path` + GTT v2.5, Surgical PAT `PA6=WB`, `SSDT-ALIBFix` Rev 2, `ParadePortReset v1.1`, `MtkBtReset v1.1`, and 35.84 MB/s AirDrop TX).
+
 ### `v1.2.0-igpu`
-<!-- tb-efi: tag=v1.2.0-igpu channel=hybrid prerelease=false deprecated=false published=2027-01-01T07:22:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.0-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.2.0-igpu-EFI.zip efi_sha256=99a3088e892fbff59e21f4ed8b17875283594ee728ae1434f3457a60d4aa1aa9 -->
-- **更新时间 / Published**: `2027-01-01 07:22 +08:00` · **最新核显双卡正式版 / Latest Stable iGPU**
-- **下载 / Download**: [GitHub Release (`v1.2.0-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.0-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.0-igpu)
+<!-- tb-efi: tag=v1.2.0-igpu channel=hybrid prerelease=false deprecated=false published=2027-01-01T07:22:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.0-igpu.zip efi_sha256=99a3088e892fbff59e21f4ed8b17875283594ee728ae1434f3457a60d4aa1aa9 -->
+- **更新时间 / Published**: `2027-01-01 07:22 +08:00`
+- **下载 / Download**: [v1.2.0-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.0-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.0-igpu)
 - **EFI Tree SHA-256**: `99a3088e892fbff59e21f4ed8b17875283594ee728ae1434f3457a60d4aa1aa9`
 
 **中文更新日志**：
