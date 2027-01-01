@@ -2,7 +2,7 @@
 
 本页归档 **ThinkBook 16p 2025 (G6 ADR · 21U0) Hackintosh** 全部正式版与历史版本的详细更新日志、精确更新时间、下载链接与 **EFI 目录树 SHA-256 校验值**。
 
-- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.10` / `v1.2.2-igpu`）以保持整洁。
+- GitHub [Releases 页面](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases) 仅保留各分支**最新正式版**（`v1.2.11` / `v1.2.3-igpu`）以保持整洁。
 - 其余所有历史版本均完整保留为 Git Tag，可直接通过本页链接下载，并由 **ThinkBook 16p G6 Toolbox** 自动读取本页加载完整历史版本列表、更新日志与严格 SHA-256 校验。
 
 > All historical versions are archived below with detailed bilingual changelogs, exact timestamps (`+08:00`), direct archive links, and deterministic **EFI Tree SHA-256** checksums. Only the latest stable release per branch is kept on [GitHub Releases](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases). **ThinkBook 16p G6 Toolbox** reads this file directly to display every version's changelog and verify historical downloads.
@@ -11,10 +11,33 @@
 
 ## 独显直连分支（`main` — RTX 5060 Discrete Direct）
 
+### `v1.2.11`
+<!-- tb-efi: tag=v1.2.11 channel=discrete prerelease=false deprecated=false published=2027-01-01T10:26:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.11/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.11-EFI.zip efi_sha256=44c4f1beeffb173ec7d71370791b8982936ebe00e7a4d6c63ddcee9850b64fc4 -->
+- **更新时间 / Published**: `2027-01-01 10:26 +08:00` · **最新正式版 / Latest**
+- **下载 / Download**: [GitHub Release (`v1.2.11`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.11) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.11)
+- **EFI Tree SHA-256**: `44c4f1beeffb173ec7d71370791b8982936ebe00e7a4d6c63ddcee9850b64fc4`
+
+**中文更新日志**：
+- **重大突破：升级 `EFI/OC/ACPI/SSDT-ALIBFix.aml` 至 Rev 3（120 B，源码见 `Scripts/SSDT-ALIBFix/`，SHA-256 `e2dbe42a...168a`）— 彻底根治 Ryzen 9 8945HX 95–99°C 待机发热与开机狂转**：
+  - 查明旧版 Rev 2 对 macOS 一刀切 `Return (0)` 连带拦截了 **AMD DPTCi 温控/功耗墙通道 `\_SB.ALIB(0x0C)`**，导致联想原厂 `DYTC` 电池节能（`70°C / 45 W`）与 Custom Mode 全部无法到达 AMD SMU；
+  - Rev 3 在 macOS 下**仅精准放行 `Arg0 == 0x0C`** 转调 BIOS 原厂 `\_SB.XLIB(0x0C, Arg1)`（自带 BIOS 互斥锁 `\_SB.AM00`、零 PCIe/dGPU 副作用），其余功能码继续拦截，Windows 仍全放行（S0ix 零回归）；实机冷启验收即降近 `20°C`（`95–99°C → 79°C`，双风扇 `2600 RPM` 静音）。
+- **升级 `EFI/OC/Kexts/ThinkBookVPC.kext` 至 [`v1.7.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.3.0)（SHA-256 `e573f4a8...1671`）+ 配套 [`ThinkBook 16p G6 Toolbox v3.3.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.3.0)**：
+  - 新增官方 BIOS `ALIB(0x0C)` DPTCi + `GZFD.WMAE` **CPU 温度墙（`70–100°C`）与功耗墙（`SPL 25–90/125 W` / `sPPT` / `fPPT`）控制**（零裸 SMN/PCI 写入），新增双标签「散热与温控中心」与 `tbctl power-limit` CLI；
+  - 调优 8945HX 专属 6 点温和静音风扇曲线 + 开机登录即时接管，保留一键全速 `5500 RPM` 与 RTX 5060 纯用户态遥测。
+- **清爽引导界面优化**：开启 `Misc → Boot → HideAuxiliary = True`，平时开机仅居中显示主系统图标（不遮挡浅色/橘雪莉等主题立绘），需要进入 **BIOS（Firmware Settings）/ Reset NVRAM / Recovery** 时在 OpenCore 界面按一下 **空格键（Space）** 即可一键展开。
+
+**English Changelog**:
+- **Major Thermal Breakthrough: Upgraded `EFI/OC/ACPI/SSDT-ALIBFix.aml` to Rev 3 (120 B, source in `Scripts/SSDT-ALIBFix/`, SHA-256 `e2dbe42a...168a`) — Tames Ryzen 9 8945HX 95–99°C Idle/Boot Spikes**:
+  - Root-caused 8945HX thermal spikes to Rev 2's blanket `Return (0)` under Darwin blocking **AMD DPTCi (`\_SB.ALIB(0x0C)`)**, which prevented Lenovo's stock `DYTC` Battery Saving (`70°C / 45 W`) and Custom Mode limits from reaching the AMD SMU;
+  - Rev 3 passes through **only `Arg0 == 0x0C`** to `\_SB.XLIB(0x0C, Arg1)` on Darwin (guarded by BIOS mutex `\_SB.AM00`, zero PCIe/dGPU side effects), keeps all other codes blocked, and preserves full pass-through on Windows (S0ix intact); hardware-verified ~20°C drop on boot (`95–99°C → 79°C` at `2600 RPM`).
+- **Upgraded `EFI/OC/Kexts/ThinkBookVPC.kext` to [`v1.7.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.3.0) (SHA-256 `e573f4a8...1671`) + Bundled [`ThinkBook 16p G6 Toolbox v3.3.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.3.0)**:
+  - Adds official BIOS `ALIB(0x0C)` / `GZFD.WMAE` **CPU temp wall (`70–100°C`) & power limits (`SPL / sPPT / fPPT`)** with zero bare SMN/PCI poking, dual-tab Thermal Control UI, `tbctl power-limit` CLI, and an 8945HX-tuned 6-point quiet fan curve with instant login takeover.
+- **Cleaner OpenCore Boot Picker**: Enabled `Misc → Boot → HideAuxiliary = True` so auxiliary tools stay tucked away by default (keeping custom themes clean); press **Space** in the OpenCore picker anytime to reveal **Firmware Settings (BIOS) / Reset NVRAM / Recovery**.
+
 ### `v1.2.10`
-<!-- tb-efi: tag=v1.2.10 channel=discrete prerelease=false deprecated=false published=2027-01-01T09:56:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.10/ThinkBook-16p-2025-G6-ADR-Hackintosh-v1.2.10-EFI.zip efi_sha256=ab41be610af1e4e02ea2fcd52d914445e5137bcc0f5ba26a3103d4c60a96dce0 -->
-- **更新时间 / Published**: `2027-01-01 09:56 +08:00` · **最新正式版 / Latest**
-- **下载 / Download**: [GitHub Release (`v1.2.10`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.10) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.10)
+<!-- tb-efi: tag=v1.2.10 channel=discrete prerelease=false deprecated=false published=2027-01-01T09:56:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.10.zip efi_sha256=ab41be610af1e4e02ea2fcd52d914445e5137bcc0f5ba26a3103d4c60a96dce0 -->
+- **更新时间 / Published**: `2027-01-01 09:56 +08:00`
+- **下载 / Download**: [v1.2.10.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.10.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.10)
 - **EFI Tree SHA-256**: `ab41be610af1e4e02ea2fcd52d914445e5137bcc0f5ba26a3103d4c60a96dce0`
 
 **中文更新日志**：
@@ -440,10 +463,30 @@
 
 ## 核显双卡分支（`igpu-610m-rembrandtgfx` — Radeon 610M + RTX 5060 Hybrid）
 
+### `v1.2.3-igpu`
+<!-- tb-efi: tag=v1.2.3-igpu channel=hybrid prerelease=false deprecated=false published=2027-01-01T10:26:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.3-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.2.3-igpu-EFI.zip efi_sha256=26f93fd160cff5aca44e149af96fd493bc2b0a230291a7a6a943eeda3947be06 -->
+- **更新时间 / Published**: `2027-01-01 10:26 +08:00` · **最新核显双卡正式版 / Latest Stable iGPU**
+- **下载 / Download**: [GitHub Release (`v1.2.3-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.3-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.3-igpu)
+- **EFI Tree SHA-256**: `26f93fd160cff5aca44e149af96fd493bc2b0a230291a7a6a943eeda3947be06`
+
+**中文更新日志**：
+- **同步主分支 `v1.2.11` 8945HX 控温降噪三大升级（实机验收降温近 `20°C`）**：
+  - **升级 `EFI/OC/ACPI/SSDT-ALIBFix.aml` 至 Rev 3（`Scripts/SSDT-ALIBFix/`，SHA-256 `e2dbe42a...168a`）**：macOS 下精准放行 `Arg0 == 0x0C`（AMD DPTCi，BIOS 互斥锁 `\_SB.AM00`），瞬间复活原厂 `DYTC` 电池节能（`70°C / 45 W`）与自定义 CPU 温控/功耗墙，Windows 仍全放行保护 S0ix；
+  - **升级 `ThinkBookVPC.kext` 至 [`v1.7.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.3.0)（SHA-256 `e573f4a8...1671`）+ 配套 [`ThinkBook 16p G6 Toolbox v3.3.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.3.0)**：新增 CPU 温度墙（`70–100°C`）与功耗墙（`SPL / sPPT / fPPT`）控制、`tbctl power-limit` CLI 与 8945HX 专属 6 点温和静音风扇曲线；
+  - **开启 `Misc → Boot → HideAuxiliary = True`**：清爽居中展示主系统图标（不遮挡主题立绘），按 **空格键（Space）** 随时展开 **BIOS（Firmware Settings）/ Reset NVRAM / Recovery**。
+- 完整保留 `v1.2.2-igpu` 全部特性（`RembrandtGfx v1.3.0`、Fire Range `1002:13c0`、`WS VRAM Fast-Path` + GTT v2.5、外科手术式 PAT `PA6=WB`、`SSDT-TPDD-Fix`、`ParadePortReset v1.2`、`MtkBtReset v1.1` 与 35.84 MB/s 隔空投送）。
+
+**English Changelog**:
+- **Synced 8945HX Thermal & Acoustics Upgrades from `main` `v1.2.11` (~20°C Verified Drop)**:
+  - **Upgraded `EFI/OC/ACPI/SSDT-ALIBFix.aml` to Rev 3 (`Scripts/SSDT-ALIBFix/`, SHA-256 `e2dbe42a...168a`)**: passes through only `Arg0 == 0x0C` (AMD DPTCi) on Darwin to revive stock `DYTC` Battery Saving (`70°C / 45 W`) & custom CPU limits while preserving full Windows S0ix pass-through;
+  - **Upgraded `ThinkBookVPC.kext` to [`v1.7.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.3.0) (SHA-256 `e573f4a8...1671`) + Bundled [`ThinkBook 16p G6 Toolbox v3.3.0`](https://github.com/Yangcheng811/thinkbook-toolbox/releases/tag/v3.3.0)**: official BIOS `ALIB(0x0C)`/`WMAE` CPU temp (`70–100°C`) & power limits (`tbctl power-limit`) plus 8945HX 6-point quiet fan curve;
+  - **Enabled `Misc → Boot → HideAuxiliary = True`**: keeps the OpenCore picker clean by default; press **Space** anytime to reveal **Firmware Settings (BIOS) / Reset NVRAM / Recovery**.
+- Preserves all `v1.2.2-igpu` features (`RembrandtGfx v1.3.0`, Fire Range `1002:13c0`, `WS VRAM Fast-Path` + GTT v2.5, Surgical PAT `PA6=WB`, `SSDT-TPDD-Fix`, `ParadePortReset v1.2`, `MtkBtReset v1.1`, and 35.84 MB/s AirDrop TX).
+
 ### `v1.2.2-igpu`
-<!-- tb-efi: tag=v1.2.2-igpu channel=hybrid prerelease=false deprecated=false published=2027-01-01T09:56:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/download/v1.2.2-igpu/ThinkBook-16p-2025-G6-ADR-610M-RembrandtGfx-v1.2.2-igpu-EFI.zip efi_sha256=75f83446134f412c03d0e358e194065f920b67ba9d902e57cca3965d2452342e -->
-- **更新时间 / Published**: `2027-01-01 09:56 +08:00` · **最新核显双卡正式版 / Latest Stable iGPU**
-- **下载 / Download**: [GitHub Release (`v1.2.2-igpu`)](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/releases/tag/v1.2.2-igpu) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.2-igpu)
+<!-- tb-efi: tag=v1.2.2-igpu channel=hybrid prerelease=false deprecated=false published=2027-01-01T09:56:00+08:00 zip=https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.2-igpu.zip efi_sha256=75f83446134f412c03d0e358e194065f920b67ba9d902e57cca3965d2452342e -->
+- **更新时间 / Published**: `2027-01-01 09:56 +08:00`
+- **下载 / Download**: [v1.2.2-igpu.zip](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/archive/refs/tags/v1.2.2-igpu.zip) · [浏览代码 / Browse Tag](https://github.com/Yangcheng811/ThinkBook-16p-2025-G6-ADR-Hackintosh/tree/v1.2.2-igpu)
 - **EFI Tree SHA-256**: `75f83446134f412c03d0e358e194065f920b67ba9d902e57cca3965d2452342e`
 
 **中文更新日志**：
