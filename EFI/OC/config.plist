@@ -78,6 +78,14 @@
 				<key>Path</key>
 				<string>SSDT-KBC0-MicMute.aml</string>
 			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>ThinkBook 16p G6 ADR warm-reboot I2C touchpad (SYNA2BA6) fallback when TPTY==0</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-TPDD-Fix.aml</string>
+			</dict>
 		</array>
 		<key>Delete</key>
 		<array/>
@@ -2720,6 +2728,20 @@
 				<false/>
 				<key>Path</key>
 				<string>ResetNvramEntry.efi</string>
+			</dict>
+			<dict>
+				<key>Arguments</key>
+				<string></string>
+				<key>Comment</key>
+				<string>UEFI Firmware Settings (Reboot to BIOS)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>HideVerbose</key>
+				<false/>
+				<key>LoadEarly</key>
+				<false/>
+				<key>Path</key>
+				<string>FirmwareSettingsEntry.efi</string>
 			</dict>
 			<dict>
 				<key>Arguments</key>

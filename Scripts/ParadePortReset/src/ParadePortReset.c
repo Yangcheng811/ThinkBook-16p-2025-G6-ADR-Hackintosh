@@ -1,22 +1,29 @@
 /*
- * ParadePortReset.efi v1.1 — Pre-boot Parade Dual-Tier Hub (1DA0:5511 SS / 1DA0:55A1 HS)
- *                            Port 1 Synchronized VBUS Power-Cycle Driver
+ * ParadePortReset.efi v1.2 — Pre-boot Parade Dual-Tier Hub (1DA0:5511 SS / 1DA0:55A1 HS)
+ *                            Synchronized VBUS Power-Cycle Driver (Scheme 2B)
  *
  * Target: ThinkBook 16p 2025 (G6 ADR) experiencing bidirectional Windows <-> macOS
  *         warm-reboot USB drive loss (USB\SET_ADDRESS_FAILURE) on the external USB-A
- *         port wired to Parade Hub Port 1 (XHC1 1022:15B7 -> 1DA0:5511 SS / 1DA0:55A1 HS).
+ *         ports wired to Parade Hub Port 1 / Port 2 (XHC1 1022:15B7 -> 1DA0:5511 SS / 1DA0:55A1 HS).
  *
- * v1.1 improvements:
- *   - Locate XHC1 (1022:15B7) directly via EFI_PCI_IO_PROTOCOL so lazy BIOS USB init
- *     never hides XHC1 before OpenCore ConnectDrivers runs.
- *   - If either Parade half (1DA0:5511 SS or 1DA0:55A1 HS) is missing on initial scan,
- *     call gBS->ConnectController(Xhc1Handle, NULL, NULL, TRUE) with up to 3x150ms retries.
- *   - Fallback scan via EFI_USB_IO_PROTOCOL if firmware exposes hub handles directly.
- *   - Extended volatile diagnostic log (c=, uio=, rp=, err=) with zero flash writes.
+ * v1.2 improvements (Scheme 2B):
+ *   - Increase VBUS power-off hold time from 300 ms to 500 ms for slow-bleed USB 3.x devices.
+ *   - After synchronized CLEAR_FEATURE(PORT_POWER) on both SS (1DA0:5511) and HS (1DA0:55A1),
+ *     re-power ONLY the HS half (1DA0:55A1) and keep the SS port powered off until OS handoff:
+ *       * Eliminates SS re-link during OpenCore picker so macOS (which masks XHC1 Port 4
+ *         1DA0:5511 in UTBMap) enumerates a clean HS state with zero SS -> HS transition race.
+ *       * Windows USBHUB3.SYS automatically issues SET_FEATURE(PORT_POWER) on all hub ports
+ *         during hub initialization per USB 3.2 spec, restoring full USB 3.0 speed.
+ *   - Conditional Port 2 protection: check 1DA0:5511 (SS) Port 2 status; ONLY if an actual
+ *     SuperSpeed device is connected on Port 2 (SsP2Pre & 0x0001), power-cycle Port 2 with
+ *     the same Scheme 2B flow. USB 2.0 devices on Port 2 (e.g. Logitech receiver 046d:c547)
+ *     are completely skipped (zero disturbance).
  *
  * Safety:
- *   - Strictly touches Port 1 only (never touches Port 2 Logitech receiver or Port 5 MT7925 BT).
+ *   - Strictly NEVER touches Port 5 (MT7925 Bluetooth 0489:e111) — read-only status check only.
  *   - Automatically skips power-cycling if OpenCore itself booted from XHC1 USB media.
+ *   - Defensive fallback: if only SS hub is present (HS missing), restores SS port power so
+ *     no port is ever stranded unpowered.
  *   - Strict per-transfer USB timeouts; never blocks boot or writes non-volatile NVRAM.
  */
 
@@ -67,8 +74,11 @@ static EFI_GUID gOcVendorVariableGuid = {
 #define PARADE_PID_HS           0x55A1U
 #define USB_CLASS_HUB           0x09U
 
-/* Strictly Port 1 ONLY (Port 2 = Logitech receiver, Port 5 = MT7925 BT) */
+/* Port 1 always reset; Port 2 conditionally reset ONLY if SS device connected; Port 5 NEVER touched */
 #define TARGET_HUB_PORT         1U
+#define COND_HUB_PORT_2         2U
+#define BT_HUB_PORT_5           5U
+#define USB_PORT_STAT_CONN      0x0001U
 
 /* USB Hub Class requests */
 #define USB_REQ_GET_STATUS      0x00U
@@ -79,7 +89,7 @@ static EFI_GUID gOcVendorVariableGuid = {
 
 #define USB_PROBE_TIMEOUT_MS    150U
 #define USB_CTRL_TIMEOUT_MS     500U
-#define POWER_OFF_HOLD_MS       300U
+#define POWER_OFF_HOLD_MS       500U /* v1.2: extended from 300 ms for slow-bleed USB 3.x devices */
 #define POWER_ON_SETTLE_MS      360U /* >= bPwrOn2PwrGood (350 ms) */
 #define CONNECT_RETRIES         3U
 #define CONNECT_RETRY_MS        150U
@@ -558,7 +568,7 @@ static BOOLEAN RunPortReset(const char *Stage) {
     EFI_HANDLE Xhc1Handle = FindXhc1PciHandle(&PciCnt);
     if (Xhc1Handle == NULL) {
         LogReset();
-        LogStr("v1.1 stg=");
+        LogStr("v1.2 stg=");
         LogStr(Stage);
         LogStr(" xhc1_notfound pci=");
         LogDec(PciCnt);
@@ -567,14 +577,14 @@ static BOOLEAN RunPortReset(const char *Stage) {
         return FALSE;
     }
 
-    /* Safety check: never power-cycle XHC1 Port 1 if OpenCore itself booted from XHC1 USB */
+    /* Safety check: never power-cycle XHC1 ports if OpenCore itself booted from XHC1 USB */
     if (gBootDevPath != NULL) {
         EFI_DEVICE_PATH_PROTOCOL *Xhc1Dp = NULL;
         EFI_STATUS DpSt = gBS->HandleProtocol(Xhc1Handle, &gEfiDevicePathProtocolGuid, (VOID **)&Xhc1Dp);
         if (!EFI_ERROR(DpSt) && Xhc1Dp != NULL) {
             if (DpHasPrefix(gBootDevPath, Xhc1Dp)) {
                 LogReset();
-                LogStr("v1.1 stg=");
+                LogStr("v1.2 stg=");
                 LogStr(Stage);
                 LogStr(" skip=boot_on_xhc1");
                 PublishLog();
@@ -584,7 +594,7 @@ static BOOLEAN RunPortReset(const char *Stage) {
             }
         } else if (DpContainsUsbNode(gBootDevPath)) {
             LogReset();
-            LogStr("v1.1 stg=");
+            LogStr("v1.2 stg=");
             LogStr(Stage);
             LogStr(" skip=boot_usb_nodp");
             PublishLog();
@@ -609,7 +619,7 @@ static BOOLEAN RunPortReset(const char *Stage) {
 
     if (Xhc1Hc == NULL) {
         LogReset();
-        LogStr("v1.1 stg=");
+        LogStr("v1.2 stg=");
         LogStr(Stage);
         LogStr(" no_xhc1_usb2hc c=");
         LogDec(ConnCalled);
@@ -652,7 +662,7 @@ static BOOLEAN RunPortReset(const char *Stage) {
 
     if (!SsHub.Found && !HsHub.Found) {
         LogReset();
-        LogStr("v1.1 stg=");
+        LogStr("v1.2 stg=");
         LogStr(Stage);
         LogStr(" notfound c=");
         LogDec(ConnCalled);
@@ -694,73 +704,138 @@ static BOOLEAN RunPortReset(const char *Stage) {
         return FALSE;
     }
 
-    /* Read pre-reset Port 1 status on both halves */
+    /* Read pre-reset Port 1 and Port 2 status on both halves */
     UINT16 SsPre = 0, SsOff = 0, SsPost = 0, ChDummy = 0;
     UINT16 HsPre = 0, HsOff = 0, HsPost = 0;
-    UINT16 P2Post = 0, P5Post = 0;
+    UINT16 SsP2Pre = 0, SsP2Off = 0, SsP2Post = 0;
+    UINT16 HsP2Pre = 0, HsP2Off = 0, HsP2Post = 0;
+    UINT16 P5Post = 0;
     BOOLEAN SsOkPre = FALSE, SsOkOff = FALSE, SsOkPost = FALSE;
     BOOLEAN HsOkPre = FALSE, HsOkOff = FALSE, HsOkPost = FALSE;
-    BOOLEAN P2Ok = FALSE, P5Ok = FALSE;
+    BOOLEAN SsP2OkPre = FALSE, SsP2OkOff = FALSE, SsP2OkPost = FALSE;
+    BOOLEAN HsP2OkPre = FALSE, HsP2OkOff = FALSE, HsP2OkPost = FALSE;
+    BOOLEAN P5Ok = FALSE;
 
     if (SsHub.Found) {
-        SsOkPre = HubGetPortStatus(Xhc1Hc, &SsHub, TARGET_HUB_PORT, &SsPre, &ChDummy);
+        SsOkPre   = HubGetPortStatus(Xhc1Hc, &SsHub, TARGET_HUB_PORT, &SsPre, &ChDummy);
+        SsP2OkPre = HubGetPortStatus(Xhc1Hc, &SsHub, COND_HUB_PORT_2, &SsP2Pre, &ChDummy);
     }
     if (HsHub.Found) {
-        HsOkPre = HubGetPortStatus(Xhc1Hc, &HsHub, TARGET_HUB_PORT, &HsPre, &ChDummy);
+        HsOkPre   = HubGetPortStatus(Xhc1Hc, &HsHub, TARGET_HUB_PORT, &HsPre, &ChDummy);
+        HsP2OkPre = HubGetPortStatus(Xhc1Hc, &HsHub, COND_HUB_PORT_2, &HsP2Pre, &ChDummy);
     }
 
-    /* Synchronized CLEAR_FEATURE(PORT_POWER, 1) on both SS & HS halves */
+    /* Conditional Port 2 reset: ONLY when SS half detects a connected USB 3.x device */
+    BOOLEAN DoPort2Reset = (SsHub.Found && SsP2OkPre && ((SsP2Pre & USB_PORT_STAT_CONN) != 0U)) ? TRUE : FALSE;
+
+    /* Synchronized CLEAR_FEATURE(PORT_POWER) on both SS & HS halves */
     EFI_STATUS SsStOff = EFI_SUCCESS, HsStOff = EFI_SUCCESS;
     EFI_STATUS SsStOn  = EFI_SUCCESS, HsStOn  = EFI_SUCCESS;
+    EFI_STATUS SsP2StOff = EFI_SUCCESS, HsP2StOff = EFI_SUCCESS;
+    EFI_STATUS SsP2StOn  = EFI_SUCCESS, HsP2StOn  = EFI_SUCCESS;
     UINT32 UsbStat = 0;
 
     if (SsHub.Found) {
         SsStOff = HubSetClearPortPower(Xhc1Hc, &SsHub, USB_REQ_CLEAR_FEATURE, TARGET_HUB_PORT, &UsbStat);
+        if (DoPort2Reset) {
+            SsP2StOff = HubSetClearPortPower(Xhc1Hc, &SsHub, USB_REQ_CLEAR_FEATURE, COND_HUB_PORT_2, &UsbStat);
+        }
     }
     if (HsHub.Found) {
         HsStOff = HubSetClearPortPower(Xhc1Hc, &HsHub, USB_REQ_CLEAR_FEATURE, TARGET_HUB_PORT, &UsbStat);
+        if (DoPort2Reset) {
+            HsP2StOff = HubSetClearPortPower(Xhc1Hc, &HsHub, USB_REQ_CLEAR_FEATURE, COND_HUB_PORT_2, &UsbStat);
+        }
     }
 
     SleepMs(POWER_OFF_HOLD_MS);
 
     if (SsHub.Found) {
         SsOkOff = HubGetPortStatus(Xhc1Hc, &SsHub, TARGET_HUB_PORT, &SsOff, &ChDummy);
+        if (DoPort2Reset) {
+            SsP2OkOff = HubGetPortStatus(Xhc1Hc, &SsHub, COND_HUB_PORT_2, &SsP2Off, &ChDummy);
+        }
     }
     if (HsHub.Found) {
         HsOkOff = HubGetPortStatus(Xhc1Hc, &HsHub, TARGET_HUB_PORT, &HsOff, &ChDummy);
+        if (DoPort2Reset) {
+            HsP2OkOff = HubGetPortStatus(Xhc1Hc, &HsHub, COND_HUB_PORT_2, &HsP2Off, &ChDummy);
+        }
     }
 
-    /* Synchronized SET_FEATURE(PORT_POWER, 1) on both SS & HS halves */
-    if (SsHub.Found) {
-        SsStOn = HubSetClearPortPower(Xhc1Hc, &SsHub, USB_REQ_SET_FEATURE, TARGET_HUB_PORT, &UsbStat);
-    }
+    /*
+     * Scheme 2B power-on:
+     *   Re-power ONLY the HS half (1DA0:55A1) so USB 3.x devices cannot re-link into SS
+     *   during OpenCore picker before macOS boots. Windows USBHUB3.SYS automatically issues
+     *   SET_FEATURE(PORT_POWER) on all SS hub ports during hub init per USB 3.2 spec.
+     *   Defensive fallback: if HS hub is missing, restore SS port power so port stays usable.
+     */
+    BOOLEAN KeepSsOff = HsHub.Found;
     if (HsHub.Found) {
         HsStOn = HubSetClearPortPower(Xhc1Hc, &HsHub, USB_REQ_SET_FEATURE, TARGET_HUB_PORT, &UsbStat);
+        if (DoPort2Reset) {
+            HsP2StOn = HubSetClearPortPower(Xhc1Hc, &HsHub, USB_REQ_SET_FEATURE, COND_HUB_PORT_2, &UsbStat);
+        }
+    } else if (SsHub.Found) {
+        SsStOn = HubSetClearPortPower(Xhc1Hc, &SsHub, USB_REQ_SET_FEATURE, TARGET_HUB_PORT, &UsbStat);
+        if (DoPort2Reset) {
+            SsP2StOn = HubSetClearPortPower(Xhc1Hc, &SsHub, USB_REQ_SET_FEATURE, COND_HUB_PORT_2, &UsbStat);
+        }
     }
 
     SleepMs(POWER_ON_SETTLE_MS);
 
     if (SsHub.Found) {
         SsOkPost = HubGetPortStatus(Xhc1Hc, &SsHub, TARGET_HUB_PORT, &SsPost, &ChDummy);
+        if (DoPort2Reset) {
+            SsP2OkPost = HubGetPortStatus(Xhc1Hc, &SsHub, COND_HUB_PORT_2, &SsP2Post, &ChDummy);
+        }
     }
     if (HsHub.Found) {
         HsOkPost = HubGetPortStatus(Xhc1Hc, &HsHub, TARGET_HUB_PORT, &HsPost, &ChDummy);
-        P2Ok     = HubGetPortStatus(Xhc1Hc, &HsHub, 2U, &P2Post, &ChDummy);
-        P5Ok     = HubGetPortStatus(Xhc1Hc, &HsHub, 5U, &P5Post, &ChDummy);
+        HsP2OkPost = HubGetPortStatus(Xhc1Hc, &HsHub, COND_HUB_PORT_2, &HsP2Post, &ChDummy);
+        /* Strictly read-only status check on Port 5 (MT7925 BT) */
+        P5Ok = HubGetPortStatus(Xhc1Hc, &HsHub, BT_HUB_PORT_5, &P5Post, &ChDummy);
     }
 
     LogReset();
-    LogStr("v1.1 stg=");
+    LogStr("v1.2 stg=");
     LogStr(Stage);
     LogStr(" c=");
     LogDec(ConnCalled);
     LogStr(" p1 ");
     LogStatusTriplet("ss", &SsHub, SsOkPre, SsPre, SsOkOff, SsOff, SsOkPost, SsPost, SsStOff, SsStOn);
+    if (SsHub.Found && KeepSsOff) {
+        LogChar('*');
+    }
     LogChar(' ');
     LogStatusTriplet("hs", &HsHub, HsOkPre, HsPre, HsOkOff, HsOff, HsOkPost, HsPost, HsStOff, HsStOn);
+    if (DoPort2Reset) {
+        LogStr(" p2=rst(");
+        if (SsP2OkPre)  { LogHex(SsP2Pre, 4);  } else { LogStr("err"); }
+        LogStr("->");
+        if (SsP2OkOff)  { LogHex(SsP2Off, 4);  } else { LogStr("err"); }
+        LogStr("->");
+        if (SsP2OkPost) { LogHex(SsP2Post, 4); } else { LogStr("err"); }
+        if (KeepSsOff)  { LogChar('*'); }
+        LogChar(',');
+        if (HsP2OkPre)  { LogHex(HsP2Pre, 4);  } else { LogStr("err"); }
+        LogStr("->");
+        if (HsP2OkOff)  { LogHex(HsP2Off, 4);  } else { LogStr("err"); }
+        LogStr("->");
+        if (HsP2OkPost) { LogHex(HsP2Post, 4); } else { LogStr("err"); }
+        if (EFI_ERROR(SsP2StOff) || EFI_ERROR(SsP2StOn) || EFI_ERROR(HsP2StOff) || EFI_ERROR(HsP2StOn)) {
+            LogStr("!");
+        }
+        LogChar(')');
+    } else {
+        LogStr(" p2=sk(");
+        if (SsP2OkPre)  { LogHex(SsP2Pre, 4);  } else { LogStr("none"); }
+        LogChar('/');
+        if (HsP2OkPost) { LogHex(HsP2Post, 4); } else { LogStr("err"); }
+        LogChar(')');
+    }
     if (HsHub.Found) {
-        LogStr(" p2=");
-        if (P2Ok) { LogHex(P2Post, 4); } else { LogStr("err"); }
         LogStr(" p5=");
         if (P5Ok) { LogHex(P5Post, 4); } else { LogStr("err"); }
     }
